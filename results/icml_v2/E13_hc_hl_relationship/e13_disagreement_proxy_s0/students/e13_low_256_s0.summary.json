@@ -1,0 +1,18 @@
+{
+  "model": "e13_low_256_s0",
+  "gen_s": 685.1,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.6967,
+      "mean_tokens": 348.9,
+      "truncated": 38
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.6891,
+      "mean_tokens": 472.0,
+      "truncated": 30
+    }
+  }
+}

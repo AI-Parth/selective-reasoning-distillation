@@ -1,0 +1,108 @@
+{
+  "wall_s": 5592.4,
+  "audit_summary": {
+    "n_mine_split_A": 2000,
+    "n_dev_split_B": 256,
+    "n_transfer_dev": 100,
+    "overlap_mine_dev": 0
+  },
+  "retained_pairs": 305,
+  "dev_decision": {
+    "parent_transfer_dev_acc": 0.99,
+    "gate_passed_arms": [
+      "uniform_cont",
+      "error_focused",
+      "targeted_discordant_paired",
+      "same_mask_teacher_only"
+    ],
+    "dev_selected_winner": "targeted_discordant_paired"
+  },
+  "unchanged_parent": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.7604,
+      "mean_tokens": 331.7,
+      "truncated": 26
+    },
+    "gsm8k_dev": {
+      "n": 256,
+      "acc": 0.7695,
+      "mean_tokens": 315.6,
+      "truncated": 4
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.7479,
+      "mean_tokens": 511.9,
+      "truncated": 35
+    },
+    "transfer_dev": {
+      "n": 100,
+      "acc": 0.99,
+      "mean_tokens": 174.0,
+      "truncated": 0
+    }
+  },
+  "arms": {
+    "uniform_cont": {
+      "dev_gsm": 76.17,
+      "dev_transfer": 100.0,
+      "gsm8k": 75.13,
+      "math": 73.53,
+      "delta_vs_parent_pp": -0.91,
+      "ci95": [
+        -2.65,
+        0.83
+      ],
+      "rep": 61,
+      "reg": 73,
+      "p": 0.34201,
+      "pos_mask_sha256": "22407c51226ed6b7"
+    },
+    "error_focused": {
+      "dev_gsm": 79.69,
+      "dev_transfer": 99.0,
+      "gsm8k": 74.75,
+      "math": 75.21,
+      "delta_vs_parent_pp": -1.29,
+      "ci95": [
+        -3.26,
+        0.53
+      ],
+      "rep": 77,
+      "reg": 94,
+      "p": 0.22101,
+      "pos_mask_sha256": "799a0284f504d4e8"
+    },
+    "targeted_discordant_paired": {
+      "dev_gsm": 81.25,
+      "dev_transfer": 100.0,
+      "gsm8k": 75.59,
+      "math": 73.95,
+      "delta_vs_parent_pp": -0.45,
+      "ci95": [
+        -2.27,
+        1.36
+      ],
+      "rep": 71,
+      "reg": 77,
+      "p": 0.68122,
+      "pos_mask_sha256": "2f24f9a1c85a668f"
+    },
+    "same_mask_teacher_only": {
+      "dev_gsm": 79.3,
+      "dev_transfer": 100.0,
+      "gsm8k": 74.68,
+      "math": 72.27,
+      "delta_vs_parent_pp": -1.36,
+      "ci95": [
+        -3.18,
+        0.3
+      ],
+      "rep": 62,
+      "reg": 80,
+      "p": 0.15344,
+      "pos_mask_sha256": "2f24f9a1c85a668f"
+    }
+  }
+}

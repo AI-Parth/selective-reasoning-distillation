@@ -1,0 +1,18 @@
+{
+  "model": "e12_err32_lam1p0_s0",
+  "gen_s": 608.9,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.6975,
+      "mean_tokens": 324.3,
+      "truncated": 30
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.7143,
+      "mean_tokens": 499.4,
+      "truncated": 38
+    }
+  }
+}

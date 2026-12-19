@@ -1,0 +1,29 @@
+{
+  "model": "e23_unchanged_parent",
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.7604,
+      "mean_tokens": 331.7,
+      "truncated": 26
+    },
+    "gsm8k_dev": {
+      "n": 256,
+      "acc": 0.7695,
+      "mean_tokens": 315.6,
+      "truncated": 4
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.7479,
+      "mean_tokens": 511.9,
+      "truncated": 35
+    },
+    "transfer_dev": {
+      "n": 100,
+      "acc": 0.99,
+      "mean_tokens": 174.0,
+      "truncated": 0
+    }
+  }
+}

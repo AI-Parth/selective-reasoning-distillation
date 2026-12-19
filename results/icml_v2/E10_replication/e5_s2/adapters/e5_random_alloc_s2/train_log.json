@@ -1,0 +1,26 @@
+{
+  "name": "e5_random_alloc_s2",
+  "arm": "random_alloc",
+  "n_train_items": 2013,
+  "n_supervised_tokens": 128832,
+  "pres_lambda": 0.0,
+  "steps": 167,
+  "train_s": 994.4,
+  "val": [
+    {
+      "step": 0,
+      "kd": 0.4082125145196915,
+      "top1_agree": 0.8909174619118373
+    },
+    {
+      "step": 100,
+      "kd": 0.35006708761056265,
+      "top1_agree": 0.9048315060138702
+    },
+    {
+      "step": 167,
+      "kd": 0.350370859503746,
+      "top1_agree": 0.9043027142683665
+    }
+  ]
+}

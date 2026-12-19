@@ -1,0 +1,7 @@
+task,stop,n,delta,won,lost
+G,earlier,31,-53775,1,2
+G,later,62,89506,1,1
+G,same,1226,0,0,1
+M,earlier,22,-160148,0,2
+M,later,15,27905,0,1
+M,same,201,0,1,0

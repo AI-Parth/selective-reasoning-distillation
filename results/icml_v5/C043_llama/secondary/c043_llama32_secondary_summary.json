@@ -1,0 +1,236 @@
+{
+  "experiment_id": "C043_llama32_1b_crossfamily_secondary",
+  "student": "unsloth/Llama-3.2-1B-Instruct",
+  "teacher": "unsloth/Llama-3.2-3B-Instruct",
+  "wall_s": 3238.2,
+  "runs": [
+    {
+      "name": "c043_llama32_retain_s0",
+      "arm": "retain",
+      "model": "unsloth/Llama-3.2-1B-Instruct",
+      "teacher": "unsloth/Llama-3.2-3B-Instruct",
+      "seed": 0,
+      "n_train_items": 460,
+      "shortages": 0,
+      "mask_sha256": "b33394e339cf4b5b",
+      "realized_strong_pct": 22.34,
+      "realized_moderate_pct": 27.02,
+      "realized_aligned_pct": 50.64,
+      "mean_teacher_nll": 1.3228,
+      "n_supervised_tokens": 29440,
+      "steps": 62,
+      "train_s": 263.7,
+      "total_s": 662.2,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.4867,
+          "mean_tokens": 223.3,
+          "truncated": 30
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.4496,
+          "mean_tokens": 356.6,
+          "truncated": 32
+        },
+        "svamp": {
+          "n": 300,
+          "acc": 0.6433,
+          "mean_tokens": 153.8,
+          "truncated": 9
+        }
+      }
+    },
+    {
+      "name": "c043_llama32_notch_s0",
+      "arm": "notch",
+      "model": "unsloth/Llama-3.2-1B-Instruct",
+      "teacher": "unsloth/Llama-3.2-3B-Instruct",
+      "seed": 0,
+      "n_train_items": 460,
+      "shortages": 0,
+      "mask_sha256": "cd560f4a3a15eb85",
+      "realized_strong_pct": 22.4,
+      "realized_moderate_pct": 0.0,
+      "realized_aligned_pct": 77.6,
+      "mean_teacher_nll": 0.9249,
+      "n_supervised_tokens": 29440,
+      "steps": 62,
+      "train_s": 239.1,
+      "total_s": 662.2,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.4814,
+          "mean_tokens": 232.5,
+          "truncated": 44
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.4706,
+          "mean_tokens": 344.2,
+          "truncated": 26
+        },
+        "svamp": {
+          "n": 300,
+          "acc": 0.65,
+          "mean_tokens": 154.2,
+          "truncated": 9
+        }
+      }
+    },
+    {
+      "name": "c043_llama32_retain_s1",
+      "arm": "retain",
+      "model": "unsloth/Llama-3.2-1B-Instruct",
+      "teacher": "unsloth/Llama-3.2-3B-Instruct",
+      "seed": 1,
+      "n_train_items": 460,
+      "shortages": 0,
+      "mask_sha256": "b33394e339cf4b5b",
+      "realized_strong_pct": 22.34,
+      "realized_moderate_pct": 27.02,
+      "realized_aligned_pct": 50.64,
+      "mean_teacher_nll": 1.3228,
+      "n_supervised_tokens": 29440,
+      "steps": 62,
+      "train_s": 255.2,
+      "total_s": 646.0,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.4875,
+          "mean_tokens": 228.0,
+          "truncated": 35
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.437,
+          "mean_tokens": 358.9,
+          "truncated": 33
+        },
+        "svamp": {
+          "n": 300,
+          "acc": 0.6533,
+          "mean_tokens": 152.1,
+          "truncated": 9
+        }
+      }
+    },
+    {
+      "name": "c043_llama32_notch_s1",
+      "arm": "notch",
+      "model": "unsloth/Llama-3.2-1B-Instruct",
+      "teacher": "unsloth/Llama-3.2-3B-Instruct",
+      "seed": 1,
+      "n_train_items": 460,
+      "shortages": 0,
+      "mask_sha256": "cd560f4a3a15eb85",
+      "realized_strong_pct": 22.4,
+      "realized_moderate_pct": 0.0,
+      "realized_aligned_pct": 77.6,
+      "mean_teacher_nll": 0.9249,
+      "n_supervised_tokens": 29440,
+      "steps": 62,
+      "train_s": 245.9,
+      "total_s": 646.8,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.4784,
+          "mean_tokens": 236.2,
+          "truncated": 50
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.4412,
+          "mean_tokens": 341.5,
+          "truncated": 25
+        },
+        "svamp": {
+          "n": 300,
+          "acc": 0.6467,
+          "mean_tokens": 178.2,
+          "truncated": 16
+        }
+      }
+    },
+    {
+      "name": "c043_llama32_retain_s2",
+      "arm": "retain",
+      "model": "unsloth/Llama-3.2-1B-Instruct",
+      "teacher": "unsloth/Llama-3.2-3B-Instruct",
+      "seed": 2,
+      "n_train_items": 460,
+      "shortages": 0,
+      "mask_sha256": "b33394e339cf4b5b",
+      "realized_strong_pct": 22.34,
+      "realized_moderate_pct": 27.02,
+      "realized_aligned_pct": 50.64,
+      "mean_teacher_nll": 1.3228,
+      "n_supervised_tokens": 29440,
+      "steps": 62,
+      "train_s": 254.3,
+      "total_s": 643.6,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.4913,
+          "mean_tokens": 224.9,
+          "truncated": 30
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.4538,
+          "mean_tokens": 367.0,
+          "truncated": 30
+        },
+        "svamp": {
+          "n": 300,
+          "acc": 0.6467,
+          "mean_tokens": 151.0,
+          "truncated": 7
+        }
+      }
+    },
+    {
+      "name": "c043_llama32_notch_s2",
+      "arm": "notch",
+      "model": "unsloth/Llama-3.2-1B-Instruct",
+      "teacher": "unsloth/Llama-3.2-3B-Instruct",
+      "seed": 2,
+      "n_train_items": 460,
+      "shortages": 0,
+      "mask_sha256": "cd560f4a3a15eb85",
+      "realized_strong_pct": 22.4,
+      "realized_moderate_pct": 0.0,
+      "realized_aligned_pct": 77.6,
+      "mean_teacher_nll": 0.9249,
+      "n_supervised_tokens": 29440,
+      "steps": 62,
+      "train_s": 245.9,
+      "total_s": 642.5,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.4966,
+          "mean_tokens": 232.5,
+          "truncated": 42
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.4496,
+          "mean_tokens": 365.1,
+          "truncated": 30
+        },
+        "svamp": {
+          "n": 300,
+          "acc": 0.6767,
+          "mean_tokens": 166.9,
+          "truncated": 12
+        }
+      }
+    }
+  ]
+}

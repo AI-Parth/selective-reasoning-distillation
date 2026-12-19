@@ -1,0 +1,54 @@
+{
+  "model": "e1a_error_256_s1",
+  "gen_s": 606.3,
+  "conditions": {
+    "chain::D": {
+      "n": 192,
+      "acc": 0.9896,
+      "mean_suffix_tok": 104.5,
+      "truncated": 0
+    },
+    "chain::E": {
+      "n": 192,
+      "acc": 0.0,
+      "mean_suffix_tok": 103.3,
+      "truncated": 0
+    },
+    "chain::equiv": {
+      "n": 192,
+      "acc": 0.1458,
+      "mean_suffix_tok": 118.8,
+      "truncated": 0
+    },
+    "chain::omit": {
+      "n": 192,
+      "acc": 0.9844,
+      "mean_suffix_tok": 195.4,
+      "truncated": 0
+    },
+    "gsm::D": {
+      "n": 587,
+      "acc": 0.7445,
+      "mean_suffix_tok": 148.1,
+      "truncated": 19
+    },
+    "gsm::E": {
+      "n": 587,
+      "acc": 0.1823,
+      "mean_suffix_tok": 170.2,
+      "truncated": 19
+    },
+    "gsm::equiv": {
+      "n": 587,
+      "acc": 0.4514,
+      "mean_suffix_tok": 206.5,
+      "truncated": 21
+    },
+    "gsm::omit": {
+      "n": 587,
+      "acc": 0.7257,
+      "mean_suffix_tok": 268.0,
+      "truncated": 21
+    }
+  }
+}

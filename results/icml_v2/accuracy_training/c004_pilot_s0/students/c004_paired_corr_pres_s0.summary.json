@@ -1,0 +1,43 @@
+{
+  "name": "c004_paired_corr_pres_s0",
+  "arm": "paired_corr_pres",
+  "seed": 0,
+  "steps": 147,
+  "train_s": 798.4,
+  "eval_s": 696.1,
+  "mask_audit": {
+    "arm": "paired_corr_pres",
+    "n_items": 1024,
+    "total_labels": 65536,
+    "teacher_labels": 10944,
+    "parent_labels": 54592,
+    "shortages": 0,
+    "mask_sha256": "fd39829a35e47d30"
+  },
+  "by_bucket": {
+    "dev::gsm8k": {
+      "n": 192,
+      "acc": 0.8542,
+      "mean_tokens": 323.6,
+      "truncated": 3
+    },
+    "dev::math": {
+      "n": 64,
+      "acc": 0.7344,
+      "mean_tokens": 480.8,
+      "truncated": 10
+    },
+    "test::gsm8k": {
+      "n": 1319,
+      "acc": 0.7619,
+      "mean_tokens": 335.4,
+      "truncated": 38
+    },
+    "test::math500_l1-3": {
+      "n": 238,
+      "acc": 0.7479,
+      "mean_tokens": 515.8,
+      "truncated": 39
+    }
+  }
+}

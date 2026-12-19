@@ -1,0 +1,8 @@
+{
+  "n_mined_problems": 2000,
+  "n_both_correct": 1570,
+  "n_both_failed": 198,
+  "n_discordant_total": 232,
+  "n_discordant_kept": 232,
+  "mine_s": 1795.7
+}

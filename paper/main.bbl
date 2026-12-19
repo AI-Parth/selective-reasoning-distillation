@@ -1,0 +1,191 @@
+\begin{thebibliography}{25}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Agarwal et~al.(2024)Agarwal, Vieillard, Zhou, Stanczyk, Ramos, Geist,
+  and Bachem]{agarwal2024gkd}
+Rishabh Agarwal, Nino Vieillard, Yongchao Zhou, Piotr Stanczyk, Sabela Ramos,
+  Matthieu Geist, and Olivier Bachem.
+\newblock On-policy distillation of language models: Learning from
+  self-generated mistakes.
+\newblock In \emph{International Conference on Learning Representations}, 2024.
+\newblock arXiv:2306.13649.
+
+\bibitem[Aggarwal et~al.(2023)Aggarwal, Madaan, Yang, and
+  Mausam]{aggarwal2023adaptive}
+Pranjal Aggarwal, Aman Madaan, Yiming Yang, and Mausam.
+\newblock Let's sample step by step: Adaptive-consistency for efficient
+  reasoning and coding with {LLMs}.
+\newblock In \emph{Proceedings of the 2023 Conference on Empirical Methods in
+  Natural Language Processing}, 2023.
+
+\bibitem[Bae et~al.(2024)Bae, Fisch, Harutyunyan, Ji, Kim, and
+  Schuster]{bae2024rrt}
+Sangmin Bae, Adam Fisch, Hrayr Harutyunyan, Ziwei Ji, Seungyeon Kim, and Tal
+  Schuster.
+\newblock Relaxed recursive transformers: Effective parameter sharing with
+  layer-wise {LoRA}.
+\newblock \emph{arXiv preprint arXiv:2410.20672}, 2024.
+
+\bibitem[David(2025)]{temporal2025}
+Joey David.
+\newblock Temporal predictors of outcome in reasoning language models.
+\newblock \emph{arXiv preprint arXiv:2511.14773}, 2025.
+
+\bibitem[Fu et~al.(2025{\natexlab{a}})Fu, Ge, You, Liu, Yuan, Dai, Yan, Yang,
+  and Wang]{fu2025r2r}
+Tianyu Fu, Yi~Ge, Yichen You, Enshu Liu, Zhihang Yuan, Guohao Dai, Shengen Yan,
+  Huazhong Yang, and Yu~Wang.
+\newblock {R2R}: Efficiently navigating divergent reasoning paths with
+  small-large model token routing.
+\newblock In \emph{Advances in Neural Information Processing Systems},
+  2025{\natexlab{a}}.
+\newblock arXiv:2505.21600.
+
+\bibitem[Fu et~al.(2025{\natexlab{b}})Fu, Wang, Tian, and Zhao]{fu2025deepconf}
+Yichao Fu, Xuewei Wang, Yuandong Tian, and Jiawei Zhao.
+\newblock Deep think with confidence.
+\newblock \emph{arXiv preprint arXiv:2508.15260}, 2025{\natexlab{b}}.
+
+\bibitem[Hiremath and Hiremath(2026)]{calibrationdrift2026}
+Prakul~Sunil Hiremath and Harshit~R. Hiremath.
+\newblock Calibration drift under reasoning: How chain-of-thought budgets
+  induce overconfidence in large language models.
+\newblock \emph{arXiv preprint arXiv:2606.11211}, 2026.
+
+\bibitem[Hu et~al.(2022)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and
+  Chen]{hu2022lora}
+Edward~J. Hu, Yelong Shen, Phillip Wallis, Zeyuan Allen-Zhu, Yuanzhi Li, Shean
+  Wang, Lu~Wang, and Weizhu Chen.
+\newblock {LoRA}: Low-rank adaptation of large language models.
+\newblock In \emph{International Conference on Learning Representations}, 2022.
+\newblock arXiv:2106.09685.
+
+\bibitem[Huang et~al.(2025)Huang, Song, Zhang, and Ren]{selectkd2026}
+Haiduo Huang, Jiangcheng Song, Yadong Zhang, and Pengju Ren.
+\newblock {SelecTKD}: Selective token-weighted knowledge distillation for
+  {LLMs}.
+\newblock \emph{arXiv preprint arXiv:2510.24021}, 2025.
+
+\bibitem[Huang et~al.(2024)Huang, Guo, and Wang]{huang2024specdecpp}
+Kaixuan Huang, Xudong Guo, and Mengdi Wang.
+\newblock {SpecDec++}: Boosting speculative decoding via adaptive candidate
+  lengths.
+\newblock \emph{arXiv preprint arXiv:2405.19715}, 2024.
+
+\bibitem[Jin et~al.(2022)Jin, Ge, and Wei]{jin2022ppkd}
+Xuyang Jin, Tao Ge, and Furu Wei.
+\newblock Plug and play knowledge distillation for {kNN-LM} with external
+  logits.
+\newblock In \emph{Proceedings of AACL-IJCNLP 2022 (Volume 2: Short Papers)},
+  pages 463--469, 2022.
+\newblock \doi{10.18653/v1/2022.aacl-short.57}.
+
+\bibitem[Khandelwal et~al.(2020)Khandelwal, Levy, Jurafsky, Zettlemoyer, and
+  Lewis]{khandelwal2020knnlm}
+Urvashi Khandelwal, Omer Levy, Dan Jurafsky, Luke Zettlemoyer, and Mike Lewis.
+\newblock Generalization through memorization: Nearest neighbor language
+  models.
+\newblock In \emph{International Conference on Learning Representations}, 2020.
+
+\bibitem[Khandoga et~al.(2026)Khandoga, Yuan, and
+  Sankarapu]{khandoga2026causalcredit}
+Mykola Khandoga, Rui Yuan, and Vinay~Kumar Sankarapu.
+\newblock Beyond uniform credit: Causal credit assignment for policy
+  optimization.
+\newblock \emph{arXiv preprint arXiv:2602.09331}, 2026.
+
+\bibitem[Kim and Baek(2026)]{tsdkd2026}
+Minsang Kim and Seung~Jun Baek.
+\newblock Explain in your own words: Improving reasoning via token-selective
+  dual knowledge distillation.
+\newblock In \emph{International Conference on Learning Representations}, 2026.
+\newblock arXiv:2603.13260.
+
+\bibitem[Li et~al.(2025{\natexlab{a}})Li, Callanan, Ghassel, and
+  Zhu]{li2025egb}
+Xianzhi Li, Ethan Callanan, Abdellah Ghassel, and Xiaodan Zhu.
+\newblock Entropy-gated branching for efficient test-time reasoning.
+\newblock \emph{arXiv preprint arXiv:2503.21961}, 2025{\natexlab{a}}.
+
+\bibitem[Li et~al.(2025{\natexlab{b}})Li, Yue, Xu, Jiang, Niu, Lin,
+  Ramasubramanian, and Poovendran]{li2025learnability}
+Yuetai Li, Xiang Yue, Zhangchen Xu, Fengqing Jiang, Luyao Niu, Bill~Yuchen Lin,
+  Bhaskar Ramasubramanian, and Radha Poovendran.
+\newblock Small models struggle to learn from strong reasoners.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  ACL 2025}, 2025{\natexlab{b}}.
+\newblock arXiv:2502.12143.
+
+\bibitem[Lin et~al.(2024)Lin, Liang, Xu, Lin, Wang, Luo, Shi, Li, Yang, and
+  Tu]{lin2024criticaltokens}
+Zicheng Lin, Tian Liang, Jiahao Xu, Qiuzhi Lin, Xing Wang, Ruilin Luo, Chufan
+  Shi, Siheng Li, Yujiu Yang, and Zhaopeng Tu.
+\newblock Critical tokens matter: Token-level contrastive estimation enhances
+  {LLM}'s reasoning capability.
+\newblock \emph{arXiv preprint arXiv:2411.19943}, 2024.
+
+\bibitem[Liu et~al.(2026)Liu, Wang, Ma, Zhang, and Xiao]{liu2026pwopsd}
+Xiaogeng Liu, Xinyan Wang, Yingzi Ma, Yechao Zhang, and Chaowei Xiao.
+\newblock When are teacher tokens reliable? position-weighted on-policy
+  self-distillation for reasoning.
+\newblock \emph{arXiv preprint arXiv:2605.21606}, 2026.
+
+\bibitem[Nishida et~al.(2025)Nishida, Morishita, Deguchi, Kamigaito, and
+  Watanabe]{longtail2025}
+Yuto Nishida, Makoto Morishita, Hiroyuki Deguchi, Hidetaka Kamigaito, and Taro
+  Watanabe.
+\newblock Long-tail crisis in nearest neighbor language models.
+\newblock \emph{arXiv preprint arXiv:2503.22426}, 2025.
+
+\bibitem[Pandey et~al.(2026)Pandey, Pandey, and Raghu]{confidentlywrong2026}
+Shashwat Pandey, Satwik Pandey, and Suresh Raghu.
+\newblock Confidently wrong, silently so: Auditing undetectable failures of a
+  deployed on-device language model.
+\newblock \emph{arXiv preprint arXiv:2608.23663}, 2026.
+
+\bibitem[Wang and Zhou(2024)]{wang2024cotdecoding}
+Xuezhi Wang and Denny Zhou.
+\newblock Chain-of-thought reasoning without prompting.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2024.
+\newblock arXiv:2402.10200.
+
+\bibitem[Wang et~al.(2023)Wang, Wei, Schuurmans, Le, Chi, Narang, Chowdhery,
+  and Zhou]{wang2023sc}
+Xuezhi Wang, Jason Wei, Dale Schuurmans, Quoc Le, Ed~Chi, Sharan Narang,
+  Aakanksha Chowdhery, and Denny Zhou.
+\newblock Self-consistency improves chain of thought reasoning in language
+  models.
+\newblock In \emph{International Conference on Learning Representations}, 2023.
+
+\bibitem[Yin et~al.(2026)Yin, Jin, Pan, Yang, Xia, Pai, Hu, Zhang, Zhao, Zhao,
+  Xu, Li, Wang, McAuley, and Wang]{yin2026lbr}
+Yutong Yin, Mingyu Jin, Jin Pan, Changyi Yang, Zijie Xia, Dhruv Pai, Shuming
+  Hu, Zhen Zhang, Chenyang Zhao, Jinman Zhao, Wujiang Xu, Raymond Li, Xin~Eric
+  Wang, Julian McAuley, and Zhaoran Wang.
+\newblock Efficient and trainable language model test-time scaling via local
+  branch routing.
+\newblock \emph{arXiv preprint arXiv:2606.25354}, 2026.
+
+\bibitem[Zhang et~al.(2025)Zhang, Chen, Pan, Zhao, Panda, Li, and
+  He]{zhang2025reasoningknows}
+Anqi Zhang, Yulin Chen, Jane Pan, Chen Zhao, Aurojit Panda, Jinyang Li, and
+  He~He.
+\newblock Reasoning models know when they're right: Probing hidden states for
+  self-verification.
+\newblock \emph{arXiv preprint arXiv:2504.05419}, 2025.
+
+\bibitem[Zhao et~al.(2024)Zhao, Gan, Wang, Zhou, Yang, Kuang, and
+  Wu]{zhao2024loraretriever}
+Ziyu Zhao, Leilei Gan, Guoyin Wang, Wangchunshu Zhou, Hongxia Yang, Kun Kuang,
+  and Fei Wu.
+\newblock {LoraRetriever}: Input-aware {LoRA} retrieval and composition for
+  mixed tasks in the wild.
+\newblock In \emph{Findings of the Association for Computational Linguistics:
+  ACL 2024}, 2024.
+\newblock arXiv:2402.09997.
+
+\end{thebibliography}

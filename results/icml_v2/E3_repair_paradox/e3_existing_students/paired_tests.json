@@ -1,0 +1,226 @@
+[
+  {
+    "model_a": "c1_errwin256",
+    "model_b": "c1_errwin",
+    "by_ds": {
+      "gsm8k": {
+        "n": 1319,
+        "acc_a": 0.7491,
+        "acc_b": 0.6839,
+        "delta_a_minus_b": 0.0652,
+        "ci95": [
+          0.0417,
+          0.0895
+        ],
+        "a_only": 174,
+        "b_only": 88,
+        "mcnemar_p": 0.0
+      },
+      "math500_l1-3": {
+        "n": 238,
+        "acc_a": 0.6933,
+        "acc_b": 0.6807,
+        "delta_a_minus_b": 0.0126,
+        "ci95": [
+          -0.042,
+          0.063
+        ],
+        "a_only": 21,
+        "b_only": 18,
+        "mcnemar_p": 0.749259
+      }
+    }
+  },
+  {
+    "model_a": "c1_errwin",
+    "model_b": "c1_randwin",
+    "by_ds": {
+      "gsm8k": {
+        "n": 1319,
+        "acc_a": 0.6839,
+        "acc_b": 0.7248,
+        "delta_a_minus_b": -0.0409,
+        "ci95": [
+          -0.0652,
+          -0.0167
+        ],
+        "a_only": 108,
+        "b_only": 162,
+        "mcnemar_p": 0.001217
+      },
+      "math500_l1-3": {
+        "n": 238,
+        "acc_a": 0.6807,
+        "acc_b": 0.7143,
+        "delta_a_minus_b": -0.0336,
+        "ci95": [
+          -0.0882,
+          0.021
+        ],
+        "a_only": 19,
+        "b_only": 27,
+        "mcnemar_p": 0.301996
+      }
+    }
+  },
+  {
+    "model_a": "c1_errwin256",
+    "model_b": "c1_randwin256",
+    "by_ds": {
+      "gsm8k": {
+        "n": 1319,
+        "acc_a": 0.7491,
+        "acc_b": 0.7187,
+        "delta_a_minus_b": 0.0303,
+        "ci95": [
+          0.0083,
+          0.0531
+        ],
+        "a_only": 130,
+        "b_only": 90,
+        "mcnemar_p": 0.008405
+      },
+      "math500_l1-3": {
+        "n": 238,
+        "acc_a": 0.6933,
+        "acc_b": 0.6849,
+        "delta_a_minus_b": 0.0084,
+        "ci95": [
+          -0.042,
+          0.063
+        ],
+        "a_only": 20,
+        "b_only": 18,
+        "mcnemar_p": 0.871415
+      }
+    }
+  },
+  {
+    "model_a": "c1_errwin256",
+    "model_b": "c0_all",
+    "by_ds": {
+      "gsm8k": {
+        "n": 1319,
+        "acc_a": 0.7491,
+        "acc_b": 0.7506,
+        "delta_a_minus_b": -0.0015,
+        "ci95": [
+          -0.0212,
+          0.019
+        ],
+        "a_only": 94,
+        "b_only": 96,
+        "mcnemar_p": 0.942191
+      },
+      "math500_l1-3": {
+        "n": 238,
+        "acc_a": 0.6933,
+        "acc_b": 0.7353,
+        "delta_a_minus_b": -0.042,
+        "ci95": [
+          -0.0924,
+          0.0084
+        ],
+        "a_only": 13,
+        "b_only": 23,
+        "mcnemar_p": 0.132498
+      }
+    }
+  },
+  {
+    "model_a": "n1_cfflip",
+    "model_b": "n1_cfnoflip",
+    "by_ds": {
+      "gsm8k": {
+        "n": 1319,
+        "acc_a": 0.6475,
+        "acc_b": 0.6224,
+        "delta_a_minus_b": 0.025,
+        "ci95": [
+          -0.0023,
+          0.0531
+        ],
+        "a_only": 195,
+        "b_only": 162,
+        "mcnemar_p": 0.090197
+      },
+      "math500_l1-3": {
+        "n": 238,
+        "acc_a": 0.6723,
+        "acc_b": 0.6849,
+        "delta_a_minus_b": -0.0126,
+        "ci95": [
+          -0.0672,
+          0.042
+        ],
+        "a_only": 21,
+        "b_only": 24,
+        "mcnemar_p": 0.765992
+      }
+    }
+  },
+  {
+    "model_a": "n1_cfflip",
+    "model_b": "base_qwen3-0.6b",
+    "by_ds": {
+      "gsm8k": {
+        "n": 1319,
+        "acc_a": 0.6475,
+        "acc_b": 0.6422,
+        "delta_a_minus_b": 0.0053,
+        "ci95": [
+          -0.022,
+          0.0326
+        ],
+        "a_only": 171,
+        "b_only": 164,
+        "mcnemar_p": 0.743107
+      },
+      "math500_l1-3": {
+        "n": 238,
+        "acc_a": 0.6723,
+        "acc_b": 0.6933,
+        "delta_a_minus_b": -0.021,
+        "ci95": [
+          -0.0798,
+          0.0378
+        ],
+        "a_only": 23,
+        "b_only": 28,
+        "mcnemar_p": 0.575849
+      }
+    }
+  },
+  {
+    "model_a": "errwinmix256_r32_e3",
+    "model_b": "c0mix_r32_e3",
+    "by_ds": {
+      "gsm8k": {
+        "n": 1319,
+        "acc_a": 0.7536,
+        "acc_b": 0.7597,
+        "delta_a_minus_b": -0.0061,
+        "ci95": [
+          -0.0281,
+          0.0152
+        ],
+        "a_only": 103,
+        "b_only": 111,
+        "mcnemar_p": 0.63239
+      },
+      "math500_l1-3": {
+        "n": 238,
+        "acc_a": 0.7353,
+        "acc_b": 0.7563,
+        "delta_a_minus_b": -0.021,
+        "ci95": [
+          -0.0714,
+          0.0295
+        ],
+        "a_only": 18,
+        "b_only": 23,
+        "mcnemar_p": 0.532709
+      }
+    }
+  }
+]

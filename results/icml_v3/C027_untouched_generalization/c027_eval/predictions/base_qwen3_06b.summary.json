@@ -1,0 +1,30 @@
+{
+  "model": "base_qwen3_06b",
+  "gen_s": 356.4,
+  "by_ds": {
+    "amc23": {
+      "n": 40,
+      "acc": 0.275,
+      "mean_tokens": 794.6,
+      "truncated": 16
+    },
+    "calc_mawps": {
+      "n": 520,
+      "acc": 0.7038,
+      "mean_tokens": 159.9,
+      "truncated": 0
+    },
+    "gsm_symbolic_500": {
+      "n": 500,
+      "acc": 0.574,
+      "mean_tokens": 270.5,
+      "truncated": 2
+    },
+    "multiarith": {
+      "n": 180,
+      "acc": 0.9333,
+      "mean_tokens": 152.6,
+      "truncated": 0
+    }
+  }
+}

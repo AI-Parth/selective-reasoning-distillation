@@ -1,0 +1,19 @@
+{
+  "id": "parthasati/icml-c059-long",
+  "title": "icml-c059-long",
+  "code_file": "C059_long.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "parthasati/icml-v7-rollouts"
+  ],
+  "kernel_sources": [
+    "parthasati/icml-c059-train"
+  ],
+  "competition_sources": [],
+  "model_sources": []
+}

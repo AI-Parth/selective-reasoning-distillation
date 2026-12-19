@@ -1,0 +1,76 @@
+{
+  "experiment_id": "w3-58-band-small-s0",
+  "seed": 0,
+  "wall_s": 5784.0,
+  "runs": [
+    {
+      "name": "wave58_retain_s0",
+      "arm": "retain",
+      "total_s": 2603.7,
+      "tokens": 128832,
+      "pos_mask_sha256": "b15361b2bccc2facd2851599bb4e5a2b6753df9ec9f7b5745619ae9a8b90a49f",
+      "target_source_sha256": "f40d8d5963b6372b",
+      "parent_replaced_tokens": 0,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7369,
+          "mean_tokens": 380.9,
+          "truncated": 62
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.6975,
+          "mean_tokens": 550.3,
+          "truncated": 47
+        }
+      }
+    },
+    {
+      "name": "wave58_swap_s0",
+      "arm": "swap",
+      "total_s": 2666.5,
+      "tokens": 128832,
+      "pos_mask_sha256": "95c96da385f2cdd73b20f10a127a6afc61dd4e42d30d677df19ba3e8bd5be35a",
+      "target_source_sha256": "b2a6d8e0a08e6cef",
+      "parent_replaced_tokens": 0,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7293,
+          "mean_tokens": 378.7,
+          "truncated": 71
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.7185,
+          "mean_tokens": 542.4,
+          "truncated": 46
+        }
+      }
+    },
+    {
+      "name": "wave58_notch_s0",
+      "arm": "notch",
+      "total_s": 2605.9,
+      "tokens": 128832,
+      "pos_mask_sha256": "5fe2239fcc5c6451f6519dda5fe0debd87769f9e97b5e7af6d60e6bfe37df168",
+      "target_source_sha256": "da1f65a972071f7e",
+      "parent_replaced_tokens": 0,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7437,
+          "mean_tokens": 377.6,
+          "truncated": 61
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.6933,
+          "mean_tokens": 550.6,
+          "truncated": 51
+        }
+      }
+    }
+  ]
+}

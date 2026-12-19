@@ -1,0 +1,127 @@
+{
+  "experiment_id": "C017_E25_qwen3_1_7b_multiseed",
+  "model": "Qwen/Qwen3-1.7B",
+  "wall_s": 6127.4,
+  "runs": [
+    {
+      "name": "e25_q17b_cov_25pct_s0",
+      "seed": 0,
+      "arm": "cov_25pct",
+      "train_s": 999.1,
+      "eval_s": 919.2,
+      "tokens": 68672,
+      "mask_sha256": "41227fc8f50f380b",
+      "realized_aligned_pct": 49.8,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.859,
+          "mean_tokens": 332.5,
+          "truncated": 10
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.8151,
+          "mean_tokens": 488.2,
+          "truncated": 28
+        },
+        "svamp": {
+          "n": 300,
+          "acc": 0.9233,
+          "mean_tokens": 245.3,
+          "truncated": 1
+        }
+      }
+    },
+    {
+      "name": "e25_q17b_cov_0pct_s2",
+      "seed": 2,
+      "arm": "cov_0pct",
+      "train_s": 1078.1,
+      "eval_s": 900.4,
+      "tokens": 68672,
+      "mask_sha256": "1e175ce5be3fae8b",
+      "realized_aligned_pct": 48.62,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.8469,
+          "mean_tokens": 339.4,
+          "truncated": 12
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.8151,
+          "mean_tokens": 491.5,
+          "truncated": 29
+        },
+        "svamp": {
+          "n": 300,
+          "acc": 0.91,
+          "mean_tokens": 248.0,
+          "truncated": 4
+        }
+      }
+    },
+    {
+      "name": "e25_q17b_cov_25pct_s2",
+      "seed": 2,
+      "arm": "cov_25pct",
+      "train_s": 996.1,
+      "eval_s": 909.7,
+      "tokens": 68672,
+      "mask_sha256": "41227fc8f50f380b",
+      "realized_aligned_pct": 49.8,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.8537,
+          "mean_tokens": 340.2,
+          "truncated": 11
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.7899,
+          "mean_tokens": 501.6,
+          "truncated": 29
+        },
+        "svamp": {
+          "n": 300,
+          "acc": 0.9167,
+          "mean_tokens": 246.5,
+          "truncated": 3
+        }
+      }
+    },
+    {
+      "name": "e25_q17b_cov_50pct_s2",
+      "seed": 2,
+      "arm": "cov_50pct",
+      "train_s": 1098.2,
+      "eval_s": 903.2,
+      "tokens": 68672,
+      "mask_sha256": "5bb5119599863f95",
+      "realized_aligned_pct": 56.91,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.8552,
+          "mean_tokens": 340.6,
+          "truncated": 13
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.8151,
+          "mean_tokens": 497.5,
+          "truncated": 29
+        },
+        "svamp": {
+          "n": 300,
+          "acc": 0.92,
+          "mean_tokens": 248.0,
+          "truncated": 2
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "wall_s": 1588.1,
+  "n_train_problems": 512,
+  "n_dev_problems": 256,
+  "pair_types": {
+    "both_correct": 397,
+    "both_failed": 56,
+    "discordant": 59
+  },
+  "parent_dev_acc": {
+    "gsm8k": 0.8438,
+    "math": 0.75
+  }
+}

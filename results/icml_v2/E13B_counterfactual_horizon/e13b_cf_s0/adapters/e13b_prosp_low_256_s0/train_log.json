@@ -1,0 +1,57 @@
+{
+ "args": {
+  "name": "e13b_prosp_low_256_s0",
+  "mode": "errwin",
+  "arch": "lora",
+  "rank": 8,
+  "alpha": 16,
+  "win": 256,
+  "epochs": 2.0,
+  "lr": 0.0002,
+  "tok_budget": 6144,
+  "accum": 2,
+  "rollouts": "/kaggle/input/datasets/parthasati/small-model-rollouts/gsm8k",
+  "cf": "results/probes/probes/cf.jsonl",
+  "out": "/kaggle/working/adapters",
+  "device": "cuda:0",
+  "limit": 0,
+  "max_steps": 0,
+  "val_n": 300,
+  "seed": 0,
+  "precision": "fp16amp",
+  "max_hours": 0,
+  "init": "",
+  "src_frac": ""
+ },
+ "n_train_items": 458,
+ "n_supervised_tokens": 14656,
+ "trainable_params": 5046272,
+ "steps": [
+  {
+   "step": 25,
+   "kd": 0.5297933745384217,
+   "agree": 0.8627020561695099,
+   "s": 159
+  },
+  {
+   "step": 38,
+   "kd": null,
+   "agree": null,
+   "s": 240
+  }
+ ],
+ "val": [
+  {
+   "step": 0,
+   "kd": 0.4082125145196915,
+   "top1_agree": 0.8909174619118373
+  },
+  {
+   "step": 38,
+   "kd": 0.3660976289709409,
+   "top1_agree": 0.8992258807023367
+  }
+ ],
+ "precision": "fp16amp",
+ "train_s": 260
+}

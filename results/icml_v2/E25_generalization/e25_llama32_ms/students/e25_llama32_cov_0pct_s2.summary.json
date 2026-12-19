@@ -1,0 +1,24 @@
+{
+  "model": "e25_llama32_cov_0pct_s2",
+  "gen_s": 290.8,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.464,
+      "mean_tokens": 214.8,
+      "truncated": 27
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.3908,
+      "mean_tokens": 330.4,
+      "truncated": 24
+    },
+    "svamp": {
+      "n": 300,
+      "acc": 0.6433,
+      "mean_tokens": 151.2,
+      "truncated": 10
+    }
+  }
+}

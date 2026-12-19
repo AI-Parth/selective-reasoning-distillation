@@ -1,0 +1,24 @@
+{
+  "files": [
+    "compute.json",
+    "config.json",
+    "environment.json",
+    "error_256",
+    "error_256_eval.jsonl",
+    "error_256_eval.summary.json",
+    "error_32",
+    "error_32_eval.jsonl",
+    "error_32_eval.summary.json",
+    "metrics.json",
+    "predictions.jsonl",
+    "random_256",
+    "random_256_eval.jsonl",
+    "random_256_eval.summary.json",
+    "random_32",
+    "random_32_eval.jsonl",
+    "random_32_eval.summary.json",
+    "stderr.log",
+    "stdout.log",
+    "training_log.jsonl"
+  ]
+}

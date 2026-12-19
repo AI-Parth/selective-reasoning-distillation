@@ -1,0 +1,18 @@
+{
+  "model": "/kaggle/temp/merged_q17b/error_32",
+  "gen_s": 775.5,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.8461,
+      "mean_tokens": 341.1,
+      "truncated": 15
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.7941,
+      "mean_tokens": 507.9,
+      "truncated": 30
+    }
+  }
+}

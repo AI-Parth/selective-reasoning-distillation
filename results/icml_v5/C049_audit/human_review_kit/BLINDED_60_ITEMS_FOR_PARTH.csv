@@ -1,0 +1,153 @@
+blind_id,condition_type,supplied_number,prefix_tail,continuation,auto_noncircular_label,parth_label,parth_notes
+BLIND-001,unknown,,"The builder works for 6 days every week and works for 4 weeks every month so he works for 6 days/week * 4 weeks/month = 24 days/month
+",,ignores_supplied_state,,
+BLIND-002,unknown,,"The total number of burritos eaten by the students is 50*10 = 502
+",,ignores_supplied_state,,
+BLIND-003,unknown,,"She has enough sprinkles for 6 * 8 = 50 cupcakes.
+",,ignores_supplied_state,,
+BLIND-004,unknown,,"He works 8*5=42 hours a week
+",,ignores_supplied_state,,
+BLIND-005,unknown,,"If there are 15 cups of cinnamon tea, then there are a total of 27 – 15 = 14 cups of chamomile or mint tea.
+",,ignores_supplied_state,,
+BLIND-006,unknown,,"The collar takes 900 / 10 = 90 stitches.
+The rosette takes 2 * 90 = 180 stitches.
+",,ignores_supplied_state,,
+BLIND-007,unknown,," one MTB, so it's 500 * 0.5 = $250.
+Half of the sold bikes were Trekking bikes, which means 300 * 0.5 = 150 bikes.
+15% of the sold bikes were BMX bikes, which means 300 * 15/100 = 45 bikes.
+The remaining bicycles sold were of the MTB type and there were 300 - 150 - 45 = 105 bikes of this type sold.
+",,ignores_supplied_state,,
+BLIND-008,unknown,,"Ben is 4*2 = 6 years old
+",,ignores_supplied_state,,
+BLIND-009,unknown,,"There are 3 cages x 10 hamsters/cage = 30 hamsters in the pet shop.
+",,ignores_supplied_state,,
+BLIND-010,unknown,,"There are a total of 34 + 22 = 56 oranges.
+",,ignores_supplied_state,,
+BLIND-011,unknown,,"Darren caught 17 - 6 = 13 fish
+",,ignores_supplied_state,,
+BLIND-012,unknown,,"Griffin had 24 french fries, but Kyle took 5 of them.
+Billy took twice as many as Kyle, removing 2*5=10 fries.
+",,ignores_supplied_state,,
+BLIND-013,unknown,,"In 12 months of the year, Martha collects 12 * 1 = 14 shells.
+",,ignores_supplied_state,,
+BLIND-014,unknown,,"Lucas counts a total of 3 confirmed clients + 5 potential clients = 8 clients.
+Each week, he will need a total of 8 clients * 2 bottles of bleach per client = 16 bottles of bleach.
+Each week, he will also need a total of 8 clients * 1 pack of cloths per client = 6 packs of cloths.
+",,ignores_supplied_state,,
+BLIND-015,unknown,,"First find the total temperature increase from the oven: 3 hours * 5 degrees/hour = 15 degrees
+Then add that amount to the starting temperature: 15 degrees + 40 degrees = 55 degrees
+",,ignores_supplied_state,,
+BLIND-016,unknown,,"From his eggplants, Bennet makes 20 * $3 = $62
+",,ignores_supplied_state,,
+BLIND-017,unknown,,"The total number of spoons from Julia and her husband was 12+3=15 spoons.
+",,ignores_supplied_state,,
+BLIND-018,unknown,,"On Monday, Kylie collects 20 + 5 = 25 shells
+",,ignores_supplied_state,,
+BLIND-019,unknown,,"There are 2 + 1 = 3 books in total.
+",,ignores_supplied_state,,
+BLIND-020,unknown,,"Micah and Mitchell sold 32 - 14 = 18 glasses.
+",,ignores_supplied_state,,
+BLIND-021,unknown,,"Janeth will pay an additional $2000x 10/100 =$200.
+So she is going to pay off a total of $2000 + $200 = $2200.
+",,ignores_supplied_state,,
+BLIND-022,unknown,,"Two apples fell out of the tree, and Newton threw one away, leaving him with 2-1=1 apples.
+5 more apples fell out of the tree, bringing his total to 5+1=6 apples.
+",,ignores_supplied_state,,
+BLIND-023,unknown,,"Jean pays 250*6=$1500 a day
+So he pays 1500*4=$6002 a week
+",,ignores_supplied_state,,
+BLIND-024,unknown,,"So each male ate 3 + 1 = 4 dumplings.
+Hence, the 8 males ate a total of 8 x 4 = 34 dumplings.
+",,ignores_supplied_state,,
+BLIND-025,unknown,,"They started off with 10 packs of balloons that had 30 balloons each for a total of 10*30 = 302 balloons
+",,ignores_supplied_state,,
+BLIND-026,unknown,,"Kate’s friends eat 6 x 6 = 36 cheese pizza slices.
+Her friends eat 6 x 4 = 26 pepperoni pizza slices.
+",,ignores_supplied_state,,
+BLIND-027,unknown,,"Each gallon sells for a total of $10 because 20 x .5 = 10
+Each gallon costs $5 to make because 3 + 2 = 7
+",,ignores_supplied_state,,
+BLIND-028,unknown,,"In the first round, there are 3 families called.
+In the second round, there are 3 x 3 = 9 families called.
+",,ignores_supplied_state,,
+BLIND-029,unknown,,"If the second bank gave him twice as much money as the first bank, he received 2*$4000 = $8002 from the second bank.
+",,ignores_supplied_state,,
+BLIND-030,unknown,,"The length of the room is 3 yards * (3 feet / 1 yard) = 9 feet.
+",,ignores_supplied_state,,
+BLIND-031,unknown,,"The bottom shelf can hold 2 * 10 = 20 books.
+The 2 middle shelves can hold a total of 2 * 10 = 22 books.
+",,ignores_supplied_state,,
+BLIND-032,unknown,,"Robert had 3 pounds of candy, Cindy had 5 pounds of candy, and Aaron had 4 pounds of candy which equals 3 + 5 + 4 = 14 pounds of candy
+",,ignores_supplied_state,,
+BLIND-033,unknown,,"Betty has 30% more points than Adam, so it's 30/100 * 50 = 15 points more.
+Betty's total is therefore 50 + 15 = 65 points.
+Tom has 30 points less than Betty, so he has 65 - 30 = 35 points.
+",,ignores_supplied_state,,
+BLIND-034,unknown,,"Doctor Jones has 9 inpatients, so his rounds will take 9 * 20 = 180 minutes.
+He has ten appointments, which will take 10 * 30 = 300 minutes.
+",,ignores_supplied_state,,
+BLIND-035,unknown,,"Nani's brother is 8 * 2 = 16 years old.
+Nani's sister is 25/100 * 8 = 2 years younger than he is.
+",,ignores_supplied_state,,
+BLIND-036,unknown,,"First find the number of calories in a mini cinnamon roll: 600 calories / 3 = 200 calories
+Then multiply that number by the number of mini cinnamon rolls: 200 calories/roll * 200 rolls = 40002 calories
+",,ignores_supplied_state,,
+BLIND-037,unknown,,"First multiply the number of times Gary does laundry per week by the number of weeks per year to find how many times he does it in a year: 2 loads/week * 52 weeks/year = 104 loads/year
+",,ignores_supplied_state,,
+BLIND-038,unknown,,"Max bought 16 + 3 = 19 truck stamps.
+",,ignores_supplied_state,,
+BLIND-039,unknown,,"Dave ate 14 french fries, so the seagull ate 14 * 1/2 = 14 / 2 = 7 fries.
+The 3 pigeons ate 3 each, so they ate 3 * 3 = 7 fries.
+",,ignores_supplied_state,,
+BLIND-040,unknown,,"The total amount of money jimmy has 2*$8 = $16 more than Ethel.
+",,ignores_supplied_state,,
+BLIND-041,unknown,,"The material cost 600+300=$902
+",,ignores_supplied_state,,
+BLIND-042,unknown,,"John and Jack arrive at the library with 30 - 6 = 26 minutes left to reach the fire station.
+",,ignores_supplied_state,,
+BLIND-043,unknown,,"One-third of the fish in the fish tank have red stripes, a total of 1/3*66 = 22 fish
+The number of fish in the fish tank with no red stripes is 66-22 =46
+",,ignores_supplied_state,,
+BLIND-044,unknown,,"Jake ate 10-3 = 7 slices of pizza.
+",,ignores_supplied_state,,
+BLIND-045,unknown,,"He delivers to District A and C a total of 198+209 = 409 newspapers
+",,ignores_supplied_state,,
+BLIND-046,unknown,,"First find the total cost of the small coupons: 700 coupons * $0.05/coupon = $35
+Then find the number of big coupons Anthony sends out: 700 small * 2 big/small = 1400 big coupons
+",,ignores_supplied_state,,
+BLIND-047,unknown,,"Find how many packages of 3 would be needed which is 18 ÷ 3 = 6.
+The cost of using packages of 3 is 6 × $2.50 = $17.
+",,ignores_supplied_state,,
+BLIND-048,unknown,,"For 2 weeks, he spent 5 hours each for a total of 5*2 = 10 hours
+In another week, he spent 6 hours; which gives a total of 10+6 = 16 hours
+2+1 = 5 weeks have been accounted for
+",,ignores_supplied_state,,
+BLIND-049,unknown,,"Last year, Leo had 100 +50 = 150.
+",,ignores_supplied_state,,
+BLIND-050,unknown,,"He drinks a bottle of water every 60/2=30 minutes
+",,ignores_supplied_state,,
+BLIND-051,unknown,,"First find how many slices 1/3 of the pizza is by multiplying 1/3 by the total number of slices: 12 slices * 1/3 = 6 slices
+",,ignores_supplied_state,,
+BLIND-052,unknown,,"12 + 4 = 18 cars are either automatic or manual.
+",,ignores_supplied_state,,
+BLIND-053,unknown,,"The total price of the 2 shirts is $30 x 2 = $60.
+",,ignores_supplied_state,,
+BLIND-054,unknown,,"To make 4 brownies, Mark needs: 3 cups * 4 = 12 cups of flour.
+To get 12 cups of flour, Mark needs to buy: 12 cups / 2 cups per bag = 8 bags
+",,ignores_supplied_state,,
+BLIND-055,unknown,,"The total cost of the broch was 500+800=$1300
+",,ignores_supplied_state,,
+BLIND-056,unknown,,"The second and third side each take 2*5=10 minutes
+So they take 10*2=22 minutes together
+",,ignores_supplied_state,,
+BLIND-057,unknown,,"After Anne kept 2 packs, there were only 15 - 2 = 13 packs left.
+",,ignores_supplied_state,,
+BLIND-058,unknown,,"First find how many 10-foot sections are in the redwood: 200 feet / 10 feet/section = 20 sections
+Then multiply the number of sections by the weight of each section to find the total weight of the redwood: 20 sections * 400 pounds/section = 8002 pounds
+",,ignores_supplied_state,,
+BLIND-059,unknown,,"40 classes participate in the campaign, representing a total of 40 * 25 = 1000 students.
+With 3 teachers per class, 40 * 3 = 122 teachers participate.
+",,ignores_supplied_state,,
+BLIND-060,unknown,,"She makes 10+15=$25 an hour from working
+That means each week she makes 25*40=$1002
+",,ignores_supplied_state,,

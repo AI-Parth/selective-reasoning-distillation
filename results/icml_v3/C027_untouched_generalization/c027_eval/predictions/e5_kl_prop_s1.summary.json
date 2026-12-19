@@ -1,0 +1,30 @@
+{
+  "model": "e5_kl_prop_s1",
+  "gen_s": 567.3,
+  "by_ds": {
+    "amc23": {
+      "n": 40,
+      "acc": 0.275,
+      "mean_tokens": 907.7,
+      "truncated": 26
+    },
+    "calc_mawps": {
+      "n": 520,
+      "acc": 0.6731,
+      "mean_tokens": 337.5,
+      "truncated": 59
+    },
+    "gsm_symbolic_500": {
+      "n": 500,
+      "acc": 0.64,
+      "mean_tokens": 400.9,
+      "truncated": 20
+    },
+    "multiarith": {
+      "n": 180,
+      "acc": 0.9667,
+      "mean_tokens": 208.0,
+      "truncated": 2
+    }
+  }
+}

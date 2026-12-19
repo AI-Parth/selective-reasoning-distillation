@@ -1,0 +1,32 @@
+{
+  "frozen_ist": "2026-12-18 20:18 IST",
+  "status": "FROZEN_PRE_C052_EVAL",
+  "primary_estimand": "equal_benchmark_macro_accuracy_Strong8_minus_Random8",
+  "suite_sha256": "312a2af778a53f46",
+  "total_items": 970,
+  "zero_overlap_with_all_prior_c001_c050": true,
+  "sources": {
+    "minervamath_test": {
+      "repo": "math-ai/minervamath",
+      "split": "test",
+      "raw_n": 272,
+      "kept_n": 270,
+      "format": "open_math_expr"
+    },
+    "mmlu_pro_math_test": {
+      "repo": "TIGER-Lab/MMLU-Pro",
+      "split": "test (category=math)",
+      "raw_n": 1351,
+      "kept_n": 400,
+      "format": "mc_letter_A_J_preserved"
+    },
+    "mmlu_pro_physics_test": {
+      "repo": "TIGER-Lab/MMLU-Pro",
+      "split": "test (category=physics)",
+      "raw_n": 1299,
+      "kept_n": 300,
+      "format": "mc_letter_A_J_preserved"
+    }
+  },
+  "total_excluded": 117
+}

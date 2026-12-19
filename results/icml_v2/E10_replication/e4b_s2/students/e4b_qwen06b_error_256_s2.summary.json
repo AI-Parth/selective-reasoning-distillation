@@ -1,0 +1,26 @@
+{
+  "name": "e4b_qwen06b_error_256_s2",
+  "model": "qwen06b",
+  "arm": "error",
+  "span": 256,
+  "seed": 2,
+  "n_rollouts": 640,
+  "sup_tokens": 20480,
+  "opt_steps": 160,
+  "train_s": 413.0,
+  "eval_s": 774.2,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.6998,
+      "mean_tokens": 372.9,
+      "truncated": 62
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.6807,
+      "mean_tokens": 533.6,
+      "truncated": 43
+    }
+  }
+}

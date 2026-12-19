@@ -1,0 +1,18 @@
+{
+  "id": "parthasati/small-model-e5-s2",
+  "title": "small-model-e5-s2",
+  "code_file": "e5_s2.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "parthasati/small-model-rollouts",
+    "parthasati/small-model-students"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

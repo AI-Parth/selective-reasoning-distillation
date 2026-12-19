@@ -1,0 +1,18 @@
+{
+  "id": "riyaas06/small-model-c052-rand-lora-ctrl",
+  "title": "small-model-c052-rand-lora-ctrl",
+  "code_file": "c052_rand_lora_ctrl.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "riyaas06/small-model-rollouts",
+    "riyaas06/small-model-c056-adapters"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

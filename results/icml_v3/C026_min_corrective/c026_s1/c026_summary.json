@@ -1,0 +1,193 @@
+{
+  "experiment_id": "c026-63-min-corr-s1",
+  "seed": 1,
+  "wall_s": 5912.8,
+  "runs": [
+    {
+      "name": "c026_strong_0_s1",
+      "arm": "strong_0",
+      "total_s": 1683.0,
+      "tokens": 124800,
+      "pos_mask_sha256": "b9bc2609d59d6e3e",
+      "mask_stats": {
+        "gap": 7.225641025641026,
+        "distance": 1.093505608974359,
+        "nll": 0.062418746525087415,
+        "strong": 0.0,
+        "moderate": 0.0,
+        "aligned": 64.0,
+        "shortage_tokens": 0,
+        "n_traces": 1950
+      },
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7089,
+          "mean_tokens": 331.8,
+          "truncated": 32
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.6975,
+          "mean_tokens": 475.9,
+          "truncated": 34
+        }
+      }
+    },
+    {
+      "name": "c026_strong_4_s1",
+      "arm": "strong_4",
+      "total_s": 1721.8,
+      "tokens": 124800,
+      "pos_mask_sha256": "40199fa0c693ae7b",
+      "mask_stats": {
+        "gap": 7.1866666666666665,
+        "distance": 1.0943108974358975,
+        "nll": 0.6984352314118774,
+        "strong": 4.0,
+        "moderate": 0.0,
+        "aligned": 60.0,
+        "shortage_tokens": 0,
+        "n_traces": 1950
+      },
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7202,
+          "mean_tokens": 353.1,
+          "truncated": 42
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.6975,
+          "mean_tokens": 513.8,
+          "truncated": 42
+        }
+      }
+    },
+    {
+      "name": "c026_strong_8_s1",
+      "arm": "strong_8",
+      "total_s": 1731.5,
+      "tokens": 124800,
+      "pos_mask_sha256": "2e2060fe5f57e11f",
+      "mask_stats": {
+        "gap": 7.145128205128205,
+        "distance": 1.0961117788461539,
+        "nll": 1.051162401153109,
+        "strong": 8.0,
+        "moderate": 0.0,
+        "aligned": 56.0,
+        "shortage_tokens": 0,
+        "n_traces": 1950
+      },
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7225,
+          "mean_tokens": 357.7,
+          "truncated": 46
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.6933,
+          "mean_tokens": 520.0,
+          "truncated": 41
+        }
+      }
+    },
+    {
+      "name": "c026_mod_8_s1",
+      "arm": "mod_8",
+      "total_s": 1666.6,
+      "tokens": 124800,
+      "pos_mask_sha256": "9a0536a1ad70ee4e",
+      "mask_stats": {
+        "gap": 6.976410256410256,
+        "distance": 1.08765625,
+        "nll": 0.21848013296150245,
+        "strong": 0.0,
+        "moderate": 8.0,
+        "aligned": 56.0,
+        "shortage_tokens": 0,
+        "n_traces": 1950
+      },
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7225,
+          "mean_tokens": 345.3,
+          "truncated": 41
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.7143,
+          "mean_tokens": 501.3,
+          "truncated": 41
+        }
+      }
+    },
+    {
+      "name": "c026_rand_8_s1",
+      "arm": "rand_8",
+      "total_s": 1690.3,
+      "tokens": 124800,
+      "pos_mask_sha256": "57630300f609f9f1",
+      "mask_stats": {
+        "gap": 7.691282051282052,
+        "distance": 1.1204607371794872,
+        "nll": 0.19679268962966326,
+        "strong": 1.2364102564102564,
+        "moderate": 1.0676923076923077,
+        "aligned": 61.695897435897436,
+        "shortage_tokens": 0,
+        "n_traces": 1950
+      },
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7074,
+          "mean_tokens": 338.7,
+          "truncated": 26
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.7101,
+          "mean_tokens": 495.8,
+          "truncated": 35
+        }
+      }
+    },
+    {
+      "name": "c026_strong_16_s1",
+      "arm": "strong_16",
+      "total_s": 1734.9,
+      "tokens": 124800,
+      "pos_mask_sha256": "8fb58023ed0e8d6d",
+      "mask_stats": {
+        "gap": 7.036923076923077,
+        "distance": 1.1452103365384616,
+        "nll": 1.4713211735022755,
+        "strong": 14.937435897435897,
+        "moderate": 0.0,
+        "aligned": 49.0625641025641,
+        "shortage_tokens": 2072,
+        "n_traces": 1950
+      },
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.743,
+          "mean_tokens": 371.5,
+          "truncated": 48
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.6639,
+          "mean_tokens": 547.6,
+          "truncated": 52
+        }
+      }
+    }
+  ]
+}

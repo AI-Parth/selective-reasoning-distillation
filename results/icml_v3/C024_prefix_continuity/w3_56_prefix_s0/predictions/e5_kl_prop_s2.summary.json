@@ -1,0 +1,54 @@
+{
+  "model": "e5_kl_prop_s2",
+  "gen_s": 624.2,
+  "conditions": {
+    "chain::D": {
+      "n": 192,
+      "acc": 0.9844,
+      "mean_suffix_tok": 106.1,
+      "truncated": 0
+    },
+    "chain::E": {
+      "n": 192,
+      "acc": 0.0,
+      "mean_suffix_tok": 105.1,
+      "truncated": 0
+    },
+    "chain::equiv": {
+      "n": 192,
+      "acc": 0.151,
+      "mean_suffix_tok": 117.5,
+      "truncated": 0
+    },
+    "chain::omit": {
+      "n": 192,
+      "acc": 0.9896,
+      "mean_suffix_tok": 206.2,
+      "truncated": 0
+    },
+    "gsm::D": {
+      "n": 587,
+      "acc": 0.7274,
+      "mean_suffix_tok": 153.6,
+      "truncated": 15
+    },
+    "gsm::E": {
+      "n": 587,
+      "acc": 0.1925,
+      "mean_suffix_tok": 179.1,
+      "truncated": 20
+    },
+    "gsm::equiv": {
+      "n": 587,
+      "acc": 0.431,
+      "mean_suffix_tok": 213.7,
+      "truncated": 17
+    },
+    "gsm::omit": {
+      "n": 587,
+      "acc": 0.7104,
+      "mean_suffix_tok": 289.8,
+      "truncated": 25
+    }
+  }
+}

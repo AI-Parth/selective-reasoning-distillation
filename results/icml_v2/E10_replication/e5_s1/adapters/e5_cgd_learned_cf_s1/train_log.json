@@ -1,0 +1,26 @@
+{
+  "name": "e5_cgd_learned_cf_s1",
+  "arm": "cgd_learned_cf",
+  "n_train_items": 2013,
+  "n_supervised_tokens": 128832,
+  "pres_lambda": 0.0,
+  "steps": 167,
+  "train_s": 1041.4,
+  "val": [
+    {
+      "step": 0,
+      "kd": 0.4082125145196915,
+      "top1_agree": 0.8909174619118373
+    },
+    {
+      "step": 100,
+      "kd": 0.3536220772067706,
+      "top1_agree": 0.9025045853853225
+    },
+    {
+      "step": 167,
+      "kd": 0.35212845126787823,
+      "top1_agree": 0.9034857151905695
+    }
+  ]
+}

@@ -1,0 +1,89 @@
+{
+  "wall_h": 1.37,
+  "n_rollouts": 3629,
+  "tokens_per_epoch": 116128,
+  "arms": {
+    "pre": {
+      "offset": "[p0-32, p0)",
+      "gsm8k": 0.6952,
+      "math": 0.6975,
+      "fix_flip": 0.3825,
+      "keep_agree": 0.9797,
+      "I_to_C": 168,
+      "C_to_I": 98,
+      "truncated": 19
+    },
+    "post": {
+      "offset": "[p0, p0+32)",
+      "gsm8k": 0.7187,
+      "math": 0.6975,
+      "fix_flip": 0.3737,
+      "keep_agree": 0.974,
+      "I_to_C": 198,
+      "C_to_I": 97,
+      "truncated": 49
+    },
+    "sym": {
+      "offset": "[p0-16, p0+16)",
+      "gsm8k": 0.7127,
+      "math": 0.7101,
+      "fix_flip": 0.3789,
+      "keep_agree": 0.9746,
+      "I_to_C": 178,
+      "C_to_I": 85,
+      "truncated": 33
+    },
+    "rand": {
+      "offset": "[r, r+32)",
+      "gsm8k": 0.7165,
+      "math": 0.6975,
+      "fix_flip": 0.3702,
+      "keep_agree": 0.9775,
+      "I_to_C": 182,
+      "C_to_I": 84,
+      "truncated": 32
+    }
+  },
+  "contrasts_gsm8k": {
+    "post - pre": {
+      "delta": 0.0235,
+      "ci95": [
+        0.0,
+        0.047
+      ],
+      "p": 0.06008
+    },
+    "post - sym": {
+      "delta": 0.0061,
+      "ci95": [
+        -0.0144,
+        0.0273
+      ],
+      "p": 0.61719
+    },
+    "post - rand": {
+      "delta": 0.0023,
+      "ci95": [
+        -0.0205,
+        0.0243
+      ],
+      "p": 0.89302
+    },
+    "sym - pre": {
+      "delta": 0.0174,
+      "ci95": [
+        -0.0045,
+        0.0387
+      ],
+      "p": 0.13151
+    },
+    "rand - pre": {
+      "delta": 0.0212,
+      "ci95": [
+        -0.0008,
+        0.044
+      ],
+      "p": 0.07226
+    }
+  }
+}

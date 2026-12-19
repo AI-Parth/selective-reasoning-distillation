@@ -1,0 +1,206 @@
+{
+  "datasets": {
+    "gsm8k": {
+      "arms": {
+        "uniform_rand": {
+          "n_seeds": 3,
+          "acc_pct": 72.4,
+          "R_pct": 41.03,
+          "K_pct": 89.89,
+          "regressions_mean": 85.7
+        },
+        "student_entropy": {
+          "n_seeds": 3,
+          "acc_pct": 72.48,
+          "R_pct": 40.96,
+          "K_pct": 90.04,
+          "regressions_mean": 84.3
+        },
+        "teacher_margin": {
+          "n_seeds": 3,
+          "acc_pct": 69.8,
+          "R_pct": 40.82,
+          "K_pct": 85.95,
+          "regressions_mean": 119.0
+        },
+        "dial_opd": {
+          "n_seeds": 3,
+          "acc_pct": 72.38,
+          "R_pct": 44.21,
+          "K_pct": 88.08,
+          "regressions_mean": 101.0
+        },
+        "tip_soft_or": {
+          "n_seeds": 3,
+          "acc_pct": 71.8,
+          "R_pct": 41.95,
+          "K_pct": 88.43,
+          "regressions_mean": 98.0
+        },
+        "entropy_cov32": {
+          "n_seeds": 3,
+          "acc_pct": 71.57,
+          "R_pct": 39.34,
+          "K_pct": 89.53,
+          "regressions_mean": 88.7
+        },
+        "dial_opd_cov32": {
+          "n_seeds": 3,
+          "acc_pct": 73.11,
+          "R_pct": 45.34,
+          "K_pct": 88.59,
+          "regressions_mean": 96.7
+        },
+        "tip_cov32": {
+          "n_seeds": 3,
+          "acc_pct": 72.71,
+          "R_pct": 41.81,
+          "K_pct": 89.93,
+          "regressions_mean": 85.3
+        }
+      },
+      "aligned_generality_pairs": {
+        "entropy_cov32_vs_student_entropy": {
+          "delta_pp": -0.91,
+          "ci95_pp": [
+            -2.2,
+            0.35
+          ],
+          "dR_pp": -1.62,
+          "dK_pp": -0.51,
+          "dK_ci95": [
+            -1.85,
+            0.79
+          ]
+        },
+        "dial_opd_cov32_vs_dial_opd": {
+          "delta_pp": 0.73,
+          "ci95_pp": [
+            -0.48,
+            1.95
+          ],
+          "dR_pp": 1.13,
+          "dK_pp": 0.51,
+          "dK_ci95": [
+            -0.83,
+            1.85
+          ]
+        },
+        "tip_cov32_vs_tip_soft_or": {
+          "delta_pp": 0.91,
+          "ci95_pp": [
+            -0.38,
+            2.25
+          ],
+          "dR_pp": -0.14,
+          "dK_pp": 1.5,
+          "dK_ci95": [
+            0.16,
+            2.87
+          ]
+        }
+      }
+    },
+    "math500_l1-3": {
+      "arms": {
+        "uniform_rand": {
+          "n_seeds": 3,
+          "acc_pct": 70.03,
+          "R_pct": 28.77,
+          "K_pct": 88.28,
+          "regressions_mean": 19.3
+        },
+        "student_entropy": {
+          "n_seeds": 3,
+          "acc_pct": 67.37,
+          "R_pct": 26.03,
+          "K_pct": 85.66,
+          "regressions_mean": 23.7
+        },
+        "teacher_margin": {
+          "n_seeds": 3,
+          "acc_pct": 65.55,
+          "R_pct": 28.77,
+          "K_pct": 81.82,
+          "regressions_mean": 30.0
+        },
+        "dial_opd": {
+          "n_seeds": 3,
+          "acc_pct": 69.05,
+          "R_pct": 32.88,
+          "K_pct": 85.05,
+          "regressions_mean": 24.7
+        },
+        "tip_soft_or": {
+          "n_seeds": 3,
+          "acc_pct": 66.53,
+          "R_pct": 28.77,
+          "K_pct": 83.23,
+          "regressions_mean": 27.7
+        },
+        "entropy_cov32": {
+          "n_seeds": 3,
+          "acc_pct": 70.03,
+          "R_pct": 28.31,
+          "K_pct": 88.48,
+          "regressions_mean": 19.0
+        },
+        "dial_opd_cov32": {
+          "n_seeds": 3,
+          "acc_pct": 67.51,
+          "R_pct": 29.22,
+          "K_pct": 84.44,
+          "regressions_mean": 25.7
+        },
+        "tip_cov32": {
+          "n_seeds": 3,
+          "acc_pct": 71.01,
+          "R_pct": 33.33,
+          "K_pct": 87.68,
+          "regressions_mean": 20.3
+        }
+      },
+      "aligned_generality_pairs": {
+        "entropy_cov32_vs_student_entropy": {
+          "delta_pp": 2.66,
+          "ci95_pp": [
+            -0.0,
+            5.46
+          ],
+          "dR_pp": 2.28,
+          "dK_pp": 2.83,
+          "dK_ci95": [
+            -0.2,
+            5.86
+          ]
+        },
+        "dial_opd_cov32_vs_dial_opd": {
+          "delta_pp": -1.54,
+          "ci95_pp": [
+            -4.34,
+            1.26
+          ],
+          "dR_pp": -3.65,
+          "dK_pp": -0.61,
+          "dK_ci95": [
+            -3.84,
+            2.63
+          ]
+        },
+        "tip_cov32_vs_tip_soft_or": {
+          "delta_pp": 4.48,
+          "ci95_pp": [
+            1.26,
+            7.98
+          ],
+          "dR_pp": 4.57,
+          "dK_pp": 4.44,
+          "dK_ci95": [
+            1.01,
+            8.08
+          ]
+        }
+      }
+    }
+  }
+}

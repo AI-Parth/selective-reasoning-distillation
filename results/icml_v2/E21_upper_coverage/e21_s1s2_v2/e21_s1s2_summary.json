@@ -1,0 +1,136 @@
+{
+  "experiment_id": "C019_E21_upper_coverage_s1s2",
+  "seeds": [
+    1,
+    2
+  ],
+  "wall_s": 6299.6,
+  "runs": [
+    {
+      "name": "c006_cov_75pct_s1",
+      "seed": 1,
+      "arm": "cov_75pct",
+      "total_s": 1912.7,
+      "tokens": 128832,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7346,
+          "mean_tokens": 379.4,
+          "truncated": 64
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.7185,
+          "mean_tokens": 543.8,
+          "truncated": 48
+        }
+      }
+    },
+    {
+      "name": "c006_cov_87_5pct_s1",
+      "seed": 1,
+      "arm": "cov_87_5pct",
+      "total_s": 1837.8,
+      "tokens": 128832,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7255,
+          "mean_tokens": 351.6,
+          "truncated": 42
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.6933,
+          "mean_tokens": 516.8,
+          "truncated": 43
+        }
+      }
+    },
+    {
+      "name": "c006_cov_100pct_s1",
+      "seed": 1,
+      "arm": "cov_100pct",
+      "total_s": 1735.2,
+      "tokens": 128832,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.6922,
+          "mean_tokens": 324.6,
+          "truncated": 24
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.7185,
+          "mean_tokens": 489.7,
+          "truncated": 33
+        }
+      }
+    },
+    {
+      "name": "c006_cov_75pct_s2",
+      "seed": 2,
+      "arm": "cov_75pct",
+      "total_s": 1858.3,
+      "tokens": 128832,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7339,
+          "mean_tokens": 371.6,
+          "truncated": 51
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.6723,
+          "mean_tokens": 548.2,
+          "truncated": 52
+        }
+      }
+    },
+    {
+      "name": "c006_cov_87_5pct_s2",
+      "seed": 2,
+      "arm": "cov_87_5pct",
+      "total_s": 1818.3,
+      "tokens": 128832,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7339,
+          "mean_tokens": 361.9,
+          "truncated": 49
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.7059,
+          "mean_tokens": 530.2,
+          "truncated": 42
+        }
+      }
+    },
+    {
+      "name": "c006_cov_100pct_s2",
+      "seed": 2,
+      "arm": "cov_100pct",
+      "total_s": 1746.7,
+      "tokens": 128832,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.6899,
+          "mean_tokens": 330.4,
+          "truncated": 30
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.7059,
+          "mean_tokens": 497.1,
+          "truncated": 33
+        }
+      }
+    }
+  ]
+}

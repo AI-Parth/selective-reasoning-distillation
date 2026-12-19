@@ -1,0 +1,55 @@
+{
+  "model": "e1a_error_32_s0",
+  "budgets": {
+    "1024": {
+      "gen_s": 578.2,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.6839,
+          "mean_tokens": 337.0,
+          "truncated": 30,
+          "repetition_loops": 5
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.7101,
+          "mean_tokens": 478.4,
+          "truncated": 31,
+          "repetition_loops": 1
+        }
+      }
+    },
+    "2048": {
+      "gen_s": 738.5,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.6846,
+          "mean_tokens": 347.7,
+          "truncated": 14,
+          "repetition_loops": 5
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.7311,
+          "mean_tokens": 555.8,
+          "truncated": 9,
+          "repetition_loops": 0
+        }
+      }
+    },
+    "4096_math_only": {
+      "gen_s": 324.4,
+      "by_ds": {
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.7479,
+          "mean_tokens": 579.6,
+          "truncated": 3,
+          "repetition_loops": 0
+        }
+      }
+    }
+  }
+}

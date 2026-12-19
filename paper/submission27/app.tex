@@ -1,0 +1,83 @@
+
+\clearpage
+\appendix
+\onecolumn
+\section{Reproducing the Selection Rules}
+\label{app:train}
+\subsection{Data construction}
+We index GSM8K training questions from zero. For Qwen we encode the string \texttt{gsm8k-train-} followed by the decimal index. A question enters the diagnostic split if its MD5 digest, interpreted as a hexadecimal integer, is divisible by four. This yields 5,604 training and 1,869 diagnostic questions. Both rollouts of a question stay together. The Llama replication uses indices 0 through 3,999. This pool includes 1,013 questions from the Qwen diagnostic split, which we consequently use for Qwen diagnostics only.
+
+The instruction appended to the question asks for a step-by-step solution and a final answer in \verb|\boxed{}|. We use the model's chat template. For each training problem we allow up to 768 generated tokens per rollout. One rollout is greedy and the other uses temperature 0.7 and nucleus probability 0.95, with sampling seed 1 for the main Qwen archive and 42 for Llama. We score the student continuation under teacher forcing. Window coordinates start at zero at the first token with teacher probability below 0.1. The context preceding the first labelled position remains available to the model.
+
+For the Qwen substitution probe we take the greedy failed rollouts from the diagnostic split. For each position $t$ considered separately, we concatenate the prompt, the original tokens before $t$, and the teacher's highest-probability token. We request a greedy continuation of up to $\max(16,768-t)$ tokens, where $t$ is zero-based in the original response. The grader sees the reconstructed full response. An intervention succeeds if this produces a correct final answer. Several sites can belong to the same question. We use these rates descriptively.
+
+\subsection{Allocation and matching}
+\paragraph{Spans.}
+Rank windows by mean $s_t$ and map ranks linearly to $r_i\in[0.05,1]$ in ascending order. Initialize each length at eight. Allow consecutive upgrades through $8,16,32,64,128,256$. For an upgrade costing $d_i$ additional labels, the priority is $r_i^3/d_i$. Take the highest priority upgrade that fits, update the priority for that trace and repeat until the budget is exhausted. The mask contains positions $0,\ldots,\ell_i-1$ in window coordinates. This rule uses observed-token surprise as a proxy for disagreement. Computing the full divergence between distributions would require more than the selected token's likelihood.
+
+\paragraph{Aligned anchors.}
+For a sorted list of $n$ aligned positions, choose the positions at rounded indices $j(n-1)/(k-1)$ for $j=0,\ldots,k-1$ when $k\geq2$. For eight replacements we use $k=56$. Exclude those anchors before matching. For each of the eight strong sites in descending surprise order, choose the closest available candidate in the requested class and remove it from the pool. In the random control, sample without replacement in the corresponding 32-token bin, falling back to unused positions if necessary. For Llama the aligned control instead applies the evenly spaced rule to the unused aligned list.
+
+\paragraph{Offline ranking scores.}
+Let $p$ and $q$ denote the student and teacher probabilities of the archived token and $H$ the student entropy. The teacher margin is the teacher's top probability minus $q$. For the TIP-inspired ranking, let $r$ be the within-window rank mapped linearly to $[0,1]$ with stable tie handling. We score by $1-(1-r(H))(1-r(-\log q))$. For the DIAL-inspired ranking, we use
+\begin{equation}
+|\log q-\log p|\sqrt{L(p,q)}, \qquad L(p,q)=
+\begin{cases}(q-p)/(\log q-\log p)&p\ne q,\\p&p=q.\end{cases}
+\end{equation}
+Each selector takes the highest scores after removing any reserved positions. Uniform selection samples 64 distinct indices per window. These baselines operate on the same frozen traces as the reservation policies.
+
+\subsection{Optimization}
+We use LoRA rank 8 and scale parameter 16 on query, key, value, output, gate, up and down projections. We use AdamW with zero weight decay, initial learning rate $2\times10^{-4}$ and cosine decay. The main Qwen and Llama runs use token batching limits of 6,144 and 4,096 respectively. We accumulate two microbatches per update, averaging the two losses. Each epoch shuffles with the run seed plus the zero-based epoch index. Two epochs thus revisit the same masks in a different order. The matched Qwen experiment uses $1{,}950\times64\times2=249{,}600$ supervised position visits per arm per seed.
+
+\clearpage
+\section{Evaluation and Statistical Details}
+\label{app:external}
+\subsection{Benchmark composition}
+Table~\ref{tab:domains} breaks down Table~\ref{tab:transfer} by benchmark. Only two AIME questions were initially correct, so we pool questions when estimating retention.
+
+\begin{table}[h]
+\centering
+\caption{Qwen3-0.6B accuracy differences by source (pp). Each row averages three paired seeds. The follow-up AQuA row excludes the 27 matches. We retain the initial collection as evaluated for comparability.}
+\label{tab:domains}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Collection & Source & Questions & Eight & Bands & Spans\\
+\midrule
+Initial & Orca-Math &500&3.27&0.27&6.87\\
+ & AQuA numeric &500&1.27&2.60&11.93\\
+ & AMC &43&0.00&2.33&2.33\\
+\midrule
+Follow-up & AQuA numeric &142&$-0.23$&0.70&10.80\\
+ & TheoremQA numeric &585&$-0.68$&0.68&1.88\\
+ & AIME 2024--2025 &30&$-1.11$&$-2.22$&2.22\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Orca-Math examples come from a training split with numeric reference answers extracted from the last number of a solution. The initial AQuA set contains 442 training, 31 validation and 27 test items. For the numeric adaptation we omit answer choices, which can make questions ambiguous. TheoremQA is evaluated from text alone even when a problem refers to a diagram. These evaluations concern the prompts supplied to the models. They should not be compared directly with published scores on the original tasks.
+
+For exact comparisons we lowercase and collapse whitespace in question text. The follow-up filter removes matches to earlier AQuA inputs, and the GSM-Hard filter removes matches to GSM8K test. GSM-Hard is sampled from a training split. An additional sensitivity analysis excludes items whose sets of word five-grams have Jaccard similarity at least 0.8 with earlier project material, including GSM8K training and evaluation inputs. Similarity can reflect shared problem templates. These screens do not establish absence from model pretraining.
+
+\subsection{Decoding and verification}
+Math-Verify compares the parsed answer with the reference. Unparseable outputs score zero. Truncated responses can receive credit if the grader finds the answer. The long-generation study scores each prefix of the same output at four caps (Table~\ref{tab:caps}). The primary analysis uses only the original 1,024-token runs, identified by experiment and cap in addition to policy and seed.
+
+\begin{table}[h]
+\centering
+\caption{Changes in accuracy as the decoding allowance grows (pp). Within each pair the same questions are scored at each limit. The two tasks have different numbers of questions.}
+\label{tab:caps}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Task & Comparison & 512 & 1,024 & 2,048 & 4,096\\
+\midrule
+GSM8K & Eight &1.74&3.01&2.96&3.08\\
+ & Bands &1.52&1.59&1.34&1.26\\
+MATH levels 1--3 & Eight &$-3.36$&$-1.12$&$-0.98$&$-1.12$\\
+ & Bands &0.70&$-0.28$&$-0.28$&$-0.70$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Resampling}
+For a pair of fitted policies, form $d_i=\sum_{s=0}^{2}(Y_{is,1}-Y_{is,0})/3$. Resampling the $d_i$ keeps the three predictions on a question together. We use percentile intervals, typically with 10,000 draws. For macro effects we sample within each benchmark and average the resulting means. For $I$, subtract the two paired differences per question before resampling separately within the two base groups. For the two primary Llama comparisons, randomly flip the signs of the $d_i$ independently across questions in 100,000 draws and compare absolute means. Apply the Holm procedure to the two resulting probabilities. All other intervals are descriptive and unadjusted across the study.
+
+\end{document}

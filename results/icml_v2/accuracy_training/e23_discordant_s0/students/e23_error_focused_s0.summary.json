@@ -1,0 +1,24 @@
+{
+  "model": "e23_error_focused_s0",
+  "gen_s": 770.2,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.7672,
+      "mean_tokens": 350.4,
+      "truncated": 41
+    },
+    "gsm8k_dev": {
+      "n": 256,
+      "acc": 0.8477,
+      "mean_tokens": 313.4,
+      "truncated": 7
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.7269,
+      "mean_tokens": 511.0,
+      "truncated": 38
+    }
+  }
+}

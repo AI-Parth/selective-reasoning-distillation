@@ -1,0 +1,12 @@
+{
+  "name": "e25_q17b_cov_50pct_s0",
+  "arm": "cov_50pct",
+  "model": "Qwen/Qwen3-1.7B",
+  "seed": 0,
+  "n_train_items": 1073,
+  "shortages": 0,
+  "mask_sha256": "5bb5119599863f95",
+  "n_supervised_tokens": 68672,
+  "steps": 155,
+  "train_s": 1019.3
+}

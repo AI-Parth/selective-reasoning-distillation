@@ -1,0 +1,18 @@
+{
+  "model": "e22_aligned_teacher_s1",
+  "gen_s": 813.1,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.7331,
+      "mean_tokens": 394.4,
+      "truncated": 79
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.6765,
+      "mean_tokens": 559.7,
+      "truncated": 46
+    }
+  }
+}

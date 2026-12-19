@@ -1,0 +1,53 @@
+% C041 / C042 Manuscript-Ready Booktabs Tables (Verified C001-C039)
+% Requires \usepackage{booktabs}
+\begin{table}[t]
+\centering
+\caption{Three-seed supervision composition sweep on GSM8K ($n{=}1{,}319$) and MATH-500 L1--3 ($n{=}238$) at fixed 64 labels/trace (\texttt{Qwen3-0.6B}, $128{,}832$ labels/epoch). Conditional repair $R$ and retention $K$ are computed relative to frozen base \texttt{Qwen3-0.6B} ($64.22\%$, $847/1{,}319$).}
+\label{tab:coverage_sweep}
+\begin{tabular}{rrrrrrr}
+\toprule
+Reserved & Realized Aligned & GSM8K (\%) & MATH (\%) & $R$ (\%) & $K$ (\%) & Trunc. \\
+\midrule
+0/64  & 33.9\%  & 71.01 $\pm$ 0.31 & 66.81 & 42.73 & 86.78 & 86.7 \\
+8/64  & 35.5\%  & 72.55 $\pm$ 0.27 & 69.61 & 45.76 & 87.49 & 77.3 \\
+16/64 & 38.5\%  & 73.62 $\pm$ 0.26 & 70.31 & 45.13 & 89.49 & 73.7 \\
+32/64 & 52.3\%  & 73.49 $\pm$ 0.79 & 69.19 & 44.92 & 89.41 & 72.7 \\
+48/64 & 75.0\%  & 73.92 $\pm$ 0.85 & 69.61 & 45.06 & 90.00 & 55.0 \\
+56/64 & 87.5\%  & 73.14 $\pm$ 0.50 & 69.89 & 43.01 & 89.93 & 44.0 \\
+64/64 & 100.0\% & 69.04 $\pm$ 0.16 & 70.45 & 32.06 & 89.65 & 30.3 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Preregistered genuinely unseen external generalization (\texttt{C036}, $n{=}1{,}643$ deduplicated problems; $4{,}050$ overlapping items excluded). Independent pooled ($n{=}1{,}043$) combines \texttt{Orca-Math-500}, \texttt{AQuA-Num-500}, and \texttt{AIMO-AMC-43}. \texttt{GSM-Plus-600} is template-clustered across 490 source templates. All CIs use 10,000 clustered bootstrap draws; Primary Family $p$-values are Holm-adjusted.}
+\label{tab:external_gen}
+\begin{tabular}{lrrrr}
+\toprule
+Contrast (3 Seeds unless noted) & Indep. Pooled (1,043) & Orca-Math (500) & AQuA-Num (500) & GSM-Plus* (600) \\
+\midrule
+P1: \texttt{strong\_8} $-$ \texttt{strong\_0} & \textbf{+2.17} [0.61, 3.80] & +3.27 & +1.27 & \textbf{+4.83} [2.24, 7.44] \\
+P2: \texttt{notch} $-$ \texttt{retain} & \textbf{+1.47} [0.19, 2.78] & +0.27 & +2.60 & $-$0.22 [$-$2.19, 1.75] \\
+S3: \texttt{notch} $-$ \texttt{swap} & +1.02 [$-$0.35, 2.36] & $-$0.80 & +2.80 & +0.17 [$-$1.68, 2.02] \\
+S4: \texttt{notch} $-$ \texttt{strong\_16} & +0.77 [$-$0.51, 2.08] & +0.33 & +1.27 & +1.61 [$-$0.38, 3.64] \\
+S8: \texttt{kl\_prop} $-$ \texttt{sparse} & \textbf{+9.11} [7.19, 11.06] & +6.87 & +11.93 & \textbf{+17.56} [14.25, 20.87] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Three-seed exact single-trajectory nested decoding (\texttt{C037}, 0 prefix drift across all 12 primary checkpoints). Paired 95\% CIs use 10,000 question-cluster bootstrap draws.}
+\label{tab:long_decode}
+\begin{tabular}{llrrrrr}
+\toprule
+Contrast & Dataset & 512 & 1,024 & 2,048 & 4,096 & DiD (4096$-$1024) \\
+\midrule
+\texttt{strong\_8} $-$ \texttt{strong\_0} & GSM8K & +1.74 & +3.01 & +2.96 & \textbf{+3.08} [1.52, 4.62] & +0.08 [$-$0.18, 0.33] \\
+\texttt{strong\_8} $-$ \texttt{strong\_0} & MATH L1--3 & $-$3.36 & $-$1.12 & $-$0.98 & $-$1.12 [$-$4.48, 2.24] & 0.00 [$-$2.24, 2.24] \\
+\texttt{notch} $-$ \texttt{retain} & GSM8K & +1.52 & +1.59 & +1.34 & \textbf{+1.26} [0.05, 2.43] & $-$0.33 [$-$0.66, $-$0.03] \\
+\texttt{notch} $-$ \texttt{retain} & MATH L1--3 & +0.70 & $-$0.28 & $-$0.28 & $-$0.70 [$-$3.50, 2.24] & $-$0.42 [$-$2.66, 1.82] \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,172 @@
+\begin{figure*}[t]
+\centering
+\includegraphics[width=.98\textwidth]{costs.pdf}
+\caption{Accuracy against mean output tokens on stream A. Blue points use fixed prefixes of one through sixteen draws. Diamonds stop at the first repeated answer or a lead of two or three votes, with cap sixteen. A tie goes to the earliest answer, so two fixed draws often give the same decision as one. Connecting lines follow increasing sample counts.}
+\label{fig:curve}
+\end{figure*}
+
+\section{What Does a Two-Vote Lead Buy?}
+\begin{table}[t]
+\caption{The mixed student on stream A. Accuracy is a percentage. Cost includes every generated output token through the stopping point, averaged over questions. Exact exit preserves the corresponding fixed accuracy by construction.}
+\label{tab:main}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+&\multicolumn{2}{c}{GSM8K}&\multicolumn{2}{c}{MATH}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Rule&Acc.&Tokens&Acc.&Tokens\\\midrule
+Greedy&75.97&334&75.63&514\\
+One sample&76.88&336&73.95&510\\
+\V{4}&80.59&1,352&78.15&2,101\\
+\V{8}&81.80&2,708&81.51&4,200\\
+\V{16}&83.17&5,436&81.93&8,382\\\midrule
+\Lk{4}&80.59&875&78.15&1,527\\
+\Lk{8}&81.80&1,787&81.51&3,059\\
+\Lk{16}&83.17&3,562&81.93&5,880\\\midrule
+\R{}&81.50&948&80.67&2,120\\
+\M{} at cap 8&81.88&1,168&81.09&2,348\\
+\textbf{\M{}}&\textbf{81.88}&\textbf{1,376}&\textbf{81.51}&\textbf{3,189}\\
+\T{}&82.79&2,062&82.35&4,050\\
+Beta 0.95&83.09&2,867&81.93&5,003\\
+Window 4&83.09&3,073&81.93&5,354\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\subsection{Accuracy and competing stopping policies}
+On stream A, \M{} answers 1,080 of 1,319 GSM8K questions and 194 of 238 MATH questions correctly (Table~\ref{tab:main}). Relative to greedy decoding, it fixes 114 GSM8K answers and loses 36, a gain of 5.91 percentage points (95\% interval \CI{4.17}{7.73}). On MATH it fixes 24 and loses 10, a gain of 5.88 points \CI{1.26}{10.50}. It uses 3.39 and 4.53 samples on average. The gains require about four and six times the respective greedy output tokens.
+
+The choice of reference vote matters. Compared with \V{8}, \M{} wins 13 and loses 12 GSM8K questions. On MATH it wins two and loses two. Compared with \V{16}, it wins only five and loses 22 on GSM8K ($p=0.0015$), giving up 1.29 points for 74.7\% fewer output tokens. On MATH it wins two and loses three. Figure~\ref{fig:curve} shows how irregular the observed fixed-prefix curve can be on 238 items.
+
+\R{} implements first-to-repeat with a cap of 16 and a plurality fallback. It clears 80\% on both tasks at substantially lower cost. A two-vote lead buys just five more correct GSM8K answers and two more MATH answers on A. On B the GSM8K difference grows to 20 net wins ($27$ wins, $7$ losses). At the other end, \T{} adds twelve net correct GSM8K answers on A while spending 686 more tokens per question. The two-vote threshold is one operating point among several.
+
+We also implement a Beta stopping rule \citep{aggarwal2023adaptive} and a four-answer unanimity window inspired by \citet{esc}. Both are more conservative than \M{} on A. Their GSM8K accuracy comes within one question of the full sixteen-vote result at roughly half of its cost. Appendix~\ref{app:examples} specifies these implementations and their performance on B.
+
+\subsection{The cost of an unchanged decision}
+\begin{table}[t]
+\caption{Paired differences between \M{} and \Lk{8}. Accuracy differences use percentage points. Token savings are relative to exact exit. Brackets give 95\% question bootstrap intervals. Negative savings mean higher cost for \M{}.}
+\label{tab:paired}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Task & Accuracy difference & Savings (\%)\\\midrule
+GSM8K A &$+0.08\ [-0.68,0.76]$&$23.0\ [19.0,27.0]$\\
+GSM8K B &$-0.08\ [-0.91,0.76]$&$22.3\ [18.2,26.5]$\\
+MATH A &$0.00\ [-1.68,1.68]$&$-4.2\ [-14.7,6.6]$\\
+MATH B &$-0.42\ [-2.52,1.68]$&$9.4\ [-1.5,20.2]$\\\bottomrule
+\end{tabular*}
+\end{table}
+
+For GSM8K A the nominal saving over eight samples is 1,332 tokens per question. Of those, 921 are available simply by implementing the same vote with exact early exit. Changing the rule saves a further 411. For MATH A, exact exit alone saves 1,141 tokens, more than the 1,011 saved by \M{}. In fact, \M{} reads fewer samples than \Lk{8} on average (4.53 versus 5.27) while generating more tokens (3,189 versus 3,059). Counting draws reverses the observed cost ranking.
+
+We can reconstruct that reversal directly. Partition the questions by the time at which \M{} stops. For each group sum the tokens saved against \Lk{8}, then divide by the \emph{full} task size. The three terms in each row of Table~\ref{tab:balance} add to the mean saving, up to rounding. On MATH A the questions that stop after two draws save more tokens per benchmark item than they do on GSM8K A. The difference arises later. Cases still open after eight draws cost an extra 860 tokens per MATH item. These cases erase the entire saving from the earlier exits.
+
+\begin{table}[t]
+\caption{Contribution to mean tokens saved against \Lk{8} by \M{} stopping time. Negative values are added costs. Each column uses the full task denominator.}
+\label{tab:balance}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Task&2 draws&3--8&9--16&Total\\\midrule
+GSM8K A&531&97&$-217$&411\\
+GSM8K B&537&103&$-233$&406\\
+MATH A&614&117&$-860$&$-129$\\
+MATH B&770&155&$-645$&280\\\bottomrule
+\end{tabular*}
+\end{table}
+
+Stream B gives 83.02\% on GSM8K and 81.09\% on MATH for \M{}, against 83.09\% and 81.51\% for \Lk{8}. The additional GSM8K saving remains near 22\%. Both MATH intervals for savings include zero (Table~\ref{tab:paired}). Likewise the accuracy intervals admit small losses. A formal equivalence claim would require a prespecified tolerance and sufficient precision.
+
+\section{Where the Tokens Go}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{tail.pdf}
+\caption{Questions and output tokens by stopping time under \M{}. The last group includes every token spent on questions that proceed beyond draw eight. The incremental cost of the extra draws alone is smaller (Table~\ref{tab:tail}).}
+\label{fig:tail}
+\end{figure}
+
+\subsection{Agreement is informative and fallible}
+The first two answers agree on 969 GSM8K questions in A. Of those, 889 are correct (91.74\%). These early exits account for 73.5\% of questions and 31.5\% of tokens. They also include 80 wrong answers. Reading all sixteen solutions would correct eight of those errors and introduce three others. Most of these early errors survive a much larger vote.
+
+On MATH A, 151 of 155 two-draw exits are correct. At the other extreme, the 38 questions that proceed past eight draws consume 62.9\% of tokens and yield 13 correct answers. The same pattern appears in B. The 29 questions requiring more than eight draws consume 53.9\% of tokens and yield nine correct answers (Figure~\ref{fig:tail}). These groups are selected by the observed sequence. Their accuracy describes the cases reaching a decision point and cannot establish the effect of continuing. For that we compare nested caps on identical prefixes.
+
+\subsection{What changes after draws four and eight?}
+\begin{table}[t]
+\caption{Raising the cap with margin two. Extra tokens are totals across the task, in thousands. The last columns count questions fixed and newly missed by the higher cap.}
+\label{tab:tail}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrr@{}}
+\toprule
+Task & Caps & Extra (k)& Fixed & Lost\\\midrule
+GSM8K A&$4\to8$&345.0&27&10\\
+GSM8K B&$4\to8$&350.2&41&8\\
+MATH A&$4\to8$&185.9&11&4\\
+MATH B&$4\to8$&135.6&9&1\\\midrule
+GSM8K A&$8\to16$&273.7&9&9\\
+GSM8K B&$8\to16$&303.2&15&7\\
+MATH A&$8\to16$&200.1&2&1\\
+MATH B&$8\to16$&150.0&1&3\\\bottomrule
+\end{tabular*}
+\end{table}
+
+All policies in Table~\ref{tab:tail} follow the same prefix until one stops. Raising the cap from four to eight gains 17 and 33 GSM8K answers and seven and eight MATH answers. In contrast, raising it from eight to sixteen gives zero and eight additional GSM8K answers on the two streams. On MATH it gains one answer on A and loses two on B. The eight-draw cap looks attractive in the original stream. On GSM8K B it loses ten answers and wins only one relative to \V{8} ($p=0.0117$). A smaller cap therefore carries a real possibility of losing recoverable answers.
+
+Why are the last MATH draws so expensive? Among the 38 questions still open after eight draws on A, the first eight responses average 912 tokens apiece. On 35 questions at least one already has length 1,024. Those 35 account for 198,199 of the 200,054 extra tokens. On B the analogous count is 24 of 29 questions. A response at the limit can contain a valid answer. Length alone cannot tell us whether extending that response would have helped.
+
+\subsection{Separating allocation from token cost}
+For question $i$ let $Y_i(k)$ denote correctness of its first $k$ votes and $C_i(k)$ their cost. Let $p_k$ be the empirical fraction of questions where \M{} stops at $k$. If we randomly permute those budgets across questions, the expected performance for either outcome $Z$ is
+\begin{equation}
+ \bar Z_{\mathrm{random}}=\sum_{k=1}^{16}p_k
+              \left(\frac{1}{n}\sum_i Z_i(k)\right).
+\end{equation}
+This removes the association between a question and the number of samples it receives. It preserves the exact histogram of draws. We evaluate the expectation analytically. Because $C_i(k)$ is cumulative, the difference in mean tokens also equals
+\begin{equation}
+ \sum_{j=1}^{16}\operatorname{Cov}_i
+     \left(\mathbf{1}[\tau_i\geq j],\ell_{ij}\right),
+ \label{eq:cov}
+\end{equation}
+using divisor $n$. This follows by expanding each stopped sum and subtracting the product of the continuation rate and mean length for each draw. Lengths after stopping are observed in a replay.
+
+\begin{table}[t]
+\caption{Two controls for \M{}. Random assignment preserves the histogram of draws. Premium is the extra cost of adaptive assignment relative to that control. The final column gives accuracy of a separate mixture matched on expected tokens.}
+\label{tab:controls}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+&\multicolumn{1}{c}{\M{}}&\multicolumn{2}{c}{Random assignment}&Matched\\
+\cmidrule(lr){3-4}
+Task&Acc.&Acc.&Premium&Acc.\\\midrule
+GSM8K A&81.88&78.07&20.2\%&80.61\\
+GSM8K B&83.02&77.03&19.3\%&80.19\\
+MATH A&81.51&76.31&34.4\%&79.47\\
+MATH B&81.09&74.90&26.7\%&80.67\\\bottomrule
+\end{tabular*}
+\end{table}
+
+The observed advantage over random assignment ranges from 3.81 to 6.19 points, but costs rise 19--34\% (Table~\ref{tab:controls}). To compare at equal mean tokens we interpolate between the adjacent fixed sample counts bracketing the adaptive cost. For example, on GSM8K A, an independent choice of five samples with probability 0.072 and four otherwise gives the same mean tokens in expectation. We compute its expected accuracy directly.
+
+Against this second control the GSM8K difference is 1.27 points on A \CI{0.30}{2.24} and 2.83 on B \CI{1.77}{3.88}. The corresponding MATH differences are 2.04 \CI{-0.81}{4.90} and 0.42 \CI{-1.96}{2.87}. Interpolation weights are estimated from observed costs and held fixed in these intervals. The control compares full prefixes at a common cost. It neither optimizes over all possible mixtures nor includes exact exit. Table~\ref{tab:paired} separately addresses efficient execution.
+
+\input{efficient}
+\input{measurement}
+\paragraph{Order sensitivity.}
+We uniformly reorder each question's sixteen records 512 times, independently across questions, keeping the grade and length attached to the answer. Across these replays, mean \M{} accuracy is 82.04\% and 82.45\% on GSM8K A and B. Every replay clears 80\% on GSM8K. The MATH means are 81.75\% and 80.73\%. Only 385 of 512 MATH B permutations reach 80\%, compared with 503 on A. These frequencies quantify order sensitivity within the observed pools. They are not probabilities of success on a future benchmark.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{batching.pdf}
+\caption{Charging for complete batches. Solid lines use stream A and dashed lines use B. All curves retain the original \M{} decision. At width eight, paying for the full final batch costs more than generating exactly eight solutions.}
+\label{fig:batch}
+\end{figure}
+
+\paragraph{Batching.}
+The sequential estimate assumes that generation can stop between any two solutions. For batch width $b$ dividing 16, we also charge for $b\lceil\tau/b\rceil$ complete responses, retaining the decision at $\tau$. This models a batch that runs to completion without cancellation. With pairs, stream A still saves 47.7\% and 21.9\% against full eight on GSM8K and MATH. At width four, savings fall to 27.8\% and 5.0\% (Figure~\ref{fig:batch}). Larger batches may nevertheless run faster. We have no online latency comparison.
+
+\paragraph{Checkpoint dependence.}
+On MATH the mixed student gains 6.72 points over the GSM8K-only adapter under greedy decoding. This narrows to 1.26 points with \M{}, and both get 195 answers right with \V{16}. The mixed model spends 9.3\% fewer tokens under \M{}. Training differences are most visible in the greedy and low-budget results here. Appendix~\ref{app:training} also compares the unadapted student and larger greedy models.
+
+\paragraph{Scope.}
+We evaluate one family of small, non-thinking models under automatic final-answer grading. SVAMP provides a narrower arithmetic check, where \M{} gets 269 of 300 correct versus 265 for \V{8} (Appendix~\ref{app:other}). We lack independent fits of the mixed student, full MATH-500 coverage, and an online serving study. Repeated use of these tasks for method development makes the estimates exploratory. A prospective test should freeze the parser, margin, cap and batch policy before collecting new problems and model runs.
+
+\section{Conclusion}
+A two-vote lead takes this distilled 0.6B student above 80\% on GSM8K and the lower three levels of MATH-500 in both recorded streams. The more informative result is how much of the apparent saving survives a stronger comparison. Executing the eight-vote decision exactly leaves a further 22--23\% token saving for adaptive voting on GSM8K. On MATH, lengthy unresolved cases absorb much of that advantage. Evaluations of adaptive sampling should report the cost of an exact fixed-vote implementation, the output tokens spent after each cap, and the answers both recovered and lost by continuing.

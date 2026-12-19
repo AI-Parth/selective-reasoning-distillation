@@ -1,0 +1,150 @@
+FORMAT results\icml_v5\figures\fig04_double_dissociation_I.svg not well-formed (invalid token): line 14, column 78
+FORMAT results\icml_v5\figures\fig05_cross_family_llama.svg not well-formed (invalid token): line 14, column 66
+FORMAT results\icml_v5\figures\fig08_c048_timing_target.svg not well-formed (invalid token): line 13, column 51
+FORMAT results\icml_v5\figures\fig13_controls_spacing_capacity.svg not well-formed (invalid token): line 13, column 63
+FORMAT results\icml_v5\final_audit\figures\fig04_double_dissociation_I.svg not well-formed (invalid token): line 14, column 78
+FORMAT results\icml_v5\final_audit\figures\fig05_cross_family_llama.svg not well-formed (invalid token): line 14, column 66
+FORMAT results\icml_v5\final_audit\figures\fig08_c048_timing_target.svg not well-formed (invalid token): line 13, column 51
+FORMAT results\icml_v5\final_audit\figures\fig13_controls_spacing_capacity.svg not well-formed (invalid token): line 13, column 63
+files 167 audit 25 identical SVGs 14
+wall h 18.13325 mask changes []
+rows 122273 dataset summaries 214 unique models 80
+scores c026_strong_0 69.674 71.709
+scores c026_strong_8 72.858 69.608
+scores c043_llama32_notch 48.547 45.378 65.778
+scores c043_llama32_rand_8 45.312 42.997 63.556
+scores c043_llama32_retain 48.85 44.678 64.778
+scores c043_llama32_strong_0 45.716 42.857 61.222
+scores c043_llama32_strong_8 48.067 43.697 64.556
+scores c044_dial_opd 72.378 69.048
+scores c044_dial_opd_cov32 73.111 67.507
+scores c044_entropy_cov32 71.569 70.028
+scores c044_student_entropy 72.479 67.367
+scores c044_teacher_margin 69.8 65.546
+scores c044_tip_cov32 72.707 71.008
+scores c044_tip_soft_or 71.797 66.527
+scores c044_uniform_rand 72.403 70.028
+scores c045_F1_s4_a42_m18 73.086 69.328
+scores c045_F2_s4_a52_m8 72.732 71.148
+scores c045_F3_s10_a42_m12 72.883 69.608
+scores c045_F4_s10_a52_m2 72.606 70.308
+scores c048_early_strong8 70.862 71.989
+scores c048_late_strong8 73.642 67.927
+scores c048_notch_onehot 73.01 70.028
+scores wave58_notch 74.273 69.328
+scores wave58_retain 72.833 69.188
+llama gsm8k strong_8-strong_0 seeds [4.62 0.45 1.97] delta 2.35 [0.61 4.12] R,K,D [ 4.53 -1.19  5.73] [2.12 9.26] p 0.0072
+llama gsm8k strong_8-rand_8 seeds [4.25 1.82 2.2 ] delta 2.755 [1.16 4.37] R,K,D [ 4.86 -0.66  5.52] [2.38 8.74] p 0.0006
+llama gsm8k notch-retain seeds [-0.53 -0.91  0.53] delta -0.303 [-1.72  1.11] R,K,D [-0.41 -0.13 -0.28] [-3.07  2.46] p 0.6798
+llama math500_l1-3 strong_8-strong_0 seeds [-0.84  1.26  2.1 ] delta 0.84 [-3.36  4.9 ] R,K,D [ 2.48 -1.85  4.33] [-3.57 12.3 ] p 0.6926
+llama math500_l1-3 strong_8-rand_8 seeds [-2.1   2.94  1.26] delta 0.7 [-3.36  4.62] R,K,D [ 2.25 -1.85  4.1 ] [-4.02 12.41] p 0.7562
+llama math500_l1-3 notch-retain seeds [ 2.1   0.42 -0.42] delta 0.7 [-2.66  4.2 ] R,K,D [0.9  0.37 0.53] [-6.44  7.6 ] p 0.7174
+llama svamp strong_8-strong_0 seeds [2.   3.67 4.33] delta 3.333 [0.11 6.67] R,K,D [4.46 2.5  1.96] [-5.1  8.9] p 0.0428
+llama svamp strong_8-rand_8 seeds [ 1.67 -0.33  1.67] delta 1.0 [-2.11  4.11] R,K,D [ 2.62 -0.19  2.82] [-3.81  9.28] p 0.5406
+llama svamp notch-retain seeds [ 0.67 -0.67  3.  ] delta 1.0 [-1.56  3.56] R,K,D [1.31 0.77 0.54] [-5.18  6.09] p 0.46
+gsm8ktip_cov32 seeds [0.61 0.45 1.67] delta 0.91 [-0.33  2.2 ] R,K,D [-0.14  1.5  -1.64] [-4.54  1.32] p 0.1536
+gsm8kdial_opd_cov32 seeds [0.45 0.   1.74] delta 0.733 [-0.51  1.97] R,K,D [1.13 0.51 0.62] [-2.13  3.41] p 0.2454
+gsm8kentropy_cov32 seeds [-1.52 -0.83 -0.38] delta -0.91 [-2.17  0.35] R,K,D [-1.62 -0.51 -1.11] [-4.04  1.83] p 0.1644
+gsm8kc048_late_strong8-c048_early_strong8 seeds [2.35 3.41 2.58] delta 2.78 [1.21 4.35] R,K,D [3.67 2.28 1.39] [-2.26  5.04] p 0.0
+gsm8kc048_late_strong8-c026_strong_8 seeds [ 0.83  2.27 -0.76] delta 0.783 [-0.58  2.12] R,K,D [ 0.07  1.18 -1.11] [-4.38  2.25] p 0.2762
+gsm8kc048_late_strong8-c026_strong_0 seeds [4.32 3.64 3.94] delta 3.968 [2.53 5.41] R,K,D [8.83 1.26 7.57] [ 4.33 10.84] p 0.0
+gsm8kwave58_notch-c048_notch_onehot seeds [1.82 1.06 0.91] delta 1.264 [0.08 2.48] R,K,D [1.77 0.98 0.78] [-2.01  3.61] p 0.0368
+gsm8kwave58_notch-c044_uniform_rand seeds [2.43 1.67 1.52] delta 1.87 [0.4  3.34] R,K,D [4.31 0.51 3.8 ] [0.45 7.18] p 0.0142
+gsm8kwave58_notch-c044_dial_opd_cov32 seeds [1.59 0.45 1.44] delta 1.162 [-0.08  2.4 ] R,K,D [ 0.    1.81 -1.81] [-4.76  1.13] p 0.0716
+gsm8kwave58_notch-c044_student_entropy seeds [1.59 1.67 2.12] delta 1.794 [0.35 3.23] R,K,D [4.38 0.35 4.02] [0.79 7.32] p 0.0146
+gsm8kstrong seeds [ 0.   -0.11 -0.38] delta -0.164 [-1.18  0.82] R,K,D [-0.56  0.06 -0.62] [-2.91  1.66] p 0.7356
+gsm8kalign seeds [ 0.   -0.87 -0.08] delta -0.316 [-1.18  0.54] R,K,D [-1.55  0.37 -1.93] [-4.02  0.12] p 0.4738
+gsm8kinter seeds [ 1.06 -0.68 -0.15] delta 0.076 [-1.52  1.69] R,K,D [-0.85  0.59 -1.44] [-5.36  2.39] p 0.954
+math500_l1-3tip_cov32 seeds [5.04 5.88 2.52] delta 4.482 [1.26 7.84] R,K,D [4.57 4.44 0.12] [-7.59  8.09] p 0.0072
+math500_l1-3dial_opd_cov32 seeds [-0.84  0.84 -4.62] delta -1.541 [-4.48  1.12] R,K,D [-3.65 -0.61 -3.05] [-9.38  3.28] p 0.3062
+math500_l1-3entropy_cov32 seeds [ 4.2   5.88 -2.1 ] delta 2.661 [0.   5.32] R,K,D [ 2.28  2.83 -0.55] [-6.72  5.84] p 0.0518
+math500_l1-3c048_late_strong8-c048_early_strong8 seeds [-5.04 -4.62 -2.52] delta -4.062 [-7.56 -0.56] R,K,D [-2.74 -4.65  1.91] [-6.26 10.07] p 0.0232
+math500_l1-3c048_late_strong8-c026_strong_8 seeds [-3.36  0.   -1.68] delta -1.681 [-4.9  1.4] R,K,D [-1.83 -1.62 -0.21] [-8.38  7.9 ] p 0.3016
+math500_l1-3c048_late_strong8-c026_strong_0 seeds [-7.14 -0.42 -3.78] delta -3.782 [-7.42 -0.14] R,K,D [ 1.83 -6.26  8.09] [-0.54 16.76] p 0.0426
+math500_l1-3wave58_notch-c048_notch_onehot seeds [-2.94 -1.68  2.52] delta -0.7 [-3.64  2.1 ] R,K,D [ 1.37 -1.62  2.99] [-3.75  9.93] p 0.6658
+math500_l1-3wave58_notch-c044_uniform_rand seeds [-4.62  0.42  2.1 ] delta -0.7 [-3.78  2.38] R,K,D [ 1.37 -1.62  2.99] [-4.45 10.49] p 0.662
+math500_l1-3wave58_notch-c044_dial_opd_cov32 seeds [ 2.1  -0.42  3.78] delta 1.821 [-1.4   5.04] R,K,D [ 0.91  2.22 -1.31] [-8.97  6.4 ] p 0.2768
+math500_l1-3wave58_notch-c044_student_entropy seeds [ 3.78  2.52 -0.42] delta 1.961 [-1.12  5.32] R,K,D [4.11 1.01 3.1 ] [-4.19 10.56] p 0.2238
+math500_l1-3strong seeds [-0.84  0.84 -0.84] delta -0.28 [-2.45  1.82] R,K,D [ 1.37 -1.01  2.38] [-2.59  7.21] p 0.8162
+math500_l1-3align seeds [-1.68  1.26  4.2 ] delta 1.261 [-1.12  3.57] R,K,D [2.74 0.61 2.13] [-3.54  8.17] p 0.2946
+math500_l1-3inter seeds [-4.2  -3.36  4.2 ] delta -1.12 [-4.9   2.66] R,K,D [ 1.83 -2.42  4.25] [-5.6  14.19] p 0.5724
+unique 1184 overlap Counter({'gsm_hard_400': 91, 'aqua_rat_test_num': 27})
+visual cues Counter({'theoremqa_test_num': 28, 'aime_24_25_test': 5, 'aqua_rat_test_num': 1, 'gsm_hard_400': 1})
+example theoremqa-test-178 'Given that $V_A = V_B$, determine the value of $C_2$ (in \u03bcF) in the following circuit in the figure.'
+example theoremqa-test-212 'Given a color image of size 28 x 28 x 3 pixels, how many convolutional filters in the first layer of a Co'
+example theoremqa-test-231 'Find the rms(Root Mean Square) voltage value (in V) of the waveform in figure (3 sig fig.).'
+aqua_rat_test_num 169 75 P,N,E [-0.59  0.59 12.23] I 5.716312056737588
+theoremqa_test_num 585 93 P,N,E [-0.68  0.68  1.88] I 11.867296092315762
+aime_24_25_test 30 2 P,N,E [-1.11 -2.22  2.22] I 32.14285714285714
+gsm_hard_400 400 145 P,N,E [ 1.5  -1.   13.75] I 25.859815190443992
+original official 0 macro -0.8 [-2.42  0.79] pooled -0.68
+original official 1 macro -0.32 [-2.03  1.21] pooled 0.55
+original official 2 macro 5.44 [3.27 7.89] pooled 4.12
+original official 0 R K D pooled [-0.81 -0.2  -0.62] [-5.07  3.75]
+original official 2 R K D pooled [  1.36  14.12 -12.76] [-18.43  -7.09]
+original official 3 R K D pooled [ -2.17 -14.31  12.14] [ 5.22 19.14]
+equal benchmark interaction 16.575488430636828 [ 2.03 31.15]
+original shift 0 macro 1.5 [-1.08  4.08] pooled 1.5
+original shift 1 macro -1.0 [-3.08  1.08] pooled -1.0
+original shift 2 macro 13.75 [10.58 16.92] pooled 13.75
+original shift 0 R K D pooled [ 5.23 -5.06 10.29] [ 4.92 15.7 ]
+original shift 2 R K D pooled [  8.1   23.68 -15.57] [-22.49  -8.69]
+original shift 3 R K D pooled [ -2.88 -28.74  25.86] [17.8  34.22]
+equal benchmark interaction 25.859815190443992 [17.74 34.02]
+no_prior official 0 macro -0.68 [-2.32  0.95] pooled -0.62
+no_prior official 1 macro -0.28 [-2.    1.32] pooled 0.57
+no_prior official 2 macro 4.97 [2.75 7.45] pooled 3.57
+no_prior official 0 R K D pooled [-0.66 -0.44 -0.22] [-4.72  4.44]
+no_prior official 2 R K D pooled [  1.16  13.16 -12.  ] [-17.82  -6.25]
+no_prior official 3 R K D pooled [ -1.82 -13.6   11.78] [ 4.75 18.75]
+equal benchmark interaction 16.667528431905474 [ 1.88 31.37]
+no_prior shift 0 macro 2.37 [-0.54  5.39] pooled 2.37
+no_prior shift 1 macro -1.83 [-4.21  0.43] pooled -1.83
+no_prior shift 2 macro 13.59 [10.14 17.15] pooled 13.59
+no_prior shift 0 R K D pooled [ 5.56 -6.58 12.14] [ 5.   19.22]
+no_prior shift 2 R K D pooled [  8.77  27.16 -18.39] [-27.54  -9.51]
+no_prior shift 3 R K D pooled [ -3.22 -33.74  30.53] [19.84 41.46]
+equal benchmark interaction 30.52848169807234 [19.72 41.59]
+no_prior_no_visual official 0 macro -0.76 [-2.53  0.9 ] pooled -0.65
+no_prior_no_visual official 1 macro -0.49 [-2.34  1.22] pooled 0.41
+no_prior_no_visual official 2 macro 5.17 [2.82 7.92] pooled 3.73
+no_prior_no_visual official 0 R K D pooled [-0.7  -0.45 -0.25] [-4.81  4.36]
+no_prior_no_visual official 2 R K D pooled [  1.28  13.2  -11.92] [-17.89  -6.16]
+no_prior_no_visual official 3 R K D pooled [ -1.97 -13.65  11.67] [ 4.58 18.73]
+equal benchmark interaction 27.611625400760254 [22.27 32.89]
+GSM vs MATH position contrast 6.841508400175838 [ 2.97 10.61]
+match aqua_rat_test_num C036 27 answers differ 0
+match gsm_hard_400 gsm8k 91 answers differ 0
+retrospective I gsm8k seeds [-17.59 -13.8  -10.69] delta -14.026 [-16.58 -11.45] R,K,D [ -2.05 -20.7   18.65] [13.16 24.11] p 0.0
+retrospective I math500_l1-3 seeds [-11.34  -8.82 -15.13] delta -11.765 [-16.95  -6.44] R,K,D [ -0.91 -16.57  15.65] [ 3.06 28.16] p 0.0
+C036 ['orca_math_500', 'aqua_num_500', 'aimo_amc'] 1042 I by seed [14.0391387  14.91479544 14.40613369]
+C036 ['gsm_plus_600'] 600 I by seed [20.76245292 16.41462683 14.0779342 ]
+llama exact paired p strong_0 [0.00027, 0.7635, 0.11222]
+llama exact paired p rand_8 [0.00036, 0.13747, 0.07578]
+randomization raw p [np.float64(0.00911990880091199), np.float64(0.001079989200107999)] holm [0.00911991 0.00215998]
+original continuations 0
+unit tests 14
+corrected proxy counts Counter({('D', 'e5_kl_prop_s1', 'propagates_supplied_state'): 18, ('E', 'e5_kl_prop_s1', 'propagates_supplied_state'): 16, ('E', 'e5_sparse_topkl_s1', 'ignores_supplied_state'): 13, ('D', 'e5_sparse_topkl_s1', 'propagates_supplied_state'): 11, ('E', 'e5_sparse_topkl_s1', 'propagates_supplied_state'): 9, ('D', 'e5_kl_prop_s1', 'late_reference_to_supplied_state'): 8, ('D', 'e5_sparse_topkl_s1', 'late_reference_to_supplied_state'): 6, ('E', 'e5_kl_prop_s1', 'late_reference_to_supplied_state'): 6, ('E', 'e5_kl_prop_s1', 'ignores_supplied_state'): 6, ('D', 'e5_sparse_topkl_s1', 'ignores_supplied_state'): 6, ('E', 'e5_sparse_topkl_s1', 'explicit_rejection_or_recomputation'): 4, ('E', 'e5_kl_prop_s1', 'explicit_rejection_or_recomputation'): 4, ('D', 'e5_sparse_topkl_s1', 'repetition_loop'): 4, ('E', 'e5_sparse_topkl_s1', 'late_reference_to_supplied_state'): 3, ('E', 'e5_sparse_topkl_s1', 'repetition_loop'): 3, ('D', 'e5_kl_prop_s1', 'ignores_supplied_state'): 2, ('D', 'e5_sparse_topkl_s1', 'explicit_rejection_or_recomputation'): 1})
+seed zero mixed gsm8k e5_kl_prop Counter({2048: 1319})
+seed zero mixed gsm8k e5_sparse_topkl Counter({2048: 1319})
+mixed interaction gsm8k 18.344656114301724
+seed zero mixed math500_l1-3 e5_kl_prop Counter({4096: 238})
+seed zero mixed math500_l1-3 e5_sparse_topkl Counter({4096: 238})
+mixed interaction math500_l1-3 16.25847516258475
+grade check strong_8 140 True ' = 90$\n\n---\n\n### **Step 4: Final Answer**\n\n$$\n\\boxed{50 + 90 = \\boxed{140}}\n$$\n\nMr. Julius planted a total of **140 trees** in the two days.'
+grade check strong_0 140 False '**White Oak:** $ 20 + 30 = 50 $\n- **Lodgepole Pine:** $ 40 + 50 = 90 $\n\n---\n\n### **Final Answer:**\n\n$$\n\\boxed{50 + 90 = \\text{140 trees}}\n$$'
+alternate grade net changes c043_llama32_strong_0 [0, 0, 0]
+alternate grade net changes c043_llama32_strong_8 [0, 0, 0]
+alternate grade net changes c043_llama32_rand_8 [0, 0, 0]
+alternate grade net changes c048_early_strong8 [0, 0, 0]
+alternate grade net changes c048_late_strong8 [0, 0, 0]
+alternate grade net changes c048_notch_onehot [0, 0, 0]
+actual Qwen split Counter({'A': 5604, 'B': 1869}) first 4000 Counter({'A': 2987, 'B': 1013})
+E8 sets Counter({'asdiv': 2245, 'math500_full': 500, 'svamp': 300, 'gsm_numperturb': 200})
+additional exact Counter()
+additional near including exact Counter({'gsm_hard_400': 111})
+hard stricter 198 60
+strict strong seeds [4.04 1.01 3.03] delta 2.694 [-0.84  6.4 ] R,K,D [ 5.8  -4.44 10.24] [ 2.03 18.48] p 0.1514
+strict notch seeds [-3.54 -2.53 -3.03] delta -3.03 [-6.06  0.  ] R,K,D [-3.38 -2.22 -1.16] [-8.02  5.56] p 0.0572
+strict span seeds [12.12 10.61 12.12] delta 11.616 [ 7.58 15.99] R,K,D [  5.31  26.11 -20.8 ] [-31.28 -10.75] p 0.0
+strict I seeds [-8.08 -9.6  -9.09] delta -8.923 [-14.31  -3.87] R,K,D [  0.48 -30.56  31.04] [18.89 43.48] p 0.0008

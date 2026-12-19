@@ -1,0 +1,30 @@
+{
+  "name": "e22_aligned_parent_s0",
+  "arm": "aligned_parent",
+  "seed": 0,
+  "n_train_items": 2013,
+  "shortages": 0,
+  "pos_mask_sha256": "04127abc87ab1dc8",
+  "target_source_sha256": "8e741b90825f58e1",
+  "parent_replaced_tokens": 64416,
+  "n_supervised_tokens": 128832,
+  "steps": 167,
+  "train_s": 976.8,
+  "val": [
+    {
+      "step": 0,
+      "kd": 0.3850889398654302,
+      "top1_agree": 0.8960404521226883
+    },
+    {
+      "step": 100,
+      "kd": 0.34217585921287536,
+      "top1_agree": 0.9025395494699479
+    },
+    {
+      "step": 167,
+      "kd": 0.3378408692280451,
+      "top1_agree": 0.9043210315704345
+    }
+  ]
+}

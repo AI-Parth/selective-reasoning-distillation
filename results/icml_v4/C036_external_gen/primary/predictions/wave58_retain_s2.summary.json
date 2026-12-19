@@ -1,0 +1,30 @@
+{
+  "model": "wave58_retain_s2",
+  "gen_s": 1164.2,
+  "by_ds": {
+    "aimo_amc": {
+      "n": 43,
+      "acc": 0.1163,
+      "mean_tokens": 950.7,
+      "truncated": 35
+    },
+    "aqua_num_500": {
+      "n": 500,
+      "acc": 0.434,
+      "mean_tokens": 612.3,
+      "truncated": 122
+    },
+    "gsm_plus_600": {
+      "n": 600,
+      "acc": 0.6483,
+      "mean_tokens": 471.0,
+      "truncated": 61
+    },
+    "orca_math_500": {
+      "n": 500,
+      "acc": 0.592,
+      "mean_tokens": 424.5,
+      "truncated": 45
+    }
+  }
+}

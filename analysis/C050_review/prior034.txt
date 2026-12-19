@@ -1,0 +1,67 @@
+58_notch [74.37 74.15 74.3 ] 74.27 [69.33 68.49 70.17] 69.33 repair/loss (array([218, 209, 215]), array([84, 78, 82]))
+58_swap [72.93 74.6  71.87] 73.14 [71.85 69.75 69.75] 70.45 repair/loss (array([203, 215, 212]), array([ 88,  78, 111]))
+58_retain [73.69 72.63 72.18] 72.83 [69.75 68.91 68.91] 69.19 repair/loss (array([213, 202, 204]), array([88, 91, 99]))
+59_swap [86.13 86.05 86.2 ] 86.13 [83.61 83.19 79.83] 82.21 repair/loss n/a
+59_retain [84.76 85.6  86.5 ] 85.62 [81.93 81.93 80.67] 81.51 repair/loss n/a
+25 [73.46 73.46 73.92] 73.62 [72.69 67.23 71.01] 70.31 repair/loss (array([211, 214, 214]), array([89, 92, 86]))
+50 [74.37 73.24 72.86] 73.49 [70.17 66.81 70.59] 69.19 repair/loss (array([213, 207, 216]), array([ 79,  88, 102]))
+75 [74.91 73.46 73.39] 73.92 [69.75 71.85 67.23] 69.61 repair/loss (array([224, 203, 211]), array([83, 81, 90]))
+strong_16 [74.22 74.3  73.69] 74.07 [69.33 66.39 66.39] 67.37 repair/loss (array([217, 211, 210]), array([85, 78, 85]))
+strong_8 [73.31 72.25 73.01] 72.86 [69.75 69.33 69.75] 69.61 repair/loss (array([204, 199, 203]), array([84, 93, 87]))
+strong_0 [69.83 70.89 68.31] 69.67 [73.53 69.75 71.85] 71.71 repair/loss (array([166, 169, 147]), array([92, 81, 93]))
+error_focused [74.75] 74.75 [75.21] 75.21 repair/loss (array([217]), array([78]))
+same_mask_teacher_only [74.68] 74.68 [72.27] 72.27 repair/loss (array([215]), array([77]))
+targeted_discordant_paired [75.59] 75.59 [73.95] 73.95 repair/loss (array([215]), array([65]))
+unchanged_parent [76.04] 76.04 [74.79] 74.79 repair/loss (array([229]), array([73]))
+uniform_cont [75.13] 75.13 [73.53] 73.53 repair/loss (array([221]), array([77]))
+58_notch 58_retain [1.44  0.278 2.628] [ 0.14  -3.081  3.361] rep/ret (np.int64(23), np.int64(34)) wins losses [95 98 96] [86 78 68]
+replications [1.82  0.417 3.222] [ 0.42  -3.361  4.202]
+58_notch 58_swap [ 1.137 -0.025  2.274] [-1.12  -4.202  1.821] rep/ret (np.int64(12), np.int64(33)) wins losses [ 89  84 103] [70 90 71]
+58_notch 25 [ 0.657 -0.581  1.946] [-0.98  -4.202  2.241] rep/ret (np.int64(3), np.int64(23)) wins losses [100 100  98] [88 91 93]
+58_notch 50 [ 0.783 -0.43   1.996] [ 0.14  -3.221  3.361] rep/ret (np.int64(6), np.int64(25)) wins losses [90 97 93] [90 85 74]
+58_notch 75 [ 0.354 -0.809  1.567] [-0.28  -3.221  2.661] rep/ret (np.int64(4), np.int64(10)) wins losses [85 86 96] [92 77 84]
+58_notch strong_16 [ 0.202 -0.96   1.39 ] [ 1.961 -0.84   4.902] rep/ret (np.int64(4), np.int64(4)) wins losses [98 84 92] [96 86 84]
+58_notch strong_8 [1.415 0.101 2.755] [-0.28  -3.221  2.661] rep/ret (np.int64(36), np.int64(20)) wins losses [114 107 106] [100  82  89]
+58_retain 50 [-0.657 -1.567  0.227] [ 0.    -2.521  2.521] rep/ret (np.int64(-17), np.int64(-9)) wins losses [52 46 48] [61 54 57]
+59_swap 59_retain [ 0.505 -0.354  1.339] [ 0.7   -1.261  2.661] rep/ret n/a wins losses [60 51 41] [42 45 45]
+58_swap 58_retain [ 0.303 -0.758  1.365] [ 1.261 -1.401  3.922] rep/ret (np.int64(11), np.int64(1)) wins losses [67 89 69] [77 63 73]
+interaction [array([ 0.202, -1.188,  1.567]), array([-0.56 , -3.782,  2.661])]
+targeted_discordant_paired unchanged_parent [-0.455 -2.274  1.365] [-0.84  -5.882  4.202] rep/ret (np.int64(-14), np.int64(8)) wins losses [71] [77]
+targeted_discordant_paired same_mask_teacher_only [ 0.91  -0.682  2.578] [ 1.681 -2.941  6.303] rep/ret (np.int64(0), np.int64(12)) wins losses [65] [53]
+{'n_mine_split_A': '2000', 'n_dev_split_B': '256', 'n_transfer_dev': '100', 'retained_mine_ids': 305, 'dev_ids': 256, 'overlap_mine_dev': '0'}
+e23_error_focused_s0 [('gsm8k_dev', 256, 204), ('transfer_dev', 100, 99)]
+e23_same_mask_teacher_only_s0 [('gsm8k_dev', 256, 203), ('transfer_dev', 100, 100)]
+e23_targeted_discordant_paired_s0 [('gsm8k_dev', 256, 208), ('transfer_dev', 100, 100)]
+e23_unchanged_parent [('gsm8k_dev', 256, 197), ('transfer_dev', 100, 99)]
+e23_uniform_cont_s0 [('gsm8k_dev', 256, 195), ('transfer_dev', 100, 100)]
+strong_8 strong_0
+conditional repair/retain [ 8.757  5.86  11.794] [ 0.079 -1.574  1.732] diff [ 8.68  5.17 12.12]
+58_notch 58_retain
+conditional repair/retain [ 1.624 -0.918  4.096] [1.338 0.236 2.479] diff [ 0.29 -2.41  3.13]
+58_notch 75
+conditional repair/retain [ 0.282 -2.331  2.825] [ 0.394 -0.787  1.535] diff [-0.11 -2.85  2.67]
+MultiArith exact overlap 100
+unique 1234 178 4
+base 847 1319
+C027 order: span-global, 16-0, 32-0, 64-48
+gsm_symbolic_500 500
+[22.2 17.  21.6] [20.267 16.733 23.6  ]
+[-1.   2.8  3.4] [ 1.733 -0.467  3.867]
+[3.2 3.4 3.6] [3.4 1.  5.8]
+[-6.2] [ -6.2 -10.4  -2. ]
+remaining MultiArith 78 [ 8.97 10.26  1.28] [ 6.838  1.709 12.821]
+multiarith 180
+[6.11 6.67 3.89] [5.556 2.222 9.074]
+[ 2.22 -0.56  0.  ] [ 0.556 -0.926  2.222]
+[2.78 1.67 0.56] [ 1.667 -0.37   4.074]
+[1.11] [ 1.111 -1.667  3.889]
+calc_mawps 520
+[ 2.5   0.19 -3.85] [-0.385 -2.821  1.987]
+[-1.15 -1.15  1.54] [-0.256 -1.731  1.218]
+[-2.69 -1.35  1.35] [-0.897 -2.756  0.962]
+[-1.15] [-1.154 -4.038  1.731]
+amc23 40
+[ 5.  12.5 15. ] [10.833  0.833 20.833]
+[5.  2.5 5. ] [ 4.167 -0.833 10.833]
+[ 7.5 -7.5  2.5] [ 0.833 -5.833  7.5  ]
+[-2.5] [ -2.5 -17.5  12.5]

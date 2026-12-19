@@ -1,0 +1,186 @@
+{
+  "experiment_id": "C004_paired_corr_pres_pilot",
+  "seed": 0,
+  "wall_s": 3667.1,
+  "dev_selected_winner": "c004_error_focused_s0",
+  "dev_scores": {
+    "c004_uniform_cont_s0": 0.8202750000000001,
+    "c004_error_focused_s0": 0.83205,
+    "c004_paired_corr_pres_s0": 0.8242499999999999,
+    "c004_paired_teacher_only_s0": 0.8320000000000001
+  },
+  "runs": [
+    {
+      "name": "c004_uniform_cont_s0",
+      "arm": "uniform_cont",
+      "seed": 0,
+      "steps": 147,
+      "train_s": 799.7,
+      "eval_s": 715.6,
+      "mask_audit": {
+        "arm": "uniform_cont",
+        "n_items": 1024,
+        "total_labels": 65536,
+        "teacher_labels": 65536,
+        "parent_labels": 0,
+        "shortages": 0,
+        "mask_sha256": "1803808dadd21eab"
+      },
+      "by_bucket": {
+        "dev::gsm8k": {
+          "n": 192,
+          "acc": 0.8385,
+          "mean_tokens": 316.1,
+          "truncated": 2
+        },
+        "dev::math": {
+          "n": 64,
+          "acc": 0.7656,
+          "mean_tokens": 487.9,
+          "truncated": 8
+        },
+        "test::gsm8k": {
+          "n": 1319,
+          "acc": 0.7574,
+          "mean_tokens": 335.9,
+          "truncated": 35
+        },
+        "test::math500_l1-3": {
+          "n": 238,
+          "acc": 0.7059,
+          "mean_tokens": 533.3,
+          "truncated": 43
+        }
+      }
+    },
+    {
+      "name": "c004_error_focused_s0",
+      "arm": "error_focused",
+      "seed": 0,
+      "steps": 147,
+      "train_s": 794.9,
+      "eval_s": 697.7,
+      "mask_audit": {
+        "arm": "error_focused",
+        "n_items": 1024,
+        "total_labels": 65536,
+        "teacher_labels": 65536,
+        "parent_labels": 0,
+        "shortages": 0,
+        "mask_sha256": "c35b11ffc7360ec1"
+      },
+      "by_bucket": {
+        "dev::gsm8k": {
+          "n": 192,
+          "acc": 0.8542,
+          "mean_tokens": 311.1,
+          "truncated": 1
+        },
+        "dev::math": {
+          "n": 64,
+          "acc": 0.7656,
+          "mean_tokens": 491.2,
+          "truncated": 9
+        },
+        "test::gsm8k": {
+          "n": 1319,
+          "acc": 0.7551,
+          "mean_tokens": 339.2,
+          "truncated": 40
+        },
+        "test::math500_l1-3": {
+          "n": 238,
+          "acc": 0.7479,
+          "mean_tokens": 517.3,
+          "truncated": 37
+        }
+      }
+    },
+    {
+      "name": "c004_paired_corr_pres_s0",
+      "arm": "paired_corr_pres",
+      "seed": 0,
+      "steps": 147,
+      "train_s": 798.4,
+      "eval_s": 696.1,
+      "mask_audit": {
+        "arm": "paired_corr_pres",
+        "n_items": 1024,
+        "total_labels": 65536,
+        "teacher_labels": 10944,
+        "parent_labels": 54592,
+        "shortages": 0,
+        "mask_sha256": "fd39829a35e47d30"
+      },
+      "by_bucket": {
+        "dev::gsm8k": {
+          "n": 192,
+          "acc": 0.8542,
+          "mean_tokens": 323.6,
+          "truncated": 3
+        },
+        "dev::math": {
+          "n": 64,
+          "acc": 0.7344,
+          "mean_tokens": 480.8,
+          "truncated": 10
+        },
+        "test::gsm8k": {
+          "n": 1319,
+          "acc": 0.7619,
+          "mean_tokens": 335.4,
+          "truncated": 38
+        },
+        "test::math500_l1-3": {
+          "n": 238,
+          "acc": 0.7479,
+          "mean_tokens": 515.8,
+          "truncated": 39
+        }
+      }
+    },
+    {
+      "name": "c004_paired_teacher_only_s0",
+      "arm": "paired_teacher_only",
+      "seed": 0,
+      "steps": 147,
+      "train_s": 799.7,
+      "eval_s": 686.3,
+      "mask_audit": {
+        "arm": "paired_teacher_only",
+        "n_items": 1024,
+        "total_labels": 65536,
+        "teacher_labels": 65536,
+        "parent_labels": 0,
+        "shortages": 0,
+        "mask_sha256": "b1eaecf12049753c"
+      },
+      "by_bucket": {
+        "dev::gsm8k": {
+          "n": 192,
+          "acc": 0.8385,
+          "mean_tokens": 314.9,
+          "truncated": 2
+        },
+        "dev::math": {
+          "n": 64,
+          "acc": 0.8125,
+          "mean_tokens": 481.6,
+          "truncated": 5
+        },
+        "test::gsm8k": {
+          "n": 1319,
+          "acc": 0.7498,
+          "mean_tokens": 333.9,
+          "truncated": 31
+        },
+        "test::math500_l1-3": {
+          "n": 238,
+          "acc": 0.7143,
+          "mean_tokens": 526.8,
+          "truncated": 44
+        }
+      }
+    }
+  ]
+}

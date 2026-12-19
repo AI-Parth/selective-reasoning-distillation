@@ -1,0 +1,72 @@
+{
+  "base_gsm_path": "D:\\Research\\results\\baselines\\results\\qwen3-1.7b.jsonl",
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "cov_0pct_acc": 0.8658,
+      "cov_50pct_acc": 0.8438,
+      "cov_50pct_vs_0pct": {
+        "n": 1319,
+        "acc_a": 0.8438,
+        "acc_b": 0.8658,
+        "diff_pp": -2.2,
+        "ci95_pp": [
+          -3.64,
+          -0.76
+        ],
+        "n10": 33,
+        "n01": 62,
+        "mcnemar_p": 0.00383287
+      },
+      "base_acc": 0.8226,
+      "cov_0pct_rep_reg": {
+        "repairs": 117,
+        "regressions": 60,
+        "net": 57,
+        "base_rel_reg": 0.0553
+      },
+      "cov_50pct_rep_reg": {
+        "repairs": 105,
+        "regressions": 77,
+        "net": 28,
+        "base_rel_reg": 0.071
+      }
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "cov_0pct_acc": 0.7857,
+      "cov_50pct_acc": 0.8151,
+      "cov_50pct_vs_0pct": {
+        "n": 238,
+        "acc_a": 0.8151,
+        "acc_b": 0.7857,
+        "diff_pp": 2.94,
+        "ci95_pp": [
+          -1.68,
+          7.56
+        ],
+        "n10": 18,
+        "n01": 11,
+        "mcnemar_p": 0.264931
+      }
+    },
+    "svamp": {
+      "n": 300,
+      "cov_0pct_acc": 0.9,
+      "cov_50pct_acc": 0.9,
+      "cov_50pct_vs_0pct": {
+        "n": 300,
+        "acc_a": 0.9,
+        "acc_b": 0.9,
+        "diff_pp": 0.0,
+        "ci95_pp": [
+          -2.0,
+          2.0
+        ],
+        "n10": 5,
+        "n01": 5,
+        "mcnemar_p": 1.0
+      }
+    }
+  }
+}

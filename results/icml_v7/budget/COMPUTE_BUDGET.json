@@ -1,0 +1,14 @@
+{
+  "campaign": "ICML_v7_C057_C060",
+  "created_ist": "2026-12-19T15:02:00+05:30",
+  "updated_ist": "2026-12-19T15:02:00+05:30",
+  "hard_ceiling_session_h": 26.0,
+  "paid_compute_usd": 0.0,
+  "authorized_free_accounts_used": {
+    "aryad07": {"gpu_left_h_start": 6.00, "isPayToScaleEnabled": false, "assigned": ["C058_pair_0", "C057_rebuild_1", "C057_rebuild_2"]},
+    "riyaas06": {"gpu_left_h_start": 5.59, "isPayToScaleEnabled": false, "assigned": ["C058_pair_1", "C057_rebuild_3"]},
+    "parthasati": {"gpu_left_h_start": 21.00, "isPayToScaleEnabled": true, "assigned": ["C058_pair_2", "C059_archive", "C059_train", "C059_long"]}
+  },
+  "accounts_left_untouched_for_other_project": ["pd0706", "parthasati12"],
+  "measured_runs": []
+}

@@ -1,0 +1,5 @@
+{
+  "student": "Qwen/Qwen3-1.7B",
+  "teacher": "Qwen/Qwen3-8B",
+  "seed": 0
+}

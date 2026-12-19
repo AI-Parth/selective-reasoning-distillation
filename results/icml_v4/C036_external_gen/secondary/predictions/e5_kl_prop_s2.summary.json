@@ -1,0 +1,30 @@
+{
+  "model": "e5_kl_prop_s2",
+  "gen_s": 1064.8,
+  "by_ds": {
+    "aimo_amc": {
+      "n": 43,
+      "acc": 0.1395,
+      "mean_tokens": 954.3,
+      "truncated": 34
+    },
+    "aqua_num_500": {
+      "n": 500,
+      "acc": 0.45,
+      "mean_tokens": 580.0,
+      "truncated": 102
+    },
+    "gsm_plus_600": {
+      "n": 600,
+      "acc": 0.6017,
+      "mean_tokens": 442.5,
+      "truncated": 48
+    },
+    "orca_math_500": {
+      "n": 500,
+      "acc": 0.576,
+      "mean_tokens": 406.0,
+      "truncated": 34
+    }
+  }
+}

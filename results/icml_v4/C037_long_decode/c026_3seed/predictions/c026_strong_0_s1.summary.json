@@ -1,0 +1,58 @@
+{
+  "model": "c026_strong_0_s1",
+  "gen_s": 1428.0,
+  "by_ds_cap": {
+    "gsm8k": {
+      "512": {
+        "n": 1319,
+        "acc": 0.7013,
+        "truncated": 98,
+        "mean_tokens": 312.4
+      },
+      "1024": {
+        "n": 1319,
+        "acc": 0.7104,
+        "truncated": 32,
+        "mean_tokens": 331.4
+      },
+      "2048": {
+        "n": 1319,
+        "acc": 0.7127,
+        "truncated": 21,
+        "mean_tokens": 351.1
+      },
+      "4096": {
+        "n": 1319,
+        "acc": 0.7119,
+        "truncated": 19,
+        "mean_tokens": 380.8
+      }
+    },
+    "math500_l1-3": {
+      "512": {
+        "n": 238,
+        "acc": 0.5966,
+        "truncated": 79,
+        "mean_tokens": 369.4
+      },
+      "1024": {
+        "n": 238,
+        "acc": 0.7017,
+        "truncated": 31,
+        "mean_tokens": 472.8
+      },
+      "2048": {
+        "n": 238,
+        "acc": 0.7311,
+        "truncated": 13,
+        "mean_tokens": 561.5
+      },
+      "4096": {
+        "n": 238,
+        "acc": 0.7353,
+        "truncated": 8,
+        "mean_tokens": 642.0
+      }
+    }
+  }
+}

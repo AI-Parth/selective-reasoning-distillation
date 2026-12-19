@@ -1,0 +1,18 @@
+{
+  "model": "wave58_retain_s2",
+  "gen_s": 827.5,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.7218,
+      "mean_tokens": 391.2,
+      "truncated": 81
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.6891,
+      "mean_tokens": 543.7,
+      "truncated": 47
+    }
+  }
+}

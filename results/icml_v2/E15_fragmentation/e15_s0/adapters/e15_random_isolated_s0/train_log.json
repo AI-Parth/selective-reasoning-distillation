@@ -1,0 +1,25 @@
+{
+  "name": "e15_random_isolated_s0",
+  "arm": "random_isolated",
+  "seed": 0,
+  "n_train_items": 2013,
+  "n_supervised_tokens": 128832,
+  "steps": 167,
+  "train_s": 947.7,
+  "val": [
+    {
+      "step": 0,
+      "kd": 0.3850889398654302
+    },
+    {
+      "step": 100,
+      "kd": 0.3315531613429387,
+      "top1_agree": 0.9067357391119003
+    },
+    {
+      "step": 167,
+      "kd": 0.32926181991895037,
+      "top1_agree": 0.907872721751531
+    }
+  ]
+}

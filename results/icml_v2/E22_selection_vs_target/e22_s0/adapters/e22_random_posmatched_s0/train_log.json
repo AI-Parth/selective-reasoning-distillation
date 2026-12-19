@@ -1,0 +1,30 @@
+{
+  "name": "e22_random_posmatched_s0",
+  "arm": "random_posmatched",
+  "seed": 0,
+  "n_train_items": 2013,
+  "shortages": 0,
+  "pos_mask_sha256": "267557f39c00ca1b",
+  "target_source_sha256": "6f16ad4ba0834364",
+  "parent_replaced_tokens": 0,
+  "n_supervised_tokens": 128832,
+  "steps": 167,
+  "train_s": 949.3,
+  "val": [
+    {
+      "step": 0,
+      "kd": 0.3850889398654302,
+      "top1_agree": 0.8960404521226883
+    },
+    {
+      "step": 100,
+      "kd": 0.3435533485809962,
+      "top1_agree": 0.9024706500768661
+    },
+    {
+      "step": 167,
+      "kd": 0.338413474659125,
+      "top1_agree": 0.9043886236349742
+    }
+  ]
+}

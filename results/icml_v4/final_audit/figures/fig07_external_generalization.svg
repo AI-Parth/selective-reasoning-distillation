@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="380" viewBox="0 0 580 380">
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#111;} .t{font-size:13px;font-weight:bold;} .ax{font-size:11px;} .tk{font-size:10px;fill:#333;} .lg{font-size:10px;}</style>
+<rect width="580" height="380" fill="#ffffff"/>
+<text x="290.0" y="22" text-anchor="middle" class="t">Fig 7: C036 Unseen External Generalization (*Template-Clustered)</text>
+<line x1="283.0" y1="38" x2="283.0" y2="332" stroke="#444" stroke-dasharray="4,3" stroke-width="1.2"/>
+<line x1="205" y1="332" x2="556" y2="332" stroke="#222" stroke-width="1.2"/>
+<text x="205.0" y="348" text-anchor="middle" class="tk">-4.0</text>
+<text x="292.8" y="348" text-anchor="middle" class="tk">+0.5</text>
+<text x="380.5" y="348" text-anchor="middle" class="tk">+5.0</text>
+<text x="468.2" y="348" text-anchor="middle" class="tk">+9.5</text>
+<text x="556.0" y="348" text-anchor="middle" class="tk">+14.0</text>
+<text x="380.5" y="370" text-anchor="middle" class="ax">Paired Difference (pp, 10,000-Draw 95% CI)</text>
+<text x="197" y="73.7" text-anchor="end" class="tk">P1 strong_8−0 | Indep (n=1043)</text>
+<line x1="294.9" y1="70.7" x2="357.1" y2="70.7" stroke="#0072B2" stroke-width="2.2"/>
+<circle cx="325.3" cy="70.7" r="4.5" fill="#0072B2"/>
+<text x="363.1" y="73.7" class="tk">+2.17</text>
+<text x="197" y="106.3" text-anchor="end" class="tk">P1 strong_8−0 | Orca-Math (500)</text>
+<line x1="307.8" y1="103.3" x2="386.9" y2="103.3" stroke="#0072B2" stroke-width="2.2"/>
+<circle cx="346.8" cy="103.3" r="4.5" fill="#0072B2"/>
+<text x="392.9" y="106.3" class="tk">+3.27</text>
+<text x="197" y="139.0" text-anchor="end" class="tk">P1 strong_8−0 | AQuA-Num (500)</text>
+<line x1="259.6" y1="136.0" x2="355.7" y2="136.0" stroke="#0072B2" stroke-width="2.2"/>
+<circle cx="307.8" cy="136.0" r="4.5" fill="#0072B2"/>
+<text x="361.7" y="139.0" class="tk">+1.27</text>
+<text x="197" y="171.7" text-anchor="end" class="tk">P1 strong_8−0 | GSM-Plus* (600)</text>
+<line x1="326.7" y1="168.7" x2="428.1" y2="168.7" stroke="#56B4E9" stroke-width="2.2"/>
+<circle cx="377.2" cy="168.7" r="4.5" fill="#56B4E9"/>
+<text x="434.1" y="171.7" class="tk">+4.83</text>
+<text x="197" y="204.3" text-anchor="end" class="tk">P2 notch−retain | Indep (n=1043)</text>
+<line x1="286.7" y1="201.3" x2="337.2" y2="201.3" stroke="#009E73" stroke-width="2.2"/>
+<circle cx="311.7" cy="201.3" r="4.5" fill="#009E73"/>
+<text x="343.2" y="204.3" class="tk">+1.47</text>
+<text x="197" y="237.0" text-anchor="end" class="tk">P2 notch−retain | AQuA-Num (500)</text>
+<line x1="294.7" y1="234.0" x2="374.1" y2="234.0" stroke="#009E73" stroke-width="2.2"/>
+<circle cx="333.7" cy="234.0" r="4.5" fill="#009E73"/>
+<text x="380.1" y="237.0" class="tk">+2.60</text>
+<text x="197" y="269.7" text-anchor="end" class="tk">P2 notch−retain | GSM-Plus* (600)</text>
+<line x1="240.3" y1="266.7" x2="317.1" y2="266.7" stroke="#E69F00" stroke-width="2.2"/>
+<circle cx="278.7" cy="266.7" r="4.5" fill="#E69F00"/>
+<text x="323.1" y="269.7" class="tk">-0.22</text>
+<text x="197" y="302.3" text-anchor="end" class="tk">S8 kl_prop−sparse | Indep (1043)</text>
+<line x1="423.2" y1="299.3" x2="498.7" y2="299.3" stroke="#D55E00" stroke-width="2.2"/>
+<circle cx="460.6" cy="299.3" r="4.5" fill="#D55E00"/>
+<text x="504.7" y="302.3" class="tk">+9.11</text>
+</svg>

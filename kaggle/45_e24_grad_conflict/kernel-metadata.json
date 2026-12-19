@@ -1,0 +1,17 @@
+{
+  "id": "pd0706/small-model-e24-grad-conflict",
+  "title": "small-model-e24-grad-conflict",
+  "code_file": "e24_grad_conflict.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "pd0706/small-model-rollouts"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

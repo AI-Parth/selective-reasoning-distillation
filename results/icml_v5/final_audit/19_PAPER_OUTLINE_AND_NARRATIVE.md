@@ -1,0 +1,8 @@
+# 19 — Recommended ICML Paper Narrative & Section Structure (2026-12-18 03:40 IST)
+
+- **Title:** *Learning to Correct, Forgetting to Continue: Supervision Placement in Reasoning Distillation*
+- **Abstract & Intro:** Frame the central discovery cleanly around the two-capability decomposition $A = (1 - A_{\text{base}})R + A_{\text{base}}K$: selective distillation can fail catastrophically (`54.51%` vs `64.22%` base) by trading away execution preservation ($K$) for local corrections ($R$).
+- **Section 2 (Framework & Exact Decomposition):** Define $R$, $K$, $D = \Delta R - \Delta K$, competence crossover $A_{\text{threshold}}$, and the 4 failure/success regimes.
+- **Section 3 (Local Repair Paradox & Execution Continuity):** E5 3-seed paradox + C024 prefix continuity (`+17.80 pp` `D-E` gap) + E24 28-layer gradient conflict (`-0.564 → -0.408`).
+- **Section 4 (Boundary Mechanics: Coverage, Minimum Correction, Timing & Targets):** E20/E21 7-point inverted-U + C026 minimum corrective dose (`4–8` strong tokens on fixed aligned anchors) + C045 flat interior plateau + **C048 timing (`late > early` by `+2.78 pp`) & soft targets (`+1.26 pp`)** + C025 spacing null.
+- **Section 5 (Cross-Family Transfer, Published Baselines & External Generalization):** **C043 Llama-3.2-1B replication (`+2.35 pp` s8-s0, `+2.75 pp` s8-r8, `D=+5.73 pp`)** + **C044 published OPD selectors (`DIAL-OPD`, `TIP`, `Entropy`, `Margin`)** + **C046 strictly official-test-only generalization (`E5 +5.44 pp` macro, prospective `I = +12.14 / +25.86 pp`)** + honest boundary conditions (`Notch` null on 1.7B/Llama; far-OOD STEM null for `P1/P2`).

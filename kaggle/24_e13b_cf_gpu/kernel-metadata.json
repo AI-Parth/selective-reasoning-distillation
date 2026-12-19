@@ -1,0 +1,18 @@
+{
+  "id": "parthasati/small-model-e13b-cf-hl",
+  "title": "small-model-e13b-cf-hl",
+  "code_file": "e13b_cf_gpu.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "parthasati/small-model-rollouts",
+    "parthasati/small-model-students"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

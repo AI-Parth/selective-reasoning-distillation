@@ -1,0 +1,91 @@
+# ==============================================================================
+# Large model checkpoints, raw rollout dumps, and binary feature caches
+# (Excluded to stay within GitHub's 100 MB/file and 2 GB/push limits)
+# ==============================================================================
+*.pt
+*.pth
+*.bin
+*.safetensors
+*.npy
+*.jsonl
+
+# Duplicated Kaggle dataset upload staging directories
+kaggle/*_ds/
+
+# Specific large binary / raw-cache files (>10 MB)
+results/icml_v2/E2_consequence_horizon/e2_qwen3_06b_clean_v2/runs/e2_qwen3_06b_clean_v1/hidden_features.npz
+results/horizon/horizon.npz
+results/icml_v6/C051_global_vs_span/s012/c051_s012_adapters.zip
+results/icml_v6/C051_global_vs_span/s34_span/c051_s34_span_adapters.zip
+results/icml_v6/C052_multi_archive/arch1/c052_arch1_adapters.zip
+results/icml_v6/C052_multi_archive/arch2/c052_arch2_adapters.zip
+results/icml_v6/C052_multi_archive/arch3/c052_arch3_adapters.zip
+results/scoring/rollouts/student_lp.npz
+results/scoring/rollouts/teacher_lp.npz
+results/math_scoring/rollouts/student_lp.npz
+results/math_scoring/rollouts/teacher_lp.npz
+results/conf/c0_r32_e3.npz
+results/conf/c0mix_r32_e3.npz
+results/d1/d1/base_test.json
+results/d1/d1/sc_samples.json
+results/d1mix/d1mix/base_test.json
+results/d1mix/d1mix/sc_samples.json
+results/branch/branch/base_test.json
+results/branch/branch/sc_samples.json
+results/fixes/branch/base_test.json
+results/fixes/branch/sc_samples.json
+results/offline_vote/base_cache.json
+results/offline_vote/c0_r32_e3_cache.json
+results/offline_vote/c0mix_r32_e3_cache.json
+results/icml_v2/E4_capacity_generalization/e4_smollm2_360m_to_1_7b_s0/rollouts_smol/teacher_lp.npz
+results/icml_v2/E4_capacity_generalization/e4_qwen3_1_7b_to_8b_s0/rollouts_q17b/teacher_lp.npz
+results/icml_v6/C053_semantic_audit/qwen3_tokenizer.json
+
+# ==============================================================================
+# Build caches, vendored dependencies, local scratch, and execution logs
+# ==============================================================================
+.kaggle-deps/
+texcache/
+local_test/
+paper/submission27/texcache/
+paper/submission27/tlpkg/
+paper/submission27/roaming/
+paper/submission27/local/
+
+__pycache__/
+*.py[cod]
+*$py.class
+*.aux
+*.fdb_latexmk
+*.fls
+*.out
+*.toc
+*.synctex.gz
+*.fmt
+*.fndb-5
+*.cache-7
+*.tar.xz
+*.log
+
+# ==============================================================================
+# Internal scratch handoff notes & credentials
+# ==============================================================================
+CODEX_TO_GEMINI.md
+GEMINI_TO_CODEX.md
+GEMINI_C051_C056.md
+GEMINI_C057_C060.md
+Gemini_ICML_2026-12-14.md
+analysis/icml_v7/execution/GEMINI_C057_C060.md
+results/icml_v2/codex_audit_dec15/
+results/icml_v2/accuracy_replay_dec14/Gemini_accuracy_plan.md
+results/icml_v4/final_audit/20_FINAL_CODEX_HANDOFF.md
+results/icml_v5/final_audit/25_FINAL_GEMINI_TO_CODEX_HANDOFF.md
+results/icml_v6/FINAL_HANDOFF.md
+
+.env
+.env.*
+kaggle.json
+*.key
+*.pem
+.DS_Store
+Thumbs.db

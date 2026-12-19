@@ -1,0 +1,5 @@
+{
+  "student": "HuggingFaceTB/SmolLM2-360M-Instruct",
+  "teacher": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+  "seed": 0
+}

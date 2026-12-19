@@ -1,0 +1,15 @@
+{
+  "id": "parthasati/small-model-teacher-traces",
+  "title": "small-model-teacher-traces",
+  "code_file": "traces.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

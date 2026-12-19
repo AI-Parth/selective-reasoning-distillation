@@ -1,0 +1,20 @@
+{
+  "model": "error_32_s2",
+  "path": "/kaggle/temp/merged/error_32_s2",
+  "mode": "full",
+  "gen_s": 657.5,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.6892,
+      "mean_tokens": 333.1,
+      "truncated": 15
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.6975,
+      "mean_tokens": 480.6,
+      "truncated": 34
+    }
+  }
+}

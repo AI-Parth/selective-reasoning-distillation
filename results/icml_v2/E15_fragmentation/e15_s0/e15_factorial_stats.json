@@ -1,0 +1,90 @@
+{
+  "wall_h": 1.16,
+  "cells": {
+    "random_isolated": {
+      "gsm8k": 0.7339,
+      "math": 0.6765,
+      "fix_flip": 0.3474,
+      "keep_agree": 0.977,
+      "I_to_C": 202,
+      "C_to_I": 81,
+      "net": 121,
+      "truncated": 46,
+      "mean_tokens": 357.0
+    },
+    "random_contiguous": {
+      "gsm8k": 0.7293,
+      "math": 0.7143,
+      "fix_flip": 0.3439,
+      "keep_agree": 0.9769,
+      "I_to_C": 194,
+      "C_to_I": 79,
+      "net": 115,
+      "truncated": 52,
+      "mean_tokens": 365.5
+    },
+    "highnll_isolated": {
+      "gsm8k": 0.743,
+      "math": 0.6807,
+      "fix_flip": 0.414,
+      "keep_agree": 0.9696,
+      "I_to_C": 217,
+      "C_to_I": 84,
+      "net": 133,
+      "truncated": 56,
+      "mean_tokens": 367.5
+    },
+    "highnll_contiguous": {
+      "gsm8k": 0.7271,
+      "math": 0.7017,
+      "fix_flip": 0.3807,
+      "keep_agree": 0.9707,
+      "I_to_C": 203,
+      "C_to_I": 91,
+      "net": 112,
+      "truncated": 65,
+      "mean_tokens": 379.3
+    }
+  },
+  "contrasts": {
+    "Grouping within High-NLL (highnll_contig - highnll_iso)": {
+      "delta": -0.0159,
+      "ci95": [
+        -0.0356,
+        0.0053
+      ],
+      "mcnemar_p": 0.14766
+    },
+    "Grouping within Random   (random_contig  - random_iso)": {
+      "delta": -0.0045,
+      "ci95": [
+        -0.0265,
+        0.0174
+      ],
+      "mcnemar_p": 0.7326
+    },
+    "Selection within Contig  (highnll_contig - random_contig)": {
+      "delta": -0.0023,
+      "ci95": [
+        -0.0235,
+        0.019
+      ],
+      "mcnemar_p": 0.88895
+    },
+    "Selection within Isolated(highnll_iso    - random_iso)": {
+      "delta": 0.0091,
+      "ci95": [
+        -0.0129,
+        0.0311
+      ],
+      "mcnemar_p": 0.44351
+    }
+  },
+  "primary_interaction_gsm8k": {
+    "delta": -0.0114,
+    "ci95": [
+      -0.0394,
+      0.0167
+    ]
+  }
+}

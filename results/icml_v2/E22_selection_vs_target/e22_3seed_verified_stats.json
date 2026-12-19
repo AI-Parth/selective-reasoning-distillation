@@ -1,0 +1,302 @@
+{
+  "per_seed": {
+    "gsm8k": {
+      "s0": {
+        "aligned_teacher": {
+          "acc": 0.7263,
+          "rep": 202,
+          "reg": 91
+        },
+        "aligned_parent": {
+          "acc": 0.7324,
+          "rep": 209,
+          "reg": 90
+        },
+        "random_posmatched": {
+          "acc": 0.7377,
+          "rep": 214,
+          "reg": 88
+        },
+        "parent_vs_teacher": {
+          "n": 1319,
+          "acc_a": 0.7324,
+          "acc_b": 0.7263,
+          "diff_pp": 0.61,
+          "ci95_pp": [
+            -1.21,
+            2.35
+          ],
+          "n10": 77,
+          "n01": 69,
+          "mcnemar_p": 0.562521
+        },
+        "teacher_vs_random": {
+          "n": 1319,
+          "acc_a": 0.7263,
+          "acc_b": 0.7377,
+          "diff_pp": -1.14,
+          "ci95_pp": [
+            -3.11,
+            0.76
+          ],
+          "n10": 76,
+          "n01": 91,
+          "mcnemar_p": 0.278612
+        }
+      },
+      "s1": {
+        "aligned_teacher": {
+          "acc": 0.7331,
+          "rep": 213,
+          "reg": 93
+        },
+        "aligned_parent": {
+          "acc": 0.7331,
+          "rep": 206,
+          "reg": 86
+        },
+        "random_posmatched": {
+          "acc": 0.7369,
+          "rep": 214,
+          "reg": 89
+        },
+        "parent_vs_teacher": {
+          "n": 1319,
+          "acc_a": 0.7331,
+          "acc_b": 0.7331,
+          "diff_pp": 0.0,
+          "ci95_pp": [
+            -1.74,
+            1.74
+          ],
+          "n10": 71,
+          "n01": 71,
+          "mcnemar_p": 1.0
+        },
+        "teacher_vs_random": {
+          "n": 1319,
+          "acc_a": 0.7331,
+          "acc_b": 0.7369,
+          "diff_pp": -0.38,
+          "ci95_pp": [
+            -2.35,
+            1.52
+          ],
+          "n10": 79,
+          "n01": 84,
+          "mcnemar_p": 0.75416
+        }
+      },
+      "s2": {
+        "aligned_teacher": {
+          "acc": 0.7324,
+          "rep": 215,
+          "reg": 96
+        },
+        "aligned_parent": {
+          "acc": 0.7453,
+          "rep": 220,
+          "reg": 84
+        },
+        "random_posmatched": {
+          "acc": 0.7309,
+          "rep": 210,
+          "reg": 93
+        },
+        "parent_vs_teacher": {
+          "n": 1319,
+          "acc_a": 0.7453,
+          "acc_b": 0.7324,
+          "diff_pp": 1.29,
+          "ci95_pp": [
+            -0.53,
+            3.11
+          ],
+          "n10": 86,
+          "n01": 69,
+          "mcnemar_p": 0.198584
+        },
+        "teacher_vs_random": {
+          "n": 1319,
+          "acc_a": 0.7324,
+          "acc_b": 0.7309,
+          "diff_pp": 0.15,
+          "ci95_pp": [
+            -1.67,
+            1.97
+          ],
+          "n10": 78,
+          "n01": 76,
+          "mcnemar_p": 0.935809
+        }
+      }
+    },
+    "math500_l1-3": {
+      "s0": {
+        "aligned_teacher": {
+          "acc": 0.7311,
+          "rep": 26,
+          "reg": 17
+        },
+        "aligned_parent": {
+          "acc": 0.7017,
+          "rep": 22,
+          "reg": 20
+        },
+        "random_posmatched": {
+          "acc": 0.6597,
+          "rep": 21,
+          "reg": 29
+        },
+        "parent_vs_teacher": {
+          "n": 238,
+          "acc_a": 0.7017,
+          "acc_b": 0.7311,
+          "diff_pp": -2.94,
+          "ci95_pp": [
+            -7.14,
+            1.68
+          ],
+          "n10": 11,
+          "n01": 18,
+          "mcnemar_p": 0.264931
+        },
+        "teacher_vs_random": {
+          "n": 238,
+          "acc_a": 0.7311,
+          "acc_b": 0.6597,
+          "diff_pp": 7.14,
+          "ci95_pp": [
+            2.1,
+            12.61
+          ],
+          "n10": 29,
+          "n01": 12,
+          "mcnemar_p": 0.0115078
+        }
+      },
+      "s1": {
+        "aligned_teacher": {
+          "acc": 0.6765,
+          "rep": 22,
+          "reg": 26
+        },
+        "aligned_parent": {
+          "acc": 0.7017,
+          "rep": 25,
+          "reg": 23
+        },
+        "random_posmatched": {
+          "acc": 0.6849,
+          "rep": 25,
+          "reg": 27
+        },
+        "parent_vs_teacher": {
+          "n": 238,
+          "acc_a": 0.7017,
+          "acc_b": 0.6765,
+          "diff_pp": 2.52,
+          "ci95_pp": [
+            -2.1,
+            7.14
+          ],
+          "n10": 18,
+          "n01": 12,
+          "mcnemar_p": 0.361595
+        },
+        "teacher_vs_random": {
+          "n": 238,
+          "acc_a": 0.6765,
+          "acc_b": 0.6849,
+          "diff_pp": -0.84,
+          "ci95_pp": [
+            -5.88,
+            4.2
+          ],
+          "n10": 17,
+          "n01": 19,
+          "mcnemar_p": 0.867939
+        }
+      },
+      "s2": {
+        "aligned_teacher": {
+          "acc": 0.6933,
+          "rep": 19,
+          "reg": 19
+        },
+        "aligned_parent": {
+          "acc": 0.7185,
+          "rep": 28,
+          "reg": 22
+        },
+        "random_posmatched": {
+          "acc": 0.7185,
+          "rep": 26,
+          "reg": 20
+        },
+        "parent_vs_teacher": {
+          "n": 238,
+          "acc_a": 0.7185,
+          "acc_b": 0.6933,
+          "diff_pp": 2.52,
+          "ci95_pp": [
+            -2.1,
+            7.14
+          ],
+          "n10": 20,
+          "n01": 14,
+          "mcnemar_p": 0.391528
+        },
+        "teacher_vs_random": {
+          "n": 238,
+          "acc_a": 0.6933,
+          "acc_b": 0.7185,
+          "diff_pp": -2.52,
+          "ci95_pp": [
+            -7.14,
+            2.1
+          ],
+          "n10": 12,
+          "n01": 18,
+          "mcnemar_p": 0.361595
+        }
+      }
+    }
+  },
+  "joint": {
+    "gsm8k": {
+      "mean_teacher": 0.7306,
+      "mean_parent": 0.7369,
+      "mean_random": 0.7352,
+      "parent_vs_teacher_mean_pp": 0.63,
+      "parent_vs_teacher_sd_pp": 0.64,
+      "parent_vs_teacher_prob_ci95_pp": [
+        -0.43,
+        1.72
+      ],
+      "teacher_vs_random_mean_pp": -0.45,
+      "teacher_vs_random_sd_pp": 0.65,
+      "teacher_vs_random_prob_ci95_pp": [
+        -1.54,
+        0.56
+      ]
+    },
+    "math500_l1-3": {
+      "mean_teacher": 0.7003,
+      "mean_parent": 0.7073,
+      "mean_random": 0.6877,
+      "parent_vs_teacher_mean_pp": 0.7,
+      "parent_vs_teacher_sd_pp": 3.15,
+      "parent_vs_teacher_prob_ci95_pp": [
+        -1.68,
+        3.22
+      ],
+      "teacher_vs_random_mean_pp": 1.26,
+      "teacher_vs_random_sd_pp": 5.16,
+      "teacher_vs_random_prob_ci95_pp": [
+        -1.12,
+        3.64
+      ]
+    }
+  }
+}

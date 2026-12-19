@@ -1,0 +1,13 @@
+{
+  "name": "e25_q17b_cov_0pct_s2",
+  "arm": "cov_0pct",
+  "model": "Qwen/Qwen3-1.7B",
+  "seed": 2,
+  "n_train_items": 1073,
+  "shortages": 0,
+  "mask_sha256": "1e175ce5be3fae8b",
+  "realized_aligned_pct": 48.62,
+  "n_supervised_tokens": 68672,
+  "steps": 155,
+  "train_s": 1078.1
+}

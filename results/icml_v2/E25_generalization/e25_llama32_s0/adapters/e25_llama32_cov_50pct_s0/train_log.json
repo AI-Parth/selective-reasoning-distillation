@@ -1,0 +1,13 @@
+{
+  "name": "e25_llama32_cov_50pct_s0",
+  "arm": "cov_50pct",
+  "model": "unsloth/Llama-3.2-1B-Instruct",
+  "teacher": "unsloth/Llama-3.2-3B-Instruct",
+  "seed": 0,
+  "n_train_items": 346,
+  "shortages": 0,
+  "mask_sha256": "2b84640e8b4269ef",
+  "n_supervised_tokens": 22144,
+  "steps": 47,
+  "train_s": 196.7
+}

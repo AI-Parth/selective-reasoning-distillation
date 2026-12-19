@@ -1,0 +1,26 @@
+{
+  "name": "e16_ablate_no_uniform_s0",
+  "arm": "ablate_no_uniform",
+  "seed": 0,
+  "n_train_items": 2013,
+  "n_supervised_tokens": 128832,
+  "steps": 167,
+  "train_s": 952.9,
+  "val": [
+    {
+      "step": 0,
+      "kd": 0.3850889398654302,
+      "top1_agree": 0.8960404521226883
+    },
+    {
+      "step": 100,
+      "kd": 0.3401114323735237,
+      "top1_agree": 0.9032876600821813
+    },
+    {
+      "step": 167,
+      "kd": 0.337484403749307,
+      "top1_agree": 0.904684460957845
+    }
+  ]
+}

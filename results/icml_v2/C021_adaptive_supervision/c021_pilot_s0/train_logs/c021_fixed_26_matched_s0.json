@@ -1,0 +1,32 @@
+{
+  "name": "c021_fixed_26_matched_s0",
+  "arm": "fixed_26_matched",
+  "seed": 0,
+  "n_train_items": 2013,
+  "n_supervised_tokens": 128832,
+  "steps": 167,
+  "train_s": 1042.1,
+  "final_val_kd": 0.34028,
+  "final_val_agree": 0.90432,
+  "val": [
+    {
+      "step": 0,
+      "kd": 0.38509,
+      "top1_agree": 0.89604
+    },
+    {
+      "step": 100,
+      "kd": 0.34546,
+      "top1_agree": 0.90176
+    },
+    {
+      "step": 167,
+      "kd": 0.34028,
+      "top1_agree": 0.90432
+    }
+  ],
+  "shortages": 0,
+  "pos_mask_sha256": "059f5fa01f7c668e",
+  "mean_k_ord": 26.0,
+  "realized_aligned_pct": 45.88
+}

@@ -1,0 +1,540 @@
+\documentclass{article}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage{icml2027}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}\usetikzlibrary{plotmarks}
+\definecolor{sea}{HTML}{006C70}
+\definecolor{rust}{HTML}{B64524}
+\definecolor{ink}{HTML}{223953}
+\definecolor{grid}{HTML}{CFD8DF}
+\newcommand{\pp}{\,pp}
+\newcommand{\sE}{\textsc{Strong8}}
+\newcommand{\sZ}{\textsc{Aligned8}}
+\newcommand{\mix}{\textsc{TwoBand}}
+\newcommand{\spanpol}{\textsc{Span}}
+\newcommand{\glob}{\textsc{Global}}
+\icmltitlerunning{Allocating Token Supervision in Reasoning Distillation}
+\begin{document}
+\twocolumn[
+\icmltitle{Allocating Token Supervision in Reasoning Distillation\texorpdfstring{\\}{ }Repair and Retention Beyond Aggregate Accuracy}
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous}{anon}
+\end{icmlauthorlist}
+\icmlaffiliation{anon}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous}{anonymous@example.org}
+\icmlkeywords{Knowledge distillation, reasoning, token selection, model evaluation}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+\begin{abstract}
+When a student learns from its own failed solutions, should a teacher label the most surprising tokens? On a fixed archive of 2,013 trajectories, we separate the choice of candidate positions from the allocation of labels across trajectories. Restricting global ranking to windows around the first disagreement raises GSM8K accuracy by 9.46 percentage points. Equalizing the number of labels per window adds 3.90 points. Ranking within each window gains only 0.32 points over taking its first 64 tokens, yet the policies differ on 18\% of answers by correctness. Across three additional rollout archives, selecting eight strong disagreements alongside 56 aligned targets beats position-matched random selection by 3.13 points. The gain is concentrated on initially missed problems and survives a sampled-reference check that suppresses a misleading signal from random adapters. We find no clear corresponding accuracy gain on MATH or a broader external suite.
+\end{abstract}
+
+\section{Introduction}
+
+A student writes the wrong digit halfway through a solution. A teacher might assign that digit a very low probability. Selecting it for supervision is an intuitive response. But a policy that selects the most surprising tokens across a corpus also decides which solutions receive the most training. A long, deteriorating solution can absorb hundreds of labels, even if the stem of its error occurs only once. What appears to be a token-ranking decision is also an allocation decision.
+
+We study this distinction in offline distillation. A frozen student generates solutions, a teacher scores every visited position, and we vary the locations used for training. Holding the original prefixes fixed lets us ask three questions in sequence. Which parts of a trajectory should be eligible? How many labels should each trajectory receive? Once that count is fixed, which tokens should fill the available slots?
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{fig1-allocation}
+\caption{GSM8K accuracy differences under a shared training recipe. The first two rows successively restrict the candidate set and equalize the label count. The third compares two choices at the same quota. Bars are paired 95\% question intervals. The final comparison uses the three common seeds.}
+\label{fig:alloc}
+\end{figure}
+
+These decisions have markedly different consequences (Figure~\ref{fig:alloc}). A global ranking across complete responses leaves the trained student below its starting accuracy. Restricting the ranking to 256-token windows recovers much of that deficit. Fixing a quota of 64 labels per window improves accuracy again. At that quota, the highest-surprise tokens and the first 64 consecutive tokens yield similar average accuracy. The students nevertheless solve different problems.
+
+To understand these changes, we track how often the adapted student fixes an answer the base student missed and how often it retains a correct answer. The distinction matters even when two accuracies are nearly identical. In the comparison between ranking and a fixed span, we observe 608 gains and 587 losses over paired question--seed outcomes. Reporting the net gain of 21 alone obscures both the scale of these changes and their distribution across initial successes and failures.
+
+We then study a narrower decision. After reserving 56 slots where the teacher agrees with the sampled token, does disagreement help select the other eight? We compare strong disagreements to random positions in the same parts of the solution. The advantage on GSM8K recurs in three further rollout archives. We use a random-adapter control to test whether the apparent concentration of gains on base errors could arise simply from grouping questions by a single greedy answer.
+
+Our evidence concerns small students learning from fixed mathematical reasoning traces. The window restriction transfers more consistently than the eight-token intervention. A two-round experiment and a thinking-mode pilot expose additional limitations. We report both to specify where the evidence ends.
+
+\section{Related Work}
+\paragraph{Learning from student trajectories.}
+Distillation uses teacher predictions to train a smaller model \citep{hinton}. Generalized knowledge distillation varies the source of the contexts on which the student learns \citep{agarwal2024gkd}. Difficulty-aware approaches also vary the training signal across examples \citep{dakd}. Our main comparison fixes the contexts so that alternative masks can be applied to the same errors. This removes changes in exploration from the comparison but limits extrapolation to students that continually refresh their trajectories.
+
+\paragraph{Choosing tokens.}
+TIP combines entropy and teacher--student divergence \citep{tip}. Work on token teachability asks whether a preferred teacher action lies within reach of the student \citep{teach}. DIAL-OPD discounts disagreements involving actions to which both models assign little probability \citep{dial}. Other studies adapt the length of the supervised window \citep{liang2026adwin} or test extremely sparse supervision in an online setting \citep{sparse}. We study the consequences of reallocating a fixed number of labels. Our eight-position intervention always includes another 56 targets. It therefore answers a different question from how few labels suffice for training.
+
+\paragraph{Reasoning evaluation.}
+Intermediate substitutions reveal whether specific changes can alter a sampled solution \citep{lin2024criticaltokens}. Related work on mathematical reasoning evaluates robustness under changes to the problem itself \citep{svamp,gsmplus}. We combine a local substitution diagnostic with free generation and distinguish errors on previously solved problems from failures to acquire new solutions. The decomposition is elementary. The empirical question is whether different selection rules produce systematically different changes in its two terms.
+
+
+
+\section{Experimental Design}
+\subsection{Student traces and teacher targets}
+Our main student and teacher are Qwen3-0.6B and Qwen3-8B in non-thinking mode \citep{qwen}. We also train Llama-3.2-1B-Instruct with Llama-3.2-3B-Instruct \citep{llama}. Each pair uses a shared tokenization within the family. On GSM8K training questions \citep{gsm}, the original archives contain one greedy and one sampled response from the frozen student. Only failed trajectories enter training.
+
+For question $x$ and archived tokens $y_{1:T}$, define
+\begin{equation}
+q_t=P_T(y_t\mid x,y_{<t}),\qquad s_t=-\log q_t.
+\end{equation}
+We call a position \emph{strong} when $q_t<0.1$, \emph{moderate} when $0.1\leq q_t<0.5$, and \emph{aligned} when $q_t\geq 0.5$. These labels refer to the teacher's probability of the observed student token. A rare paraphrase can be a strong disagreement even if it is mathematically valid. Conversely, agreement does not certify a correct step.
+
+We start a 256-token window at the first strong disagreement and exclude traces with insufficient remaining length. The main Qwen archive contains 2,013 such traces from 1,420 distinct problems. In the main experiments, except for the allocation comparisons in Section~\ref{sec:global}, we select 64 positions per window. All policies use the original prefix, including unlabelled tokens.
+
+Let $V_t$ contain the teacher's five most probable tokens at $t$ and $\tilde p_t$ be its distribution renormalized on $V_t$. For the labelled positions $M$ in a minibatch, the loss is
+\begin{equation}
+\mathcal L_M=-\frac{1}{|M|}\sum_{t\in M}\sum_{v\in V_t}
+ \tilde p_t(v)\log P_\theta(v\mid x,y_{<t}).
+\end{equation}
+The student normalizes over its full vocabulary. The target distribution can therefore differ from the observed token even at an aligned position. We train rank-eight LoRA adapters \citep{hu2022lora} for two epochs with the run seeds specified in each study. The label budget counts supervised positions. Scoring the archive and processing unlabelled context still incur costs.
+
+\subsection{Outcomes and uncertainty}
+Let $B_i$ indicate a correct greedy answer from the base student on question $i$, and $Y_{im}$ the corresponding indicator after training under mask policy $m$. Define
+\begin{align}
+R_m &= \Pr(Y_{im}=1\mid B_i=0),\\
+K_m &= \Pr(Y_{im}=1\mid B_i=1).
+\end{align}
+We refer to $R$ as repair and $K$ as retention. A regression is an initially correct answer that becomes incorrect. These are answer-level outcomes. Solutions can change even when both final answers are correct.
+
+For base accuracy $a$, the change between two policies is
+\begin{equation}
+\Delta A=(1-a)\Delta R+a\Delta K.
+\label{eq:identity}
+\end{equation}
+We also report $D=\Delta R-\Delta K$, which compares effects within each group without weighting by group size. The groups are fixed before comparing adapters. Conditioning on one greedy base decode makes these measurements specific to that decoding protocol.
+
+Our primary evaluation uses all 1,319 GSM8K test questions. We also report 238 level 1--3 questions from MATH-500 \citep{math,lightman}. We use greedy generation up to 1,024 new tokens and automatic final-answer verification. Truncated responses remain in the denominator. Section~\ref{sec:transfer} examines longer generations and additional datasets.
+
+
+\paragraph{Paired inference.}
+We average correctness differences across matched fits for each question. We resample questions 12,000 times, carrying their base grades and every paired prediction together. Brackets denote pointwise 95\% percentile intervals. We use 200,000 two-sided sign randomizations of the paired contributions under sign exchangeability. Within each of two prespecified families we adjust with Holm's procedure. These intervals condition on the fitted models. We report individual runs and a separate analysis of sensitivity to training variation. Earlier exploratory studies use the procedures in Appendix~\ref{app:external}.
+
+\section{Where Should Labels Be Spent?}
+\label{sec:global}
+
+\subsection{A controlled allocation comparison}
+
+We train all five policies with the same optimizer, cosine schedule and archive. Each epoch spends $2{,}013\times64=128{,}832$ labels. Every policy receives the same full student prefixes. Restricting candidate positions affects where the loss is applied, without cropping the input.
+
+\begin{description}
+\item[Full pool (A).] Rank all emitted positions on eligible traces by decreasing surprise and take the top 128,832. Traces receive 15 to 235 labels.
+\item[Window pool (B).] Rank positions globally inside the anchored windows only. Counts now range from 17 to 132 per trace.
+\item[Rank 64 (C).] Select the 64 most surprising positions separately in each window.
+\item[First 64 (D).] Select the first 64 consecutive positions in each window.
+\item[Variable span (E).] Allocate longer contiguous spans to windows with greater average surprise, subject to the same total budget (Appendix~\ref{app:train}).
+\end{description}
+
+\begin{table}[t]
+\caption{Allocation on the original Qwen archive. GSM8K accuracy includes the standard deviation across fitted seeds. Repair ($R$) and retention ($K$) refer to GSM8K. The final column gives accuracy on the MATH subset. All values are percentages.}
+\label{tab:allocation}\centering\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Policy & GSM8K & $R$ & $K$ & MATH\\\midrule
+Frozen base &64.22&---&---&69.33\\
+A Full pool & $57.44\pm1.95$&30.81&72.28&62.61\\
+B Window pool & $66.90\pm1.18$&40.38&81.68&65.55\\
+C Rank 64 & $70.80\pm0.64$&41.69&87.01&67.98\\
+D First 64 & $70.48\pm0.45$&38.14&88.50&69.50\\
+E Variable span & $70.89\pm1.29$&39.48&88.39&69.19\\\bottomrule
+\end{tabular}
+\end{table}
+
+The first four policies use paired seeds 0--4. The variable-span policy uses seeds 0--2. Our primary GSM8K family comprises B minus A, C minus B and C minus D. All 23 fits take 167 recorded optimizer steps. We reconstructed the selected positions from the archived scores and matched the recorded mask digests for all 23 runs.
+
+\subsection{Two changes account for most of the gain}
+
+\paragraph{Candidate positions.}
+Full pooling spends 38,322 labels outside the windows. Trace length correlates with the number of labels received ($r=0.743$). Only 4.71\% of selected tokens are aligned with the teacher. After restricting the candidates, the aligned share rises to 32.86\%. Accuracy improves by 9.46 [7.96, 11.01] points (Table~\ref{tab:allocation}). The gain is similar on initially missed and initially solved questions, with $\Delta R=9.58$ and $\Delta K=9.40$.
+
+\paragraph{Allocation across windows.}
+The window pool and per-window ranking share 112,997 of 128,832 positions. Their aligned fractions differ by just 1.06 points. Changing the remaining 15,835 slots to enforce equal quotas raises accuracy by 3.90 [2.78, 5.02] points. Retention rises 5.34 [4.00, 6.73] and repair rises 1.31 [$-0.68$, 3.31]. Of the 257 net additional correct outcomes across seeds, 226 come from the group the base solved. Both allocation contrasts are positive in all five seeds and have Holm-adjusted $p<0.0001$.
+
+\paragraph{Choice within a window.}
+Rank 64 gains 0.32 [$-1.09$, 1.74] over First 64 (adjusted $p=0.673$). Variable spans gain 0.08 [$-1.52$, 1.67] over Rank 64 on common seeds. Neither interval establishes equivalence. They allow smaller effects than the two preceding point estimates. In particular, the large loss under full pooling cannot be attributed solely to the absence of contiguous supervision.
+
+The contrasts describe successive policy changes. They share a comparison arm, and restricting a candidate set also changes token types and effective weighting under minibatch averaging. A factorial experiment varying every combination of support and quota would be required to estimate their interaction. Our design estimates the effect of each change at the specified point in the sequence.
+
+\subsection{Equal scores can hide different decisions}
+
+Rank 64 improves repair by 3.56 [0.88, 6.35] points relative to First 64. Its estimated retention change is $-1.49$ [$-3.11$, 0.10]. The two groups contribute with opposite signs to Equation~\ref{eq:identity}. The 472 originally missed questions account for 84 net gains over five runs. The other 847 account for 63 net losses.
+
+Across the 6,595 paired outcomes, 18.12\% change correctness. Different seeds of Rank 64 disagree on 15.31\% and different seeds of First 64 disagree on 13.72\%. We call this fraction \emph{correctness churn}. It ignores changes in wording and changes between two wrong numerical answers. The same-policy rates show why the entire cross-policy churn cannot be credited to the selector.
+
+\paragraph{What local imitation measures.}
+On a separate diagnostic split, substituting a teacher-preferred token and continuing greedily fixes 570 of 2,349 tested sites. Across five seeds, the full-pool adapter imitates the teacher at 43.58\% of the successful sites and 43.19\% of unsuccessful sites. For First 64 the corresponding values are 38.87\% and 39.97\%. Local agreement increases in both groups under global selection. This diagnostic does not establish which substitutions caused the test losses. It does show why ranking policies by agreement alone would select a poor model in this comparison.
+
+\section{Does Disagreement Help at a Fixed Quota?}
+\label{sec:eight}
+
+The rank and contiguous rules can select very different positions. We next hold 56 of the 64 positions fixed. The motivation comes from a preliminary sweep of the number of aligned positions reserved in each window. On the original Qwen archive, reserving every slot reduced the number of repairs. The sweep leaves open whether any departure from the aligned endpoint helps equally.
+
+\subsection{An eight-position comparison}
+
+In each eligible window we take 56 evenly spaced positions from the list of aligned tokens. We require eight strong, eight moderate and 64 aligned positions so that alternative selections are feasible on the same traces. We spend the remaining slots in three ways.
+
+\begin{description}
+\item[\sE.] Choose the eight positions with greatest teacher surprise. On this cohort the rule gives exactly the same mask as reserving 56 aligned slots and filling by surprise.
+\item[\textsc{Random8}.] For each strong position, sample an unused position in its 32-token bin without replacement. Strong positions remain eligible. If a bin is exhausted, draw from the remaining positions.
+\item[\sZ.] Match each strong position in descending surprise order to the nearest unused aligned position, breaking ties toward the earlier token.
+\end{description}
+
+The random comparison holds the coarse location and the shared 56 positions fixed while allowing both agreement and disagreement. The aligned comparison is more extreme. We prioritize the former because it can distinguish targeted choice from merely relaxing an all-aligned rule.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{fig2-archives}
+\caption{Every paired fit on the three sampled Qwen archives. Each line connects the two optimizer seeds for one archive. All six comparisons use the same 1,319 test questions.}
+\label{fig:archives}
+\end{figure}
+
+\subsection{Three new sets of student trajectories}
+
+We regenerate trajectories from the frozen base on the same 5,604 training questions. Each archive uses two stochastic responses per prompt at temperature 0.7 and nucleus probability 0.95. Using two samples avoids repeating the same greedy half of the original archive. It also changes the sampling mixture. These runs test sensitivity to which failed solutions enter training, with the training prompts held fixed.
+
+The archives yield 2,033, 1,977 and 1,995 eligible traces. We hold the random mask fixed across optimizer seeds 11 and 29 within each archive. Its random seed varies across archives. All three selectors use identical eligible traces within an archive. We average the two paired fits first and give the three archives equal weight. The two primary endpoints are the GSM8K accuracy difference and $D$ for strong versus random selection.
+
+\begin{table}[t]
+\caption{Matched replacements on three new archives. Entries are means over two optimizer seeds. The last row averages over the same fits on MATH levels 1--3.}
+\label{tab:fresh}\centering\small
+\begin{tabular}{@{}lrrrr@{}}\toprule
+Archive & Strong & Random & Aligned & Strong $-$ random\\\midrule
+1 &73.77&69.98&68.57&$+3.79$\\
+2 &71.99&70.24&68.84&$+1.74$\\
+3 &73.01&69.14&68.92&$+3.87$\\\midrule
+GSM8K &72.92&69.79&68.78&$+3.13$\\
+MATH &71.15&70.52&70.45&$+0.63$\\\bottomrule
+\end{tabular}
+\end{table}
+
+Strong selection gains 3.13 [2.05, 4.26] points over random selection (Table~\ref{tab:fresh}). The gain ranges from 1.67 to 5.23 across fits (Figure~\ref{fig:archives}). Against the aligned control it gains 4.14 [2.92, 5.37]. Random selection itself gains 1.01 [0.08, 1.97] over the aligned control. The latter two comparisons are secondary. The advantage over random selection is the evidence that the result extends beyond the all-aligned endpoint.
+
+\paragraph{Where the additional answers come from.}
+Among initially missed questions, strong selection wins 468 and loses 288 paired outcomes relative to random selection. Among initially solved questions, it wins 334 and loses 266. Thus 180 of 248 net gains arise on initial errors, although those questions account for only 36\% of the test set. Repair rises 6.36 [4.12, 8.62] points and retention rises 1.34 [0.20, 2.50]. The difference $D$ is 5.02 [2.56, 7.52]. Both primary tests have adjusted $p<0.001$.
+
+\paragraph{Variation across fits.}
+Leaving one archive out gives gains of 2.81, 3.83 and 2.77 points. In an exploratory resampling analysis we draw archives, shared optimizer-seed labels and questions along separate dimensions, keeping each paired comparison intact. The resulting accuracy interval widens to [0.99, 5.21]. The interval for $D$ widens to [1.14, 8.76]. Three archives and two optimizer seeds provide few distinct draws. These ranges describe sensitivity to observed variation, with no guarantee of coverage for a new training environment.
+
+\subsection{Historical checks and the limits of the rule}
+
+On the original mixed archive, the same strong versus random comparison gains 2.07 [0.86, 3.28] points using a three-seed sensitivity interval (Appendix~\ref{app:reference}). On Llama, a planned replication using 464 eligible traces gains 2.75 [1.16, 4.37] with a paired question interval. The Holm-adjusted $p$-value is 0.0022 for the latter comparison. On MATH the respective changes are $-0.14$ and $+0.70$. The larger Llama teacher and student use their own tokenizer and training cohort.
+
+There is little evidence for a simple dose response. In an earlier interior comparison, increasing the number of strong positions from four to ten at the expense of moderate positions changed accuracy by $-0.16$ [$-1.18$, 0.82] points. The effect of choosing the eight strongest positions among unused candidates need not generalize to adding more strong positions elsewhere in a mask.
+
+\subsection{Alternative rankings on the original archive}
+An alternative to choosing a fixed number of strong positions is to take as many as the window provides, up to 64, and fill the remaining budget with evenly spaced aligned positions. We call this policy \mix{}. On the 2,013 Qwen windows it averages 19.63 strong and 44.37 aligned positions. We compare it with a contemporaneous run reserving 32 aligned positions and filling by surprise, denoted Reserve32.
+
+\begin{table}[t]
+\centering
+\caption{Qwen3-0.6B accuracy (\%) with 64 labels per trace. The paired columns compare ranking all 64 positions with reserving 32 aligned slots before ranking. Dashes denote untested combinations. The final rows are separate runs.}
+\label{tab:selectors}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+ &\multicolumn{2}{c}{GSM8K}&\multicolumn{2}{c}{MATH}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Ranking & All & Reserve & All & Reserve\\
+\midrule
+Uniform &72.40&---&70.03&---\\
+Teacher margin &69.80&---&65.55&---\\
+Student entropy &72.48&71.57&67.37&70.03\\
+TIP-inspired &71.80&72.71&66.53&71.01\\
+DIAL-inspired &72.38&73.11&69.05&67.51\\
+\midrule
+Reserve32 &---&72.83&---&69.19\\
+\mix &74.27&---&69.33&---\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Table~\ref{tab:selectors} includes two offline adaptations of published scoring ideas. We combine within-window ranks of entropy and surprise for the TIP-inspired score. TIP itself uses distributional divergence and a different normalization \citep{tip}. The DIAL-inspired score weights log-probability disagreement by the support for the observed token \citep{dial}. These comparisons hold the archive fixed and cannot evaluate the full online algorithms.
+
+Three findings qualify the appeal of a single rule. First, reserving aligned positions changes GSM8K accuracy by $-0.91$, 0.91 and 0.73 for entropy, TIP-inspired and DIAL-inspired selection, respectively. All three intervals contain zero. The largest improvement is on MATH for the TIP-inspired ranking, 4.48 [1.26, 7.84], a secondary comparison.
+
+Second, \mix{} gains 1.87 [0.40, 3.34] over uniform sampling on GSM8K. Its lead over the DIAL-inspired ranking with reservation is smaller at 1.16 [$-0.08$, 2.40]. Relative to Reserve32 it gains 1.44 [0.28, 2.63]. The corresponding 32-slot point in the original sweep was 73.49\%, illustrating the sensitivity of small gains to the particular training run.
+
+Third, the advantage over Reserve32 shrinks to 0.40 [$-0.53$, 1.34] on Qwen3-1.7B and becomes $-0.30$ [$-1.72$, 1.11] on Llama. The evidence for replacing eight aligned positions on GSM8K is stronger than the evidence for excluding all moderate positions.
+
+\section{How Much Does the Reference Matter?}
+
+Defining the two groups by one greedy answer creates a particular problem for interpretation. Compare any perturbed model with the unperturbed model that also defines the groups. Every correctness change on an initially missed problem is a gain, and every change on an initially solved problem is a loss. Even a perturbation with no net benefit can therefore give a large positive $D$.
+
+\subsection{A sampled reference}
+
+Let $p_i$ denote the fraction of 16 sampled decoding attempts on which the frozen student answers question $i$ correctly. We use samples at temperature 0.7 and nucleus probability 0.95, separate from the test-time greedy generations. For paired correctness difference $d_i$ averaged over fitted models, define
+\begin{align}
+\Delta R_p &= \frac{\sum_i (1-p_i)d_i}{\sum_i (1-p_i)}, &
+\Delta K_p &= \frac{\sum_i p_i d_i}{\sum_i p_i},\nonumber\\
+D_p &= \Delta R_p-\Delta K_p. \label{eq:soft}
+\end{align}
+The same question can contribute to both averages. This changes the target of the comparison. The weighted rates summarize effects by empirical base difficulty under sampling. They do not estimate transitions from a particular realized greedy answer. We hold the sampled weights fixed during resampling.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{fig6-reference}
+\caption{Effect of the reference on $D$. Noise compares a random adapter with the base. Eight compares strong with random token selection. Each pair of rows holds the fitted models fixed. The two contrasts have different comparators.}
+\label{fig:reference}
+\end{figure}
+
+\subsection{A random perturbation as a diagnostic}
+
+We construct three random rank-eight updates. For each of 196 projection matrices we scale a product of Gaussian factors to match the Frobenius norm of the corresponding update from one fitted strong-selection adapter. This preserves layerwise magnitudes while changing directions. Mean accuracy changes by $-0.05$ [$-1.39$, 1.24] points relative to the base. Yet 9.60\% of question--seed outcomes change correctness.
+
+The greedy grouping yields $D=20.86$ [18.24, 23.52]. With the sampled weights, $D_p=-0.04$ [$-1.76$, 1.66] (Figure~\ref{fig:reference}). The large greedy gap in this control follows from the comparison with the grouping model itself. It would be inappropriate to subtract that gap from a comparison between two trained policies.
+
+For strong versus random selection across fresh archives, $D_p=4.50$ [2.88, 6.09]. In the allocation study, imposing a quota gives $D_p=-2.93$ [$-4.59$, $-1.31$], while ranking versus First 64 gives $D_p=3.40$ [1.38, 5.53]. The differences persist under a second way of grouping questions. This sensitivity analysis supplies no evidence that a particular selected token is a mathematical mistake. A token may start a valid paraphrase, and a teacher-preferred alternative can be incompatible with the following text.
+
+\section{Transfer and Boundary Conditions}
+\label{sec:transfer}
+
+\subsection{External evaluation}
+
+An improvement on new trajectories from the same training prompts need not carry over to a different problem distribution. On the 238 MATH questions, the strong-versus-random change across fresh archives is 0.63 [$-1.54$, 2.87]. We therefore examine a further suite selected before evaluating the fresh adapters.
+
+The suite combines 270 open-response MinervaMath questions \citep{minerva}, 400 mathematics questions and 300 physics questions from MMLU-Pro \citep{mmlupro}. We evaluate the base, all 18 replacement fits and the 12 allocation fits for policies A--D at seeds 0--2. The primary estimate gives each stratum equal weight. Consequently the two multiple-choice strata jointly receive two thirds of the weight. The absolute difficulty also differs from GSM8K. The base solves 284 of 970 questions.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{fig3-external}
+\caption{External accuracy differences on the original 970 items. Each stratum has equal weight. The primary comparison is strong versus random. The positive effect of restricting the candidate set persists after the overlap checks in Table~\ref{tab:screen}.}
+\label{fig:external}
+\end{figure}
+
+The strong-versus-random effect is $-0.74$ on MinervaMath, $+1.54$ on MMLU-Pro mathematics and $+1.56$ on physics. The mean is $+0.79$ [$-0.28$, 1.88] with $p=0.158$ (Figure~\ref{fig:external}). Weighting each item equally gives $+0.91$ [$-0.17$, 2.01]. Against the aligned control the macro estimate is $+1.17$ [$-0.01$, 2.34]. This secondary contrast does not resolve the uncertainty in the primary one.
+
+The allocation comparisons separate further. Restricting the global pool to windows gains 3.08 [1.59, 4.59] points. The additional effect of enforcing quotas is 0.75 [$-0.68$, 2.16]. Ranking within a window versus taking its first 64 positions gives $-1.11$ [$-2.89$, 0.70]. For the last contrast, the pooled repair difference is only $+0.49$ while retention falls 5.52 points. A positive $D$ here primarily reflects lost retention. Reporting both terms prevents interpreting this as strong evidence of more repairs.
+
+\subsection{Overlap and shared problem context}
+
+A second screen against the earlier evaluation manifests and the training questions identified a previously evaluated MATH-500 problem presented with multiple-choice options. The stem asks for the probability that an integer from 1 to 100 is divisible by two but not three. Three physics problems refer to figures absent from the prompts. We also flag 68 MinervaMath items with a worked solution in the context of a follow-up question. A contextual solution need not answer the follow-up.
+
+\begin{table}[t]
+\centering\small
+\caption{Post hoc external sensitivity. Each row adds an exclusion to the preceding row. Intervals resample groups of questions sharing a stem, long prefix or numerical template within each stratum. All models are held fixed.}
+\label{tab:screen}
+\begin{tabular}{@{}lrrr@{}}\toprule
+Excluded & $n$ & Strong $-$ random & Window $-$ full\\\midrule
+None &970&$0.79\ [-0.25,1.84]$&$3.08\ [1.57,4.55]$\\
+Prior item &969&$0.79\ [-0.25,1.85]$&$3.06\ [1.56,4.56]$\\
+Figures &966&$0.81\ [-0.26,1.86]$&$3.10\ [1.59,4.59]$\\
+Worked context &898&$0.76\ [-0.34,1.85]$&$2.99\ [1.47,4.50]$\\\bottomrule
+\end{tabular}
+\end{table}
+
+We preserve the original suite and report these exclusions as sensitivity analyses (Table~\ref{tab:screen}). The grouping rule yields 916 groups. It can combine unrelated problems with similar openings or miss paraphrases. The overlap concerns prior evaluation exposure. We have no way to exclude pretraining exposure. In all variants, the window effect remains positive and the strong-versus-random interval includes zero.
+
+\subsection{Refreshing the training trajectories}
+
+Training on a fixed archive keeps the contexts comparable but lets them become stale. We test one refresh on the original Qwen cohort. For each selector and seed, two branches start from the same first-round checkpoint and optimizer state. One replays an original subset. The other generates solutions from that checkpoint, scores them with the teacher and constructs new masks. Both select 1,500 traces for 96,000 labels in round two.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{fig4-refresh}
+\caption{Strong8 minus Random8 in two branches and the difference between those contrasts (refresh minus static). The branches used different numbers of optimizer steps. The interaction interval includes zero.}
+\label{fig:refresh}
+\end{figure}
+
+The static advantage is 2.15 [0.71, 3.61] points and the refreshed advantage is 0.73 [$-0.51$, 2.00]. The difference between them is $-1.42$ [$-3.08$, 0.20], $p=0.097$ (Figure~\ref{fig:refresh}). Strong selection loses 2.30 points under refresh. Random selection loses 0.88.
+
+The implementation limits what can be inferred. Longer refreshed trajectories produce 72--79 round-two optimizer calls, compared with 62--63 for static replay. The cosine schedule allows roughly 62 further advances after round one. Later calls can take place at zero learning rate. The random selector also draws fresh positions during static replay. We therefore cannot separate the effect of refresh from the fraction of labels seen before the schedule ends.
+
+\subsection{Thinking mode and termination}
+
+We tested the same student and teacher in thinking mode. The 2,494 failed training traces selected for scoring averaged 1,470 tokens under a 1,536-token generation limit. The evaluation cap was 2,048 tokens. The base hit that limit on 24 of 100 development questions. One paired training seed completed before the compute session ended.
+
+\begin{figure}[t]
+\centering\includegraphics[width=\linewidth]{fig5-thinking}
+\caption{Thinking-mode pilot on GSM8K. The bars use a common 0--100\% scale. Correctness and reaching the generation cap can overlap. Only seed zero completed.}
+\label{fig:thinking}
+\end{figure}
+
+On GSM8K the base solves 865 problems. Strong and random selection solve 414 and 473 respectively (Figure~\ref{fig:thinking}). Just 462 strong-selection responses include a closing thought tag, compared with 545 for random selection and 1,010 for the base. Requiring a closing tag before crediting an answer leaves 388 and 454 correct adapted responses. This severe loss under a short cap motivates separating answer completion from answer quality. We lack a paired longer-cap evaluation of these thinking-mode adapters.
+
+\section{Discussion}
+
+\paragraph{How to compare selectors.}
+Given a fixed budget, we recommend reporting the candidate set and the distribution of labels per trace alongside the ranking score. A simple contiguous span at the same quota provides an informative control. Comparing only with an unrestricted pool risks crediting token ranking for an effect of changing the training distribution. In our runs, the candidate restriction has the clearest external support. The incremental quota benefit is more uncertain outside GSM8K.
+
+\paragraph{How to interpret an improvement.}
+A policy can raise repair and still be unattractive if it loses enough previously solved problems. Conversely, high retention can come from barely changing the base model. Reporting accuracy, both conditional rates and paired changes gives a reader enough information to distinguish these cases. A sampled reference is particularly valuable when one of the compared policies defines the greedy groups. Same-policy churn supplies a separate measure of variability across fits.
+
+\paragraph{An example of a decision threshold.}
+In the Rank 64 versus First 64 comparison, the first policy gains 84 net correct outcomes on initial misses and loses 63 on initial successes. A user who assigns the same value to the two groups would prefer Rank 64 on these point estimates. If losing a previously correct answer costs twice as much as fixing a missed one is worth, the weighted balance becomes $84-2(63)=-42$. The break-even cost ratio is $84/63$, or about 1.33. This calculation illustrates a choice of utility on the observed problems. The uncertainty around the net accuracy difference precludes a confident ranking at equal cost.
+
+\paragraph{Limits of the evidence.}
+The main results concern small, non-thinking models and automatic final-answer grades. The archive replications repeat training prompts. Their random masks vary along with sampled responses. We have run summaries and mask digests but cannot reconstruct all new teacher scores or verify pairwise sequence uniqueness across the regenerated archives. We do not infer mathematical error from teacher disagreement. A blinded sample of 299 distinct positions has been prepared, but no independent human ratings enter the results.
+
+All methods incur the cost of generating and scoring trajectories. The number of selected targets measures only one training resource. We cannot establish an end-to-end speedup. The preliminary analyses in the appendix examine reservation levels, ranking baselines, target sources, local continuation, gradient interventions, decoding limits and earlier external tests. They give context for the choices in the paired studies and include results that did not replicate across tasks.
+
+\section{Conclusion}
+
+On frozen failed solutions, restricting the candidate pool and allocating equal numbers of labels per trajectory explain most of the observed improvement over global surprise ranking. With quotas fixed, policies of similar accuracy can repair and lose different answers. Selecting strong disagreements for eight positions improves GSM8K accuracy over a position-matched random control across three additional archives. The external evidence supports a narrower conclusion about candidate restriction. Jointly reporting allocation, repair, retention and sensitivity to the reference makes those boundaries visible.
+
+\section*{Impact Statement}
+Selective supervision could make adaptation easier under constraints on stored teacher targets. Our experiments still score full trajectories and establish no end-to-end energy savings. A model that improves on average can lose answers it previously gave correctly. For educational uses, developers should audit regressions and check intermediate reasoning before relying on generated explanations. The text-only and automatically graded benchmarks here cannot establish readiness for that use.
+
+\section*{AI Disclosure Statement}
+Gemini assisted with experimental design, implementation, execution of training and evaluation jobs, dataset preparation, and initial result summaries. OpenAI Codex assisted with study design, wrote separate checks of stored predictions and selection rules, analyzed results, synthesized related work, assisted in interpreting reviewer feedback, and substantially drafted and typeset this paper, including figures. Checks included pairing question identifiers across policies, recounting correctness, inspecting training code, matching repeated inputs, and separating decoding limits. These checks identified overlap and mixed-limit estimates that were corrected in the reported analyses. They did not independently retrain the models or validate every reference answer. All empirical correctness outcomes use automatic grading. No AI-generated qualitative assessments are presented as human judgments.
+
+\bibliography{references}
+\bibliographystyle{icml2027}
+
+
+\clearpage
+\appendix
+\onecolumn
+\pdfbookmark[1]{Appendix A. Reproducing the selection rules}{aselection}\section{Reproducing the Selection Rules}
+\label{app:train}
+\subsection{Data construction}
+We index GSM8K training questions from zero. For Qwen we encode the string \texttt{gsm8k-train-} followed by the decimal index. A question enters the diagnostic split if its MD5 digest, interpreted as a hexadecimal integer, is divisible by four. This yields 5,604 training and 1,869 diagnostic questions. Both rollouts of a question stay together. The Llama replication uses indices 0 through 3,999. This pool includes 1,013 questions from the Qwen diagnostic split, which we consequently use for Qwen diagnostics only.
+
+For the original mixed archives, the instruction appended to the question asks for a step-by-step solution and a final answer in \verb|\boxed{}|. We use the model's chat template. For each training problem we allow up to 768 generated tokens per rollout. One rollout is greedy and the other uses temperature 0.7 and nucleus probability 0.95, with sampling seed 1 for the main Qwen archive and 42 for Llama. We score the student continuation under teacher forcing. Window coordinates start at zero at the first token with teacher probability below 0.1. The context preceding the first labelled position remains available to the model.
+
+For the Qwen substitution probe we take the greedy failed rollouts from the diagnostic split. For each position $t$ considered separately, we concatenate the prompt, the original tokens before $t$, and the teacher's highest-probability token. We request a greedy continuation of up to $\max(16,768-t)$ tokens, where $t$ is zero-based in the original response. The grader sees the reconstructed full response. An intervention succeeds if this produces a correct final answer. Several sites can belong to the same question. We use these rates descriptively.
+
+\subsection{Allocation and matching}
+\paragraph{Spans.}
+Rank windows by mean $s_t$ and map ranks linearly to $r_i\in[0.05,1]$ in ascending order. Initialize each length at eight. Allow consecutive upgrades through $8,16,32,64,128,256$. For an upgrade costing $d_i$ additional labels, the priority is $r_i^3/d_i$. Take the highest priority upgrade that fits, update the priority for that trace and repeat until the budget is exhausted. The mask contains positions $0,\ldots,\ell_i-1$ in window coordinates. This rule uses observed-token surprise as a proxy for disagreement. Computing the full divergence between distributions would require more than the selected token's likelihood.
+
+\paragraph{Aligned anchors.}
+For a sorted list of $n$ aligned positions, choose the positions at rounded indices $j(n-1)/(k-1)$ for $j=0,\ldots,k-1$ when $k\geq2$. For eight replacements we use $k=56$. Exclude those anchors before matching. For each of the eight strong sites in descending surprise order, choose the closest available candidate in the requested class and remove it from the pool. In the random control, sample without replacement in the corresponding 32-token bin, falling back to unused positions if necessary. For Llama the aligned control instead applies the evenly spaced rule to the unused aligned list.
+
+\paragraph{Offline ranking scores.}
+Let $p$ and $q$ denote the student and teacher probabilities of the archived token and $H$ the student entropy. The teacher margin is the teacher's top probability minus $q$. For the TIP-inspired ranking, let $r$ be the within-window rank mapped linearly to $[0,1]$ with stable tie handling. We score by $1-(1-r(H))(1-r(-\log q))$. For the DIAL-inspired ranking, we use
+\begin{equation}
+|\log q-\log p|\sqrt{L(p,q)}, \qquad L(p,q)=
+\begin{cases}(q-p)/(\log q-\log p)&p\ne q,\\p&p=q.\end{cases}
+\end{equation}
+Each selector takes the highest scores after removing any reserved positions. Uniform selection samples 64 distinct indices per window. These baselines operate on the same frozen traces as the reservation policies.
+
+\subsection{Optimization}
+We use LoRA rank 8 and scale parameter 16 on query, key, value, output, gate, up and down projections. We use AdamW with zero weight decay, base learning rate $2\times10^{-4}$ and cosine decay for the reservation and replacement studies. The earlier three-arm allocation study (Global, Span and Fixed 64) instead multiplies this rate at step $s$ of $T$ by $\min(1,(s+1)/\lfloor0.05T\rfloor)\max(0,1-s/T)$. Comparisons across these studies also change the schedule. The main Qwen and Llama runs use token batching limits of 6,144 and 4,096 respectively. We accumulate two microbatches per update, averaging the two losses. Each epoch shuffles with the run seed plus the zero-based epoch index. Two epochs thus revisit the same masks in a different order. The original matched Qwen experiment uses $1{,}950\times64\times2=249{,}600$ supervised position visits per arm per seed.
+
+
+\paragraph{Common-recipe allocation experiment.}
+All policies in Table~\ref{tab:allocation} use cosine decay without warmup. Stored half-precision scores are promoted to single precision before thresholding. Global ties are resolved by archive order and then position. Within windows we use a stable ordering. At the cutoff, A selects 13 of 41 tied positions and B selects 14 of 24. The core arms train on 334 microbatches per fit. In the seed-zero logs the ratios of largest to smallest effective token weight are 6.99, 17.75, 17.00 and 17.00 respectively. These ratios describe only the extremes.
+\paragraph{Additional archives.}
+We generate 11,208 responses per archive at a cap of 768. Generation seed pairs are (101,1010), (202,2020) and (303,3030). Binned sampling seeds are 1001, 2002 and 3003. We retain failed traces of at least 260 tokens before checking window eligibility. Supervised positions per epoch are 130,112, 126,528 and 127,680, with 167, 162 and 165 updates per fit. Generation checks found no exact sequence duplicates within each filtered archive or against the original failures. Identical prompts recur across archives.
+\subsection{Paired effects and reference checks}
+The first three rows below give the paired optimizer seeds 0 through 4. The last three give the optimizer seeds 11 and 29, matched within each archive. Each row uses the same 847 initially solved and 472 initially missed GSM8K questions. Differences are in percentage points.
+\begin{table}[h]
+\centering\caption{Individual paired effects on GSM8K. Means use unrounded values.}
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+Comparison &1&2&3&4&5&Mean\\\midrule
+Window pool minus full pool&10.08&8.11&11.22&8.72&9.17&9.46\\
+Rank 64 minus window pool&5.46&4.47&3.94&1.90&3.71&3.90\\
+Rank 64 minus First 64&$-0.08$&1.21&0.00&$-0.30$&0.76&0.32\\
+Strong minus random, archive 1&4.62&2.96&---&---&---&3.79\\
+Strong minus random, archive 2&1.67&1.82&---&---&---&1.74\\
+Strong minus random, archive 3&2.50&5.23&---&---&---&3.87\\\bottomrule\end{tabular*}\end{table}
+\paragraph{Inference.}
+Within the two primary studies, the randomization test for accuracy flips signs on the mean paired difference per question. For $D$, each initially missed question contributes $d_i/n_0$ and each initially solved question contributes $-d_i/n_1$, where $n_0$ and $n_1$ are group sizes. We compare absolute sums and add one to both the exceedance count and draw count. In the paired bootstrap the denominators vary with the sampled questions. An exploratory crossed bootstrap draws paired optimizer seeds and questions with replacement. For three archives it additionally samples archive indices, with seed indices shared across the sampled archives. The accuracy ranges for B minus A, C minus B and C minus D are [7.42, 11.49], [2.14, 5.64] and [$-1.40$, 2.03].
+\paragraph{Turnover and perturbation.}
+On the fresh archives, strong and random selection disagree in correctness on 17.13\% of paired outcomes. The same-policy rates across optimizer seeds within archives are 14.33\% and 13.42\%. For the perturbation check, the reference weights are the first archive's strong adapter at seed 11. Each random low-rank product is scaled separately to match the corresponding reference product's Frobenius norm, using random seeds 101, 202 and 303. This preserves neither singular vectors nor the singular value spectrum.
+\paragraph{Selected sites.}
+We sampled 150 distinct training problems uniformly without replacement from the 1,386 eligible problems in the original matched Qwen cohort. We selected one trace per problem and one of the eight extra positions per arm. One position coincided. The student token matched the teacher's top choice at 0 of 150 strong sites and 114 of 150 binned random sites. This observable cue can compromise blinding. It measures agreement only.
+\clearpage
+\pdfbookmark[1]{Appendix B. Evaluation and statistical details}{beval}\section{Earlier Evaluation and Statistical Details}
+\label{app:external}
+\subsection{Benchmark composition}
+Table~\ref{tab:domains} breaks down the earlier comparisons by benchmark. Eight compares strong with aligned selection. Bands compares a policy taking up to 64 strong sites and filling the rest with evenly spaced aligned sites (\mix{}) with 32 reserved aligned positions (Reserve32). Spans compares variable contiguous spans with full global pooling under the original schedule. Only two AIME questions were initially correct, so we pool questions when estimating retention.
+
+\begin{table}[h]
+\centering
+\caption{Qwen3-0.6B accuracy differences by source (pp). Each row averages three paired seeds. The follow-up AQuA row excludes the 27 matches. We retain the initial collection as evaluated for comparability.}
+\label{tab:domains}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Collection & Source & Questions & Eight & Bands & Spans\\
+\midrule
+Initial & Orca-Math &500&3.27&0.27&6.87\\
+ & AQuA numeric &500&1.27&2.60&11.93\\
+ & AMC &43&0.00&2.33&2.33\\
+\midrule
+Follow-up & AQuA numeric &142&$-0.23$&0.70&10.80\\
+ & TheoremQA numeric &585&$-0.68$&0.68&1.88\\
+ & AIME 2024--2025 &30&$-1.11$&$-2.22$&2.22\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Orca-Math examples come from a training split with numeric reference answers extracted from the last number of a solution. The initial AQuA set contains 442 training, 31 validation and 27 test items. For the numeric adaptation we omit answer choices, which can make questions ambiguous. TheoremQA is evaluated from text alone even when a problem refers to a diagram. These evaluations concern the prompts supplied to the models. They should not be compared directly with published scores on the original tasks.
+
+For exact comparisons we lowercase and collapse whitespace in question text. The follow-up filter removes matches to earlier AQuA inputs, and the GSM-Hard filter removes matches to GSM8K test. GSM-Hard is sampled from a training split. An additional sensitivity analysis excludes items whose sets of word five-grams have Jaccard similarity at least 0.8 with earlier project material, including GSM8K training and evaluation inputs. Similarity can reflect shared problem templates. These screens do not establish absence from model pretraining.
+
+\subsection{Decoding and verification}
+Math-Verify compares the parsed answer with the reference. Unparseable outputs score zero. Truncated responses can receive credit if the grader finds the answer. The long-generation study scores each prefix of the same output at four caps (Table~\ref{tab:caps}). The primary analysis uses only the original 1,024-token runs, identified by experiment and cap in addition to policy and seed.
+
+\begin{table}[h]
+\centering
+\caption{Changes in accuracy as the decoding allowance grows (pp). Within each pair the same questions are scored at each limit. The two tasks have different numbers of questions.}
+\label{tab:caps}
+\begin{tabular}{@{}llrrrr@{}}
+\toprule
+Task & Comparison & 512 & 1,024 & 2,048 & 4,096\\
+\midrule
+GSM8K & Eight &1.74&3.01&2.96&3.08\\
+ & Bands &1.52&1.59&1.34&1.26\\
+MATH levels 1--3 & Eight &$-3.36$&$-1.12$&$-0.98$&$-1.12$\\
+ & Bands &0.70&$-0.28$&$-0.28$&$-0.70$\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\clearpage\subsection{Resampling}
+For a pair of fitted policies, form $d_i=\sum_{s=0}^{2}(Y_{is,1}-Y_{is,0})/3$. Resampling the $d_i$ keeps the three predictions on a question together. We use percentile intervals, typically with 10,000 draws. For macro effects we sample within each benchmark and average the resulting means. For the historical interaction $I=D_{\mathrm{Eight}}-D_{\mathrm{Spans}}$, subtract the two paired differences per question before resampling separately within the two base groups. For the two primary Llama comparisons, randomly flip the signs of the $d_i$ independently across questions in 100,000 draws and compare absolute means. Apply the Holm procedure to the two resulting probabilities. Other intervals in these earlier analyses are descriptive.
+
+\subsection{Earlier external comparisons}
+These studies preceded the additional rollout archives. The Eight comparator here is the aligned control. The newer suite in Section~\ref{sec:transfer} prioritizes the position-matched random control.
+We evaluate the original Qwen3-0.6B comparisons on two additional collections. The first combines numeric examples from Orca-Math \citep{orca}, AQuA \citep{aqua} and AMC problems. It mixes source splits and includes one duplicate. The follow-up combines numeric AQuA test questions, numeric TheoremQA questions \citep{theoremqa} and AIME problems. We report GSM-Hard \citep{pal} separately because it derives from the training domain.
+
+\begin{table}[h]
+\centering
+\caption{Accuracy changes (pp) on external collections. Eight compares \sE{} with \sZ{}, Bands compares \mix{} with Reserve32, and Spans compares \spanpol{} with \glob{}. Macro gives each benchmark equal weight. Filtered rows exclude exact matches to earlier questions.}
+\label{tab:transfer}
+\small
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Evaluation & $n$ & Eight & Bands & Spans\\
+\midrule
+First, pooled &1,043&2.17&1.47&9.11\\
+First, macro &1,043&1.51&1.73&7.04\\
+\midrule
+Follow-up, macro &784&$-0.80$&$-0.32$&5.44\\
+Filtered, macro &757&$-0.68$&$-0.28$&4.97\\
+Filtered, pooled &757&$-0.62$&0.57&3.57\\
+\midrule
+GSM-Hard &400&1.50&$-1.00$&13.75\\
+Filtered &309&2.37&$-1.83$&13.59\\
+Stricter filter &198&2.69&$-3.03$&11.62\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The first collection looks encouraging when pooled (Table~\ref{tab:transfer}). With equal benchmark weighting, the intervals for Eight and Bands widen to [$-1.17$, 4.28] and [$-0.56$, 3.88]. The corresponding span advantage remains positive [4.69, 9.38]. Removing the duplicate Orca-Math row changes the pooled estimates to 2.18, 1.47 and 9.12, respectively. We examine both weightings on the follow-up.
+
+We find 27 AQuA questions in the earlier evaluation and 91 GSM-Hard questions in GSM8K test. After excluding those matches, the follow-up macro effects for Eight and Bands have intervals of [$-2.32$, 0.95] and [$-2.00$, 1.32]. The advantage of spans remains 4.97 [2.75, 7.45]. AQuA contributes the largest gain. Dropping AQuA entirely leaves a mean advantage of 2.05 [0.28, 4.70] across TheoremQA and AIME. Dropping either of the other two benchmarks instead yields 6.51 or 6.34 points. On GSM-Hard the advantage persists even after excluding 111 additional high-similarity items. 
+
+\paragraph{Reading the historical analyses.}
+The following appendices report the original experiments that motivated the subsequent controlled comparisons. Unless specified otherwise, Global, Fixed and Span in these analyses refer to the earlier training schedule. Earlier three-seed results and the five-seed results of Section~\ref{sec:global} come from separate fits.
+\input{part1}
+\input{part2}
+\input{part3}
+\input{part4}
+\input{part5}
+\topic{External screening and protocol limitations}{newchecks}
+\subsection{Source composition and grading}
+We used the test portions of \texttt{math-ai/minervamath} and \texttt{TIGER-Lab/MMLU-Pro}. We retained the first 400 eligible mathematics and 300 eligible physics questions in source order. All answer options were preserved. We requested a final letter in a box and checked the last boxed choice, with an explicit final-answer phrase as a fallback. A missing choice scored zero. The base accuracies on open problems, mathematics choices and physics choices were 10.37\%, 41.00\% and 30.67\% respectively. The primary external intervals resample questions separately within strata. The post hoc sensitivity resamples groups within strata.
+
+\paragraph{Screening.}
+The second screen removes option lists and common instruction suffixes, lowercases text and compares alphanumeric tokens. We test exact normalized equality and a five-word-shingle Jaccard threshold of 0.8. The previously evaluated item is MMLU-Pro mathematics 7744, matching MATH-500 index 0162. Physics items 9149, 9338 and 9339 refer to figures. The worked-context filter excludes prompts containing an explicit solution heading. For clustering we join items within stratum when their initial problem before a solution or subproblem heading, their first 20 normalized words, or their digit-masked initial problem agrees. Taking connected components gives 219, 397 and 300 groups respectively. These rules are exploratory.
+
+\paragraph{Automated grading.}
+The additional studies contribute 121,933 prediction records. Re-parsing 21,700 multiple-choice outputs reproduced every recorded letter grade. Regrading a seeded sample of 4,768 open responses with Math-Verify 0.9.0 reproduced all stored grades. Agreement with the same grading method leaves systematic parsing errors possible. No semantic labels were inferred from this agreement.
+
+\subsection{Two-round implementation}
+The first round takes 81 recorded updates. The static branches take 62, 63 and 63 second-round calls. The refreshed branches take 79, 77 and 79 for strong selection and 72, 72 and 75 for random selection. Refresh uses three new samples per training prompt and scores at most 2,800 long failures per branch. Strong selection incurs about 1.39 million additional teacher-scored tokens per run. The labels used per optimizer call vary with sequence length. Equal nominal supervision does not establish equal effective optimization.
+
+\auditTable{Three paired seeds on GSM8K. The interaction subtracts the static advantage from the refreshed advantage.}{
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+Effect &Seed 0&Seed 1&Seed 2&Mean and 95\% interval\\\midrule
+Static strong minus random&1.82&2.12&2.50&$2.15\ [0.71,3.61]$\\
+Refreshed strong minus random&$-0.08$&1.74&0.53&$0.73\ [-0.51,2.00]$\\
+Refresh effect on strong&$-2.65$&$-1.52$&$-2.73$&$-2.30\ [-3.56,-1.04]$\\
+Refresh effect on random&$-0.76$&$-1.14$&$-0.76$&$-0.88\ [-1.97,0.20]$\\
+Interaction&$-1.90$&$-0.38$&$-1.97$&$-1.42\ [-3.08,0.20]$\\\bottomrule\end{tabular*}}
+
+\subsection{Thinking pilot}
+We generate two samples for 3,500 training prompts using temperature 0.6, nucleus probability 0.95 and a 1,536-token cap. The assessment counts an answer after the closing thought tag or, for an unclosed response, allows a boxed answer. We retain every truncated response. The earlier non-thinking 4,096-token checks in Table~\ref{tab:caps} concern other fitted adapters and cannot settle this pilot's length sensitivity.
+\end{document}

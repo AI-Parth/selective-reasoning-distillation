@@ -1,0 +1,18 @@
+{
+  "id": "aryad07/small-model-c048-timing-target",
+  "title": "small-model-c048-timing-target",
+  "code_file": "c048_timing_target.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "aryad07/small-model-rollouts"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

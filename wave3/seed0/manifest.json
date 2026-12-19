@@ -1,0 +1,69 @@
+{
+  "56-prefix": {
+    "id": "parthasati/small-model-w3-56-prefix-s0",
+    "arms": [],
+    "sha256": "643f68688ff052a8880eca4671c9770651f1438480f4b49ddc405665d6cc2e63",
+    "meta": "6faec75c2bad5c2372790704ecc5123f9144b1b995a4b516e6d64f614d91686a"
+  },
+  "57-spacing": {
+    "id": "parthasati12/small-model-w3-57-spacing-s0",
+    "arms": [
+      "spread",
+      "cluster",
+      "random"
+    ],
+    "sha256": "d4ff2e9aed034af4e217eb77a40731c38eb4e365d18e0b6e5d0c29db6a5fef82",
+    "meta": "e16f23d6da90b4583223a03a0962c624b842834ca724259ce57d1e8643b006a1"
+  },
+  "58-band-small": {
+    "id": "parthasati12/small-model-w3-58-band-small-s0",
+    "arms": [
+      "retain",
+      "swap",
+      "notch"
+    ],
+    "sha256": "db7151adfbcdc6fe7c09936872e59adb525c1ab58aaeff499438c3868fbae958",
+    "meta": "5321085feba9749e17674050e017dbd2ccdd3d0d810797addbd90ed5a86591f2"
+  },
+  "59-band-large": {
+    "id": "pd0706/small-model-w3-59-band-large-s0",
+    "arms": [
+      "retain",
+      "swap"
+    ],
+    "sha256": "42c8d6985e7e749f4d422d40f6a287aa058fef58cb47865ee84e5d0f23641823",
+    "meta": "53d50723146335d8600b072e7211ce86e769ef79d9a5e9abc03013846eb6fe51"
+  },
+  "60-target": {
+    "id": "parthasati12/small-model-w3-60-target-s0",
+    "arms": [
+      "soft",
+      "onehot",
+      "permute"
+    ],
+    "sha256": "0cbb77e70da833b062a0ce5725e8e85159e3e87b77fd28377dc6f8ffe02092d7",
+    "meta": "d13ec9e9ff695051f28bbf993121e699ed68307b397e952994e41f1b3c290429"
+  },
+  "61-timing": {
+    "id": "parthasati12/small-model-w3-61-timing-s0",
+    "arms": [
+      "early",
+      "late",
+      "interleave",
+      "warm",
+      "zero"
+    ],
+    "sha256": "13d9a7111b3bd9c076f656c89d277106cb0aa49a08425be578fb431b5b6cfafa",
+    "meta": "0b7669cda08311c061375299cf9faec8b80a70e8414aefc3e124693ae21af870"
+  },
+  "62-distance": {
+    "id": "parthasati12/small-model-w3-62-distance-s0",
+    "arms": [
+      "uniform16",
+      "adaptive",
+      "carry"
+    ],
+    "sha256": "c36bd650542c33f1f76da0b4739988c1ded35dd2a19ca4144c397530323e0844",
+    "meta": "9d840a120f96f1c1d4b8f6ce1e18e1f2acee9358f3451163578040e0dfc3127f"
+  }
+}

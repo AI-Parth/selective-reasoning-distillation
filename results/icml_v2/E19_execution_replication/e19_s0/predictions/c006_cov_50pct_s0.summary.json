@@ -1,0 +1,30 @@
+{
+  "model": "c006_cov_50pct_s0",
+  "gen_s": 614.6,
+  "conditions": {
+    "gsm8k_fresh_576plus::A_free": {
+      "n": 587,
+      "acc": 0.7496,
+      "mean_suffix_tok": 380.7,
+      "truncated": 34
+    },
+    "gsm8k_fresh_576plus::D_correct_step": {
+      "n": 587,
+      "acc": 0.7513,
+      "mean_suffix_tok": 161.8,
+      "truncated": 15
+    },
+    "gsm8k_fresh_576plus::E_incorrect_step": {
+      "n": 587,
+      "acc": 0.2351,
+      "mean_suffix_tok": 195.1,
+      "truncated": 18
+    },
+    "split_b_distinct_neutral::N_neutral_distinct": {
+      "n": 256,
+      "acc": 0.9219,
+      "mean_suffix_tok": 283.3,
+      "truncated": 4
+    }
+  }
+}

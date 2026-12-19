@@ -1,0 +1,10 @@
+{
+  "parent_transfer_dev_acc": 0.99,
+  "gate_passed_arms": [
+    "uniform_cont",
+    "error_focused",
+    "targeted_discordant_paired",
+    "same_mask_teacher_only"
+  ],
+  "dev_selected_winner": "targeted_discordant_paired"
+}

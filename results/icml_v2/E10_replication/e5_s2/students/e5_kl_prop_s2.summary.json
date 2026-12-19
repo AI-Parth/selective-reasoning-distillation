@@ -1,0 +1,18 @@
+{
+  "model": "e5_kl_prop_s2",
+  "gen_s": 738.0,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.6998,
+      "mean_tokens": 371.8,
+      "truncated": 55
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.6891,
+      "mean_tokens": 529.1,
+      "truncated": 43
+    }
+  }
+}

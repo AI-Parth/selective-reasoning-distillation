@@ -1,0 +1,14 @@
+{
+  "accelerator_type": "Tesla T4",
+  "num_gpus": 2,
+  "wall_clock_seconds": 2085.5,
+  "gpu_hours": 0.5793,
+  "training_tokens_processed": 0,
+  "supervised_target_tokens": 0,
+  "teacher_scoring_cost": "reused_existing_rollouts",
+  "counterfactual_generation_cost_seconds": 1379.4,
+  "feature_extraction_seconds": 346.4,
+  "evaluation_cost_seconds": 33.8,
+  "peak_memory_gb": null,
+  "optimizer_steps": 0
+}

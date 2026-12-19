@@ -1,0 +1,45 @@
+{
+  "generated_at_ist": "2026-12-17T13:20:00+05:30",
+  "uncertainty_method": "5,000-draw paired question-cluster bootstrap keeping matched arms and seeds together; two-sided exact McNemar for within-seed binary contrasts",
+  "confirmed_3seed_contrasts": {
+    "E5_kl_prop_minus_sparse_gsm8k": {"delta_pp": 17.21, "ci95": [15.11, 19.31], "seeds": 3},
+    "E20_E21_cov16_minus_cov0_gsm8k": {"delta_pp": 2.60, "ci95": [1.44, 3.77], "seeds": 3},
+    "E20_E21_cov64_minus_cov48_gsm8k": {"delta_pp": -4.88, "ci95": [-6.60, -3.13], "seeds": 3},
+    "E20_E21_cov64_minus_cov32_gsm8k": {"delta_pp": -4.45, "ci95": [-6.27, -2.68], "seeds": 3},
+    "C024_E5_D_minus_E_prop_minus_sparse_gsm587": {"delta_pp": 17.80, "ci95": [13.54, 21.98], "per_seed": [16.52, 19.08]},
+    "C025_spread_minus_cluster_gsm8k": {"delta_pp": 0.23, "ci95": [-0.83, 1.29], "per_seed": [-0.23, 0.38, 0.53]},
+    "C025_spread_minus_cluster_math": {"delta_pp": 0.00, "ci95": [-2.80, 2.80], "per_seed": [3.36, 1.68, -5.04]},
+    "C026_strong4_minus_strong0_gsm8k": {"delta_pp": 2.43, "ci95": [0.98, 3.89], "per_seed": [2.58, 1.14, 3.56]},
+    "C026_strong8_minus_strong0_gsm8k": {"delta_pp": 3.18, "ci95": [1.59, 4.68], "per_seed": [3.49, 1.36, 4.70]},
+    "C026_strong16_minus_strong0_gsm8k": {"delta_pp": 4.40, "ci95": [2.73, 6.02], "per_seed": [4.40, 3.41, 5.38]},
+    "C026_strong8_minus_rand8_gsm8k": {"delta_pp": 2.07, "ci95": [0.53, 3.61], "per_seed": [2.43, 1.52, 2.27]},
+    "C026_strong8_minus_mod8_gsm8k": {"delta_pp": 1.64, "ci95": [0.18, 3.08], "per_seed": [2.20, 0.00, 2.73]},
+    "C027_E5_prop_minus_sparse_gsm_symbolic": {"delta_pp": 20.27, "ci95": [16.93, 23.60], "per_seed": [22.2, 17.0, 21.6]},
+    "C027_E5_prop_minus_sparse_multiarith": {"delta_pp": 5.56, "ci95": [2.41, 9.07], "per_seed": [6.11, 6.67, 3.89]},
+    "C027_E5_prop_minus_sparse_amc23": {"delta_pp": 10.83, "ci95": [1.67, 20.83], "per_seed": [5.0, 12.5, 15.0]},
+    "C027_E5_prop_minus_sparse_calc_mawps": {"delta_pp": -0.38, "ci95": [-2.95, 2.05], "per_seed": [2.5, 0.19, -3.85]},
+    "C027_cov32_minus_cov0_gsm_symbolic": {"delta_pp": 3.40, "ci95": [1.07, 5.80], "per_seed": [3.2, 3.4, 3.6]},
+    "C027_cov64_minus_cov48_gsm_symbolic_s0": {"delta_pp": -6.20, "ci95": [-10.40, -2.00], "per_seed": [-6.2]},
+    "C028_06B_notch_minus_retain_gsm8k": {"delta_pp": 1.44, "ci95": [0.28, 2.60], "notch_mean_sd": [74.27, 0.12]},
+    "C028_interaction_17B_minus_06B_swap_gsm8k": {"delta_pp": 0.20, "ci95": [-1.14, 1.57]},
+    "C028_interaction_17B_minus_06B_swap_math": {"delta_pp": -0.56, "ci95": [-3.78, 2.66]},
+    "E25_q17b_cov32_minus_cov0_gsm8k": {"delta_pp": -0.25, "ci95": [-1.09, 0.61], "per_seed": [-2.20, 0.61, 0.83]},
+    "E25_llama32_cov32_minus_cov0_math_2seed": {"delta_pp": 5.46, "ci95": [2.31, 8.82], "per_seed": [5.88, 5.04]}
+  },
+  "exact_decode_c029_s0": {
+    "prefix_drift_all_6_models": 0,
+    "math_64_minus_48_by_cap": {"512": 2.52, "1024": 0.84, "2048": -1.26, "4096": -3.36},
+    "math_16_at_4096": 78.15,
+    "gsm8k_kl_prop_minus_sparse_4096": 20.55
+  },
+  "clean_e23_c033_s0": {
+    "retained_persistent_pairs": 305,
+    "overlap_mine_dev": 0,
+    "dev_winner": "targeted_discordant_paired",
+    "targeted_paired_gsm8k": 75.59,
+    "unchanged_parent_gsm8k": 76.04,
+    "delta_vs_parent_pp": -0.45,
+    "ci95": [-2.27, 1.36],
+    "mcnemar_p": 0.6812
+  }
+}

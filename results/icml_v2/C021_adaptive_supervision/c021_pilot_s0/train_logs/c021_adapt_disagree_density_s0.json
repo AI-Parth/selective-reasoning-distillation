@@ -1,0 +1,32 @@
+{
+  "name": "c021_adapt_disagree_density_s0",
+  "arm": "adapt_disagree_density",
+  "seed": 0,
+  "n_train_items": 2013,
+  "n_supervised_tokens": 128832,
+  "steps": 167,
+  "train_s": 984.7,
+  "final_val_kd": 0.34153,
+  "final_val_agree": 0.90379,
+  "val": [
+    {
+      "step": 0,
+      "kd": 0.38509,
+      "top1_agree": 0.89604
+    },
+    {
+      "step": 100,
+      "kd": 0.34714,
+      "top1_agree": 0.90184
+    },
+    {
+      "step": 167,
+      "kd": 0.34153,
+      "top1_agree": 0.90379
+    }
+  ],
+  "shortages": 0,
+  "pos_mask_sha256": "185400bcf4af0dca",
+  "mean_k_ord": 26.011,
+  "realized_aligned_pct": 43.64
+}

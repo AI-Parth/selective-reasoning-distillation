@@ -1,0 +1,25 @@
+{
+  "name": "e15_highnll_contiguous_s0",
+  "arm": "highnll_contiguous",
+  "seed": 0,
+  "n_train_items": 2013,
+  "n_supervised_tokens": 128832,
+  "steps": 167,
+  "train_s": 991.4,
+  "val": [
+    {
+      "step": 0,
+      "kd": 0.3850889398654302
+    },
+    {
+      "step": 100,
+      "kd": 0.3363195995489756,
+      "top1_agree": 0.9046730514367421
+    },
+    {
+      "step": 167,
+      "kd": 0.3338459599018097,
+      "top1_agree": 0.9066676068305969
+    }
+  ]
+}

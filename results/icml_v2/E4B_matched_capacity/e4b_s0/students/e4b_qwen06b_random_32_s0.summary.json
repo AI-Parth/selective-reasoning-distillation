@@ -1,0 +1,26 @@
+{
+  "name": "e4b_qwen06b_random_32_s0",
+  "model": "qwen06b",
+  "arm": "random",
+  "span": 32,
+  "seed": 0,
+  "n_rollouts": 640,
+  "sup_tokens": 20480,
+  "opt_steps": 160,
+  "train_s": 418.8,
+  "eval_s": 763.4,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.6725,
+      "mean_tokens": 367.5,
+      "truncated": 51
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.7185,
+      "mean_tokens": 518.4,
+      "truncated": 34
+    }
+  }
+}

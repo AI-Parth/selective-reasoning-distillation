@@ -1,0 +1,22 @@
+{
+  "gsm_symbolic_500": {
+    "n": 500,
+    "gsm8k_train_exact_overlap": 0,
+    "gsm8k_test_exact_overlap": 0
+  },
+  "calc_mawps": {
+    "n": 520,
+    "gsm8k_train_exact_overlap": 0,
+    "gsm8k_test_exact_overlap": 0
+  },
+  "multiarith": {
+    "n": 180,
+    "gsm8k_train_exact_overlap": 0,
+    "gsm8k_test_exact_overlap": 0
+  },
+  "amc23": {
+    "n": 40,
+    "gsm8k_train_exact_overlap": 0,
+    "gsm8k_test_exact_overlap": 0
+  }
+}

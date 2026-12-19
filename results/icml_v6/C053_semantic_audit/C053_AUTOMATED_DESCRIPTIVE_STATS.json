@@ -1,0 +1,25 @@
+{
+  "note": "PURELY AUTOMATED SURFACE TOKEN STATISTICS \u2014 NEVER PRESENT AS HUMAN SEMANTIC JUDGMENTS.",
+  "n_deduplicated_items": 299,
+  "n_exact_same_site_overlaps": 1,
+  "Strong8_surface_counts": {
+    "whitespace_or_newline": 17,
+    "word_or_subword": 87,
+    "math_operator_or_latex": 28,
+    "numeric_digits": 11,
+    "punctuation": 5,
+    "other_symbol": 2
+  },
+  "Random8_surface_counts": {
+    "word_or_subword": 70,
+    "whitespace_or_newline": 12,
+    "math_operator_or_latex": 29,
+    "numeric_digits": 19,
+    "other_symbol": 7,
+    "punctuation": 13
+  },
+  "Strong8_mean_rel_pos": 106.1,
+  "Random8_mean_rel_pos": 124.81,
+  "Strong8_student_equals_teacher_top1": 0,
+  "Random8_student_equals_teacher_top1": 114
+}

@@ -1,0 +1,20 @@
+{
+  "id": "parthasati/small-model-c003-decode-len",
+  "title": "small-model-c003-decode-len",
+  "code_file": "c003_decode_len.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "parthasati/small-model-students"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "parthasati/small-model-e5-cgd",
+    "parthasati/small-model-matched-spans"
+  ],
+  "model_sources": []
+}

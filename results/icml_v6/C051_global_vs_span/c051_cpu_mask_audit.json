@@ -1,0 +1,41 @@
+{
+  "n_eligible_traces": 2013,
+  "n_unique_problems": 1420,
+  "budget_per_epoch": 128832,
+  "A_GlobalFull": {
+    "outside_window_labels": 38320,
+    "per_trace_min": 15,
+    "per_trace_median": 56.0,
+    "per_trace_max": 235,
+    "zero_label_traces": 0,
+    "aligned_pct": 4.71,
+    "cutoff_tok_lp": -0.62646484375,
+    "ties_at_cutoff_total": 41,
+    "ties_selected": 13
+  },
+  "B_GlobalWindow": {
+    "outside_window_labels": 0,
+    "per_trace_min": 17,
+    "per_trace_median": 63.0,
+    "per_trace_max": 132,
+    "zero_label_traces": 0,
+    "aligned_pct": 32.86,
+    "cutoff_tok_lp": -0.2164306640625,
+    "ties_at_cutoff_total": 24,
+    "ties_selected": 14
+  },
+  "C_WindowTop64": {
+    "per_trace_exact": 64,
+    "aligned_pct": 33.92,
+    "overlap_with_B": 112998
+  },
+  "D_Fixed64": {
+    "per_trace_exact": 64,
+    "aligned_pct": 81.19
+  },
+  "C052_Reserve56_vs_Strong8_check": {
+    "n_common_c026_windows": 1950,
+    "n_identical_masks": 1950,
+    "all_identical": true
+  }
+}

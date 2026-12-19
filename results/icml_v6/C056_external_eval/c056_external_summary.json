@@ -1,0 +1,939 @@
+{
+  "experiment_id": "c056-87-external-eval",
+  "suite_sha256": "312a2af778a53f46",
+  "n_items": 970,
+  "n_models": 31,
+  "wall_s": 21065.3,
+  "models": [
+    {
+      "model": "c056_base",
+      "adapter_path": "BASE",
+      "macro_acc": 0.2735,
+      "pooled_acc": 0.2928,
+      "eval_s": 745.7,
+      "by_ds": {
+        "minervamath_test": {
+          "n": 270,
+          "correct": 28,
+          "acc": 0.1037,
+          "truncated": 28,
+          "mean_tokens": 532.7
+        },
+        "mmlu_pro_math_test": {
+          "n": 400,
+          "correct": 164,
+          "acc": 0.41,
+          "truncated": 29,
+          "mean_tokens": 349.7
+        },
+        "mmlu_pro_physics_test": {
+          "n": 300,
+          "correct": 92,
+          "acc": 0.3067,
+          "truncated": 27,
+          "mean_tokens": 384.4
+        }
+      }
+    },
+    {
+      "model": "c056_c051_A_GlobalFull_s0",
+      "adapter_path": "/kaggle/input/datasets/riyaas06/small-model-c056-adapters/c051_s012_adapters/c051_A_GlobalFull_s0/adapter.pt",
+      "macro_acc": 0.2459,
+      "pooled_acc": 0.266,
+      "eval_s": 1491.0,
+      "by_ds": {
+        "minervamath_test": {
+          "n": 270,
+          "correct": 30,
+          "acc": 0.1111,
+          "truncated": 155,
+          "mean_tokens": 844.0
+        },
+        "mmlu_pro_math_test": {
+          "n": 400,
+          "correct": 160,
+          "acc": 0.4,
+          "truncated": 134,
+          "mean_tokens": 685.3
+        },
+        "mmlu_pro_physics_test": {
+          "n": 300,
+          "correct": 68,
+          "acc": 0.2267,
+          "truncated": 156,
+          "mean_tokens": 770.5
+        }
+      }
+    },
+    {
+      "model": "c056_c051_A_GlobalFull_s1",
+      "adapter_path": "/kaggle/input/datasets/riyaas06/small-model-c056-adapters/c051_s012_adapters/c051_A_GlobalFull_s1/adapter.pt",
+      "macro_acc": 0.2505,
+      "pooled_acc": 0.2711,
+      "eval_s": 1492.1,
+      "by_ds": {
+        "minervamath_test": {
+          "n": 270,
+          "correct": 31,
+          "acc": 0.1148,
+          "truncated": 146,
+          "mean_tokens": 826.0
+        },
+        "mmlu_pro_math_test": {
+          "n": 400,
+          "correct": 164,
+          "acc": 0.41,
+          "truncated": 127,
+          "mean_tokens": 680.6
+        },
+        "mmlu_pro_physics_test": {
+          "n": 300,
+          "correct": 68,
+          "acc": 0.2267,
+          "truncated": 152,
+          "mean_tokens": 777.7
+        }
+      }
+    },
+    {
+      "model": "c056_c051_A_GlobalFull_s2",
+      "adapter_path": "/kaggle/input/datasets/riyaas06/small-model-c056-adapters/c051_s012_adapters/c051_A_GlobalFull_s2/adapter.pt",
+      "macro_acc": 0.2424,
+      "pooled_acc": 0.2649,
+      "eval_s": 1499.3,
+      "by_ds": {
+        "minervamath_test": {
+          "n": 270,
+          "correct": 24,
+          "acc": 0.0889,
+          "truncated": 146,
+          "mean_tokens": 842.6
+        },
+        "mmlu_pro_math_test": {
+          "n": 400,
+          "correct": 166,
+          "acc": 0.415,
+          "truncated": 146,
+          "mean_tokens": 691.9
+        },
+        "mmlu_pro_physics_test": {
+          "n": 300,
+          "correct": 67,
+          "acc": 0.2233,
+          "truncated": 151,
+          "mean_tokens": 770.6
+        }
+      }
+    },
+    {
+      "model": "c056_c051_B_GlobalWindow_s0",
+      "adapter_path": "/kaggle/input/datasets/riyaas06/small-model-c056-adapters/c051_s012_adapters/c051_B_GlobalWindow_s0/adapter.pt",
+      "macro_acc": 0.2868,
+      "pooled_acc": 0.3113,
+      "eval_s": 1367.2,
+      "by_ds": {
+        "minervamath_test": {
+          "n": 270,
+          "correct": 35,
+          "acc": 0.1296,
+          "truncated": 122,
+          "mean_tokens": 782.4
+        },
+        "mmlu_pro_math_test": {
+          "n": 400,
+          "correct": 191,
+          "acc": 0.4775,
+          "truncated": 100,
+          "mean_tokens": 629.9
+        },
+        "mmlu_pro_physics_test": {
+          "n": 300,
+          "correct": 76,
+          "acc": 0.2533,
+          "truncated": 127,
+          "mean_tokens": 709.8
+        }
+      }
+    },
+    {
+      "model": "c056_c051_B_GlobalWindow_s1",
+      "adapter_path": "/kaggle/input/datasets/riyaas06/small-model-c056-adapters/c051_s012_adapters/c051_B_GlobalWindow_s1/adapter.pt",
+      "macro_acc": 0.2844,
+      "pooled_acc": 0.3072,
+      "eval_s": 1362.8,
+      "by_ds": {
+        "minervamath_test": {
+          "n": 270,
+          "correct": 38,
+          "acc": 0.1407,
+          "truncated": 129,
+          "mean_tokens": 787.5
+        },
+        "mmlu_pro_math_test": {
+          "n": 400,
+          "correct": 185,
+          "acc": 0.4625,
+          "truncated": 108,
+          "mean_tokens": 635.8
+        },
+        "mmlu_pro_physics_test": {
+          "n": 300,
+          "correct": 75,
+          "acc": 0.25,
+          "truncated": 130,
+          "mean_tokens": 723.5
+        }
+      }
+    },
+    {
+      "model": "c056_c051_B_GlobalWindow_s2",
+      "adapter_path": "/kaggle/input/datasets/riyaas06/small-model-c056-adapters/c051_s012_adapters/c051_B_GlobalWindow_s2/adapter.pt",
+      "macro_acc": 0.2601,
+      "pooled_acc": 0.2845,
+      "eval_s": 1391.8,
+      "by_ds": {
+        "minervamath_test": {
+          "n": 270,
+          "correct": 32,
+          "acc": 0.1185,
+          "truncated": 129,
+          "mean_tokens": 794.5
+        },
+        "mmlu_pro_math_test": {
+          "n": 400,
+          "correct": 182,
+          "acc": 0.455,
+          "truncated": 110,
+          "mean_tokens": 631.7
+        },
+        "mmlu_pro_physics_test": {
+          "n": 300,
+          "correct": 62,
+          "acc": 0.2067,
+          "truncated": 141,
+          "mean_tokens": 737.4
+        }
+      }
+    },
+    {
+      "model": "c056_c051_C_WindowTop64_s0",
+      "adapter_path": "/kaggle/input/datasets/riyaas06/small-model-c056-adapters/c051_s012_adapters/c051_C_WindowTop64_s0/adapter.pt",
+      "macro_acc": 0.2909,
+      "pooled_acc": 0.3103,
+      "eval_s": 1314.7,
+      "by_ds": {
+        "minervamath_test": {
+          "n": 270,
+          "correct": 43,
+          "acc": 0.1593,
+          "truncated": 107,
+          "mean_tokens": 754.2
+        },
+        "mmlu_pro_math_test": {
+          "n": 400,
+          "correct": 176,
+          "acc": 0.44,
+          "truncated": 107,
+          "mean_tokens": 617.8
+        },
+        "mmlu_pro_physics_test": {
+          "n": 300,
+          "correct": 82,
+          "acc": 0.2733,
+          "truncated": 121,
+          "mean_tokens": 708.3
+        }
+      }
+    },
+    {
+      "model": "c056_c051_C_WindowTop64_s1",
+      "adapter_path": "/kaggle/input/datasets/riyaas06/small-model-c056-adapters/c051_s012_adapters/c051_C_WindowTop64_s1/adapter.pt",
+      "macro_acc": 0.2797,
+      "pooled_acc": 0.3041,
+      "eval_s": 1333.6,
+      "by_ds": {
+        "minervamath_test": {
+          "n": 270,
+          "correct": 31,
+          "acc": 0.1148,
+          "truncated": 110,
+          "mean_tokens": 759.6
+        },
+        "mmlu_pro_math_test": {
+          "n": 400,
+          "correct": 187,
+          "acc": 0.4675,
+          "truncated": 113,
+          "mean_tokens": 628.6
+        },
+        "mmlu_pro_physics_test": {
+          "n": 300,
+          "correct": 77,
+          "acc": 0.2567,
+          "truncated": 122,
+          "mean_tokens": 694.8
+        }
+      }
+    },
+    {
+      "model": "c056_c051_C_WindowTop64_s2",
+      "adapter_path": "/kaggle/input/datasets/riyaas06/small-model-c056-adapters/c051_s012_adapters/c051_C_WindowTop64_s2/adapter.pt",
+      "macro_acc": 0.2833,
+      "pooled_acc": 0.3062,
+      "eval_s": 1343.3,
+      "by_ds": {
+        "minervamath_test": {
+          "n": 270,
+          "correct": 38,
+          "acc": 0.1407,
+          "truncated": 115,
+          "mean_tokens": 779.6
+        },
+        "mmlu_pro_math_test": {
+          "n": 400,
+          "correct": 185,
+          "acc": 0.4625,
+          "truncated": 109,
+          "mean_tokens": 627.1
+        },
+        "mmlu_pro_physics_test": {
+          "n": 300,
+          "correct": 74,
+          "acc": 0.2467,
+          "truncated": 133,
+          "mean_tokens": 721.6
+        }
+      }
+    },
+    {
+      "model": "c056_c051_D_Fixed64_s0",
+      "adapter_path": "/kaggle/input/datasets/riyaas06/small-model-c056-adapters/c051_s012_adapters/c051_D_Fixed64_s0/adapter.pt",
+      "macro_acc": 0.2958,
+      "pooled_acc": 0.3206,
+      "eval_s": 1250.3,
+      "by_ds": {
+        "minervamath_test": {
+          "n": 270,
+          "correct": 38,
+          "acc": 0.1407,
+          "truncated": 92,
+          "mean_tokens": 714.2
+        },
+        "mmlu_pro_math_test": {
+          "n": 400,
+          "correct": 196,
+          "acc": 0.49,
+          "truncated": 82,
+          "mean_tokens": 588.4
+        },
+        "mmlu_pro_physics_test": {
+          "n": 300,
+          "correct": 77,
+          "acc": 0.2567,
+          "truncated": 107,
+          "mean_tokens": 679.4
+        }
+      }
+    },
+    {
+      "model": "c056_c051_D_Fixed64_s1",
+      "adapter_path": "/kaggle/input/datasets/riyaas06/small-model-c056-adapters/c051_s012_adapters/c051_D_Fixed64_s1/adapter.pt",
+      "macro_acc": 0.2854,
+      "pooled_acc": 0.3072,
+      "eval_s": 1220.5,
+      "by_ds": {
+        "minervamath_test": {
+          "n": 270,
+          "correct": 39,
+          "acc": 0.1444,
+          "truncated": 88,
+          "mean_tokens": 698.5
+        },
+        "mmlu_pro_math_test": {
+          "n": 400,
+          "correct": 182,
+          "acc": 0.455,
+          "truncated": 90,
+          "mean_tokens": 579.2
+        },
+        "mmlu_pro_physics_test": {
+          "n": 300,
+          "correct": 77,
+          "acc": 0.2567,
+          "truncated": 118,
+          "mean_tokens": 684.3
+        }
+      }
+    },
+    {
+      "model": "c056_c051_D_Fixed64_s2",
+      "adapter_path": "/kaggle/input/datasets/riyaas06/small-model-c056-adapters/c051_s012_adapters/c051_D_Fixed64_s2/adapter.pt",
+      "macro_acc": 0.3059,
+      "pooled_acc": 0.3309,
+      "eval_s": 1256.3,
+      "by_ds": {
+        "minervamath_test": {
+          "n": 270,
+          "correct": 37,
+          "acc": 0.137,
+          "truncated": 87,
+          "mean_tokens": 707.3
+        },
+        "mmlu_pro_math_test": {
+          "n": 400,
+          "correct": 199,
+          "acc": 0.4975,
+          "truncated": 86,
+          "mean_tokens": 594.0
+        },
+        "mmlu_pro_physics_test": {
+          "n": 300,
+          "correct": 85,
+          "acc": 0.2833,
+          "truncated": 103,
+          "mean_tokens": 674.6
+        }
+      }
+    },
+    {
+      "model": "c056_c052_arch1_Aligned8_s11",
+      "adapter_path": "/kaggle/input/datasets/riyaas06/small-model-c056-adapters/c052_arch1_adapters/c052_arch1_Aligned8_s11/adapter.pt",
+      "macro_acc": 0.2896,
+      "pooled_acc": 0.3082,
+      "eval_s": 1116.2,
+      "by_ds": {
+        "minervamath_test": {
+          "n": 270,
+          "correct": 51,
+          "acc": 0.1889,
+          "truncated": 71,
+          "mean_tokens": 673.1
+        },
+        "mmlu_pro_math_test": {
+          "n": 400,
+          "correct": 176,
+          "acc": 0.44,
+          "truncated": 81,
+          "mean_tokens": 523.2
+        },
+        "mmlu_pro_physics_test": {
+          "n": 300,
+          "correct": 72,
+          "acc": 0.24,
+          "truncated": 92,
+          "mean_tokens": 615.7
+        }
+      }
+    },
+    {
+      "model": "c056_c052_arch1_Aligned8_s29",
+      "adapter_path": "/kaggle/input/datasets/riyaas06/small-model-c056-adapters/c052_arch1_adapters/c052_arch1_Aligned8_s29/adapter.pt",
+      "macro_acc": 0.307,
+      "pooled_acc": 0.3309,
+      "eval_s": 1107.0,
+      "by_ds": {
+        "minervamath_test": {
+          "n": 270,
+          "correct": 43,
+          "acc": 0.1593,
+          "truncated": 72,
+          "mean_tokens": 676.2
+        },
+        "mmlu_pro_math_test": {
+          "n": 400,
+          "correct": 198,
+          "acc": 0.495,
+          "truncated": 66,
+          "mean_tokens": 512.0
+        },
+        "mmlu_pro_physics_test": {
+          "n": 300,
+          "correct": 80,
+          "acc": 0.2667,
+          "truncated": 74,
+          "mean_tokens": 591.6
+        }
+      }
+    },
+    {
+      "model": "c056_c052_arch1_Random8_s11",
+      "adapter_path": "/kaggle/input/datasets/riyaas06/small-model-c056-adapters/c052_arch1_adapters/c052_arch1_Random8_s11/adapter.pt",
+      "macro_acc": 0.3064,
+      "pooled_acc": 0.3278,
+      "eval_s": 1175.2,
+      "by_ds": {
+        "minervamath_test": {
+          "n": 270,
+          "correct": 45,
+          "acc": 0.1667,
+          "truncated": 76,
+          "mean_tokens": 689.3
+        },
+        "mmlu_pro_math_test": {
+          "n": 400,
+          "correct": 189,
+          "acc": 0.4725,
+          "truncated": 83,
+          "mean_tokens": 566.0
+        },
+        "mmlu_pro_physics_test": {
+          "n": 300,
+          "correct": 84,
+          "acc": 0.28,
+          "truncated": 92,
+          "mean_tokens": 643.1
+        }
+      }
+    },
+    {
+      "model": "c056_c052_arch1_Random8_s29",
+      "adapter_path": "/kaggle/input/datasets/riyaas06/small-model-c056-adapters/c052_arch1_adapters/c052_arch1_Random8_s29/adapter.pt",
+      "macro_acc": 0.3013,
+      "pooled_acc": 0.3227,
+      "eval_s": 1122.0,
+      "by_ds": {
+        "minervamath_test": {
+          "n": 270,
+          "correct": 42,
+          "acc": 0.1556,
+          "truncated": 68,
+          "mean_tokens": 668.3
+        },
+        "mmlu_pro_math_test": {
+          "n": 400,
+          "correct": 186,
+          "acc": 0.465,
+          "truncated": 77,
+          "mean_tokens": 533.4
+        },
+        "mmlu_pro_physics_test": {
+          "n": 300,
+          "correct": 85,
+          "acc": 0.2833,
+          "truncated": 85,
+          "mean_tokens": 614.1
+        }
+      }
+    },
+    {
+      "model": "c056_c052_arch1_Strong8_s11",
+      "adapter_path": "/kaggle/input/datasets/riyaas06/small-model-c056-adapters/c052_arch1_adapters/c052_arch1_Strong8_s11/adapter.pt",
+      "macro_acc": 0.3116,
+      "pooled_acc": 0.3361,
+      "eval_s": 1233.2,
+      "by_ds": {
+        "minervamath_test": {
+          "n": 270,
+          "correct": 42,
+          "acc": 0.1556,
+          "truncated": 101,
+          "mean_tokens": 732.1
+        },
+        "mmlu_pro_math_test": {
+          "n": 400,
+          "correct": 201,
+          "acc": 0.5025,
+          "truncated": 85,
+          "mean_tokens": 573.5
+        },
+        "mmlu_pro_physics_test": {
+          "n": 300,
+          "correct": 83,
+          "acc": 0.2767,
+          "truncated": 112,
+          "mean_tokens": 671.9
+        }
+      }
+    },
+    {
+      "model": "c056_c052_arch1_Strong8_s29",
+      "adapter_path": "/kaggle/input/datasets/riyaas06/small-model-c056-adapters/c052_arch1_adapters/c052_arch1_Strong8_s29/adapter.pt",
+      "macro_acc": 0.3152,
+      "pooled_acc": 0.3402,
+      "eval_s": 1210.0,
+      "by_ds": {
+        "minervamath_test": {
+          "n": 270,
+          "correct": 42,
+          "acc": 0.1556,
+          "truncated": 93,
+          "mean_tokens": 722.7
+        },
+        "mmlu_pro_math_test": {
+          "n": 400,
+          "correct": 204,
+          "acc": 0.51,
+          "truncated": 79,
+          "mean_tokens": 556.1
+        },
+        "mmlu_pro_physics_test": {
+          "n": 300,
+          "correct": 84,
+          "acc": 0.28,
+          "truncated": 96,
+          "mean_tokens": 666.0
+        }
+      }
+    },
+    {
+      "model": "c056_c052_arch2_Aligned8_s11",
+      "adapter_path": "/kaggle/input/datasets/riyaas06/small-model-c056-adapters/c052_arch2_adapters/c052_arch2_Aligned8_s11/adapter.pt",
+      "macro_acc": 0.2953,
+      "pooled_acc": 0.3175,
+      "eval_s": 1134.6,
+      "by_ds": {
+        "minervamath_test": {
+          "n": 270,
+          "correct": 43,
+          "acc": 0.1593,
+          "truncated": 79,
+          "mean_tokens": 696.1
+        },
+        "mmlu_pro_math_test": {
+          "n": 400,
+          "correct": 188,
+          "acc": 0.47,
+          "truncated": 73,
+          "mean_tokens": 538.3
+        },
+        "mmlu_pro_physics_test": {
+          "n": 300,
+          "correct": 77,
+          "acc": 0.2567,
+          "truncated": 91,
+          "mean_tokens": 638.4
+        }
+      }
+    },
+    {
+      "model": "c056_c052_arch2_Aligned8_s29",
+      "adapter_path": "/kaggle/input/datasets/riyaas06/small-model-c056-adapters/c052_arch2_adapters/c052_arch2_Aligned8_s29/adapter.pt",
+      "macro_acc": 0.3038,
+      "pooled_acc": 0.3268,
+      "eval_s": 1164.9,
+      "by_ds": {
+        "minervamath_test": {
+          "n": 270,
+          "correct": 44,
+          "acc": 0.163,
+          "truncated": 79,
+          "mean_tokens": 684.3
+        },
+        "mmlu_pro_math_test": {
+          "n": 400,
+          "correct": 194,
+          "acc": 0.485,
+          "truncated": 79,
+          "mean_tokens": 545.7
+        },
+        "mmlu_pro_physics_test": {
+          "n": 300,
+          "correct": 79,
+          "acc": 0.2633,
+          "truncated": 84,
+          "mean_tokens": 624.2
+        }
+      }
+    },
+    {
+      "model": "c056_c052_arch2_Random8_s11",
+      "adapter_path": "/kaggle/input/datasets/riyaas06/small-model-c056-adapters/c052_arch2_adapters/c052_arch2_Random8_s11/adapter.pt",
+      "macro_acc": 0.3013,
+      "pooled_acc": 0.3237,
+      "eval_s": 1213.9,
+      "by_ds": {
+        "minervamath_test": {
+          "n": 270,
+          "correct": 44,
+          "acc": 0.163,
+          "truncated": 87,
+          "mean_tokens": 721.0
+        },
+        "mmlu_pro_math_test": {
+          "n": 400,
+          "correct": 191,
+          "acc": 0.4775,
+          "truncated": 86,
+          "mean_tokens": 573.3
+        },
+        "mmlu_pro_physics_test": {
+          "n": 300,
+          "correct": 79,
+          "acc": 0.2633,
+          "truncated": 99,
+          "mean_tokens": 673.4
+        }
+      }
+    },
+    {
+      "model": "c056_c052_arch2_Random8_s29",
+      "adapter_path": "/kaggle/input/datasets/riyaas06/small-model-c056-adapters/c052_arch2_adapters/c052_arch2_Random8_s29/adapter.pt",
+      "macro_acc": 0.3048,
+      "pooled_acc": 0.3278,
+      "eval_s": 1195.5,
+      "by_ds": {
+        "minervamath_test": {
+          "n": 270,
+          "correct": 43,
+          "acc": 0.1593,
+          "truncated": 85,
+          "mean_tokens": 687.7
+        },
+        "mmlu_pro_math_test": {
+          "n": 400,
+          "correct": 194,
+          "acc": 0.485,
+          "truncated": 81,
+          "mean_tokens": 571.2
+        },
+        "mmlu_pro_physics_test": {
+          "n": 300,
+          "correct": 81,
+          "acc": 0.27,
+          "truncated": 97,
+          "mean_tokens": 655.4
+        }
+      }
+    },
+    {
+      "model": "c056_c052_arch2_Strong8_s11",
+      "adapter_path": "/kaggle/input/datasets/riyaas06/small-model-c056-adapters/c052_arch2_adapters/c052_arch2_Strong8_s11/adapter.pt",
+      "macro_acc": 0.3094,
+      "pooled_acc": 0.332,
+      "eval_s": 1221.7,
+      "by_ds": {
+        "minervamath_test": {
+          "n": 270,
+          "correct": 38,
+          "acc": 0.1407,
+          "truncated": 92,
+          "mean_tokens": 739.9
+        },
+        "mmlu_pro_math_test": {
+          "n": 400,
+          "correct": 191,
+          "acc": 0.4775,
+          "truncated": 89,
+          "mean_tokens": 572.5
+        },
+        "mmlu_pro_physics_test": {
+          "n": 300,
+          "correct": 93,
+          "acc": 0.31,
+          "truncated": 89,
+          "mean_tokens": 656.8
+        }
+      }
+    },
+    {
+      "model": "c056_c052_arch2_Strong8_s29",
+      "adapter_path": "/kaggle/input/datasets/riyaas06/small-model-c056-adapters/c052_arch2_adapters/c052_arch2_Strong8_s29/adapter.pt",
+      "macro_acc": 0.3023,
+      "pooled_acc": 0.3278,
+      "eval_s": 1237.4,
+      "by_ds": {
+        "minervamath_test": {
+          "n": 270,
+          "correct": 37,
+          "acc": 0.137,
+          "truncated": 92,
+          "mean_tokens": 731.2
+        },
+        "mmlu_pro_math_test": {
+          "n": 400,
+          "correct": 200,
+          "acc": 0.5,
+          "truncated": 86,
+          "mean_tokens": 564.2
+        },
+        "mmlu_pro_physics_test": {
+          "n": 300,
+          "correct": 81,
+          "acc": 0.27,
+          "truncated": 103,
+          "mean_tokens": 668.6
+        }
+      }
+    },
+    {
+      "model": "c056_c052_arch3_Aligned8_s11",
+      "adapter_path": "/kaggle/input/datasets/riyaas06/small-model-c056-adapters/c052_arch3_adapters/c052_arch3_Aligned8_s11/adapter.pt",
+      "macro_acc": 0.306,
+      "pooled_acc": 0.3278,
+      "eval_s": 1115.8,
+      "by_ds": {
+        "minervamath_test": {
+          "n": 270,
+          "correct": 42,
+          "acc": 0.1556,
+          "truncated": 75,
+          "mean_tokens": 677.3
+        },
+        "mmlu_pro_math_test": {
+          "n": 400,
+          "correct": 189,
+          "acc": 0.4725,
+          "truncated": 85,
+          "mean_tokens": 538.1
+        },
+        "mmlu_pro_physics_test": {
+          "n": 300,
+          "correct": 87,
+          "acc": 0.29,
+          "truncated": 83,
+          "mean_tokens": 604.5
+        }
+      }
+    },
+    {
+      "model": "c056_c052_arch3_Aligned8_s29",
+      "adapter_path": "/kaggle/input/datasets/riyaas06/small-model-c056-adapters/c052_arch3_adapters/c052_arch3_Aligned8_s29/adapter.pt",
+      "macro_acc": 0.3101,
+      "pooled_acc": 0.334,
+      "eval_s": 1091.3,
+      "by_ds": {
+        "minervamath_test": {
+          "n": 270,
+          "correct": 39,
+          "acc": 0.1444,
+          "truncated": 68,
+          "mean_tokens": 662.7
+        },
+        "mmlu_pro_math_test": {
+          "n": 400,
+          "correct": 197,
+          "acc": 0.4925,
+          "truncated": 67,
+          "mean_tokens": 499.3
+        },
+        "mmlu_pro_physics_test": {
+          "n": 300,
+          "correct": 88,
+          "acc": 0.2933,
+          "truncated": 77,
+          "mean_tokens": 592.0
+        }
+      }
+    },
+    {
+      "model": "c056_c052_arch3_Random8_s11",
+      "adapter_path": "/kaggle/input/datasets/riyaas06/small-model-c056-adapters/c052_arch3_adapters/c052_arch3_Random8_s11/adapter.pt",
+      "macro_acc": 0.3095,
+      "pooled_acc": 0.3299,
+      "eval_s": 1129.2,
+      "by_ds": {
+        "minervamath_test": {
+          "n": 270,
+          "correct": 52,
+          "acc": 0.1926,
+          "truncated": 72,
+          "mean_tokens": 670.4
+        },
+        "mmlu_pro_math_test": {
+          "n": 400,
+          "correct": 189,
+          "acc": 0.4725,
+          "truncated": 83,
+          "mean_tokens": 541.2
+        },
+        "mmlu_pro_physics_test": {
+          "n": 300,
+          "correct": 79,
+          "acc": 0.2633,
+          "truncated": 98,
+          "mean_tokens": 634.2
+        }
+      }
+    },
+    {
+      "model": "c056_c052_arch3_Random8_s29",
+      "adapter_path": "/kaggle/input/datasets/riyaas06/small-model-c056-adapters/c052_arch3_adapters/c052_arch3_Random8_s29/adapter.pt",
+      "macro_acc": 0.312,
+      "pooled_acc": 0.3351,
+      "eval_s": 1122.5,
+      "by_ds": {
+        "minervamath_test": {
+          "n": 270,
+          "correct": 45,
+          "acc": 0.1667,
+          "truncated": 67,
+          "mean_tokens": 665.9
+        },
+        "mmlu_pro_math_test": {
+          "n": 400,
+          "correct": 197,
+          "acc": 0.4925,
+          "truncated": 77,
+          "mean_tokens": 541.1
+        },
+        "mmlu_pro_physics_test": {
+          "n": 300,
+          "correct": 83,
+          "acc": 0.2767,
+          "truncated": 81,
+          "mean_tokens": 605.0
+        }
+      }
+    },
+    {
+      "model": "c056_c052_arch3_Strong8_s11",
+      "adapter_path": "/kaggle/input/datasets/riyaas06/small-model-c056-adapters/c052_arch3_adapters/c052_arch3_Strong8_s11/adapter.pt",
+      "macro_acc": 0.3165,
+      "pooled_acc": 0.3371,
+      "eval_s": 1187.2,
+      "by_ds": {
+        "minervamath_test": {
+          "n": 270,
+          "correct": 50,
+          "acc": 0.1852,
+          "truncated": 82,
+          "mean_tokens": 736.5
+        },
+        "mmlu_pro_math_test": {
+          "n": 400,
+          "correct": 191,
+          "acc": 0.4775,
+          "truncated": 78,
+          "mean_tokens": 559.7
+        },
+        "mmlu_pro_physics_test": {
+          "n": 300,
+          "correct": 86,
+          "acc": 0.2867,
+          "truncated": 82,
+          "mean_tokens": 634.2
+        }
+      }
+    },
+    {
+      "model": "c056_c052_arch3_Strong8_s29",
+      "adapter_path": "/kaggle/input/datasets/riyaas06/small-model-c056-adapters/c052_arch3_adapters/c052_arch3_Strong8_s29/adapter.pt",
+      "macro_acc": 0.3273,
+      "pooled_acc": 0.3485,
+      "eval_s": 1204.4,
+      "by_ds": {
+        "minervamath_test": {
+          "n": 270,
+          "correct": 50,
+          "acc": 0.1852,
+          "truncated": 89,
+          "mean_tokens": 727.1
+        },
+        "mmlu_pro_math_test": {
+          "n": 400,
+          "correct": 196,
+          "acc": 0.49,
+          "truncated": 72,
+          "mean_tokens": 538.5
+        },
+        "mmlu_pro_physics_test": {
+          "n": 300,
+          "correct": 92,
+          "acc": 0.3067,
+          "truncated": 89,
+          "mean_tokens": 643.1
+        }
+      }
+    }
+  ]
+}

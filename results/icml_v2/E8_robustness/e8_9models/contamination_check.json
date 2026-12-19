@@ -1,0 +1,18 @@
+{
+  "asdiv": {
+    "n": 2245,
+    "exact_gsm8k_train_overlap": 0
+  },
+  "gsm_numperturb": {
+    "n": 200,
+    "exact_gsm8k_train_overlap": 0
+  },
+  "math500_full": {
+    "n": 500,
+    "exact_gsm8k_train_overlap": 0
+  },
+  "svamp": {
+    "n": 300,
+    "exact_gsm8k_train_overlap": 0
+  }
+}

@@ -1,0 +1,603 @@
+{
+  "experiment_id": "c046-76-fresh-official-test",
+  "wall_s": 15118.1,
+  "manifest": {
+    "sources": {
+      "aqua_rat_test_num": {
+        "repo": "deepmind/aqua_rat",
+        "split": "test",
+        "n": 169
+      },
+      "theoremqa_test_num": {
+        "repo": "TIGER-Lab/TheoremQA",
+        "split": "test",
+        "n": 585
+      },
+      "aime_24_25_test": {
+        "repo": "math-ai/aime24+aime25",
+        "split": "test",
+        "n": 30
+      },
+      "gsm_hard_400": {
+        "repo": "reasoning-machines/gsm-hard",
+        "split": "shift_400",
+        "n": 400
+      }
+    },
+    "excluded_duplicates": 0,
+    "total_items": 1184,
+    "suite_sha256": "cde410ad23fdf9f0"
+  },
+  "runs": [
+    {
+      "model": "base_qwen3_06b",
+      "gen_s": 887.6,
+      "by_ds": {
+        "aime_24_25_test": {
+          "n": 30,
+          "acc": 0.0667,
+          "mean_tokens": 922.1,
+          "truncated": 19
+        },
+        "aqua_rat_test_num": {
+          "n": 169,
+          "acc": 0.4438,
+          "mean_tokens": 410.4,
+          "truncated": 13
+        },
+        "gsm_hard_400": {
+          "n": 400,
+          "acc": 0.3625,
+          "mean_tokens": 333.7,
+          "truncated": 5
+        },
+        "theoremqa_test_num": {
+          "n": 585,
+          "acc": 0.159,
+          "mean_tokens": 613.4,
+          "truncated": 110
+        }
+      }
+    },
+    {
+      "model": "c026_strong_0_s0",
+      "gen_s": 1180.3,
+      "by_ds": {
+        "aime_24_25_test": {
+          "n": 30,
+          "acc": 0.0333,
+          "mean_tokens": 999.8,
+          "truncated": 27
+        },
+        "aqua_rat_test_num": {
+          "n": 169,
+          "acc": 0.4556,
+          "mean_tokens": 541.4,
+          "truncated": 31
+        },
+        "gsm_hard_400": {
+          "n": 400,
+          "acc": 0.3875,
+          "mean_tokens": 443.8,
+          "truncated": 38
+        },
+        "theoremqa_test_num": {
+          "n": 585,
+          "acc": 0.1709,
+          "mean_tokens": 772.4,
+          "truncated": 245
+        }
+      }
+    },
+    {
+      "model": "c026_strong_0_s1",
+      "gen_s": 1180.8,
+      "by_ds": {
+        "aime_24_25_test": {
+          "n": 30,
+          "acc": 0.0333,
+          "mean_tokens": 988.3,
+          "truncated": 26
+        },
+        "aqua_rat_test_num": {
+          "n": 169,
+          "acc": 0.497,
+          "mean_tokens": 515.1,
+          "truncated": 27
+        },
+        "gsm_hard_400": {
+          "n": 400,
+          "acc": 0.4075,
+          "mean_tokens": 436.6,
+          "truncated": 35
+        },
+        "theoremqa_test_num": {
+          "n": 585,
+          "acc": 0.1863,
+          "mean_tokens": 765.5,
+          "truncated": 229
+        }
+      }
+    },
+    {
+      "model": "c026_strong_0_s2",
+      "gen_s": 1179.7,
+      "by_ds": {
+        "aime_24_25_test": {
+          "n": 30,
+          "acc": 0.0,
+          "mean_tokens": 978.8,
+          "truncated": 27
+        },
+        "aqua_rat_test_num": {
+          "n": 169,
+          "acc": 0.4734,
+          "mean_tokens": 521.1,
+          "truncated": 25
+        },
+        "gsm_hard_400": {
+          "n": 400,
+          "acc": 0.39,
+          "mean_tokens": 442.3,
+          "truncated": 37
+        },
+        "theoremqa_test_num": {
+          "n": 585,
+          "acc": 0.1641,
+          "mean_tokens": 779.9,
+          "truncated": 256
+        }
+      }
+    },
+    {
+      "model": "c026_strong_8_s0",
+      "gen_s": 1338.2,
+      "by_ds": {
+        "aime_24_25_test": {
+          "n": 30,
+          "acc": 0.0,
+          "mean_tokens": 1024.0,
+          "truncated": 30
+        },
+        "aqua_rat_test_num": {
+          "n": 169,
+          "acc": 0.503,
+          "mean_tokens": 554.4,
+          "truncated": 29
+        },
+        "gsm_hard_400": {
+          "n": 400,
+          "acc": 0.405,
+          "mean_tokens": 493.0,
+          "truncated": 53
+        },
+        "theoremqa_test_num": {
+          "n": 585,
+          "acc": 0.1692,
+          "mean_tokens": 825.9,
+          "truncated": 313
+        }
+      }
+    },
+    {
+      "model": "c026_strong_8_s1",
+      "gen_s": 1310.8,
+      "by_ds": {
+        "aime_24_25_test": {
+          "n": 30,
+          "acc": 0.0333,
+          "mean_tokens": 1006.2,
+          "truncated": 28
+        },
+        "aqua_rat_test_num": {
+          "n": 169,
+          "acc": 0.4615,
+          "mean_tokens": 589.2,
+          "truncated": 36
+        },
+        "gsm_hard_400": {
+          "n": 400,
+          "acc": 0.4075,
+          "mean_tokens": 501.9,
+          "truncated": 58
+        },
+        "theoremqa_test_num": {
+          "n": 585,
+          "acc": 0.1675,
+          "mean_tokens": 823.6,
+          "truncated": 296
+        }
+      }
+    },
+    {
+      "model": "c026_strong_8_s2",
+      "gen_s": 1315.3,
+      "by_ds": {
+        "aime_24_25_test": {
+          "n": 30,
+          "acc": 0.0,
+          "mean_tokens": 1019.2,
+          "truncated": 29
+        },
+        "aqua_rat_test_num": {
+          "n": 169,
+          "acc": 0.4438,
+          "mean_tokens": 569.0,
+          "truncated": 36
+        },
+        "gsm_hard_400": {
+          "n": 400,
+          "acc": 0.4175,
+          "mean_tokens": 488.9,
+          "truncated": 55
+        },
+        "theoremqa_test_num": {
+          "n": 585,
+          "acc": 0.1641,
+          "mean_tokens": 816.1,
+          "truncated": 291
+        }
+      }
+    },
+    {
+      "model": "wave58_retain_s0",
+      "gen_s": 1370.8,
+      "by_ds": {
+        "aime_24_25_test": {
+          "n": 30,
+          "acc": 0.0333,
+          "mean_tokens": 1020.2,
+          "truncated": 29
+        },
+        "aqua_rat_test_num": {
+          "n": 169,
+          "acc": 0.4911,
+          "mean_tokens": 605.0,
+          "truncated": 39
+        },
+        "gsm_hard_400": {
+          "n": 400,
+          "acc": 0.42,
+          "mean_tokens": 531.0,
+          "truncated": 72
+        },
+        "theoremqa_test_num": {
+          "n": 585,
+          "acc": 0.1521,
+          "mean_tokens": 851.9,
+          "truncated": 327
+        }
+      }
+    },
+    {
+      "model": "wave58_retain_s1",
+      "gen_s": 1448.2,
+      "by_ds": {
+        "aime_24_25_test": {
+          "n": 30,
+          "acc": 0.0,
+          "mean_tokens": 1023.4,
+          "truncated": 29
+        },
+        "aqua_rat_test_num": {
+          "n": 169,
+          "acc": 0.497,
+          "mean_tokens": 622.3,
+          "truncated": 47
+        },
+        "gsm_hard_400": {
+          "n": 400,
+          "acc": 0.4275,
+          "mean_tokens": 543.5,
+          "truncated": 79
+        },
+        "theoremqa_test_num": {
+          "n": 585,
+          "acc": 0.1368,
+          "mean_tokens": 863.2,
+          "truncated": 352
+        }
+      }
+    },
+    {
+      "model": "wave58_retain_s2",
+      "gen_s": 1400.8,
+      "by_ds": {
+        "aime_24_25_test": {
+          "n": 30,
+          "acc": 0.0667,
+          "mean_tokens": 1017.8,
+          "truncated": 27
+        },
+        "aqua_rat_test_num": {
+          "n": 169,
+          "acc": 0.4556,
+          "mean_tokens": 619.0,
+          "truncated": 46
+        },
+        "gsm_hard_400": {
+          "n": 400,
+          "acc": 0.41,
+          "mean_tokens": 540.6,
+          "truncated": 75
+        },
+        "theoremqa_test_num": {
+          "n": 585,
+          "acc": 0.147,
+          "mean_tokens": 862.3,
+          "truncated": 330
+        }
+      }
+    },
+    {
+      "model": "wave58_notch_s0",
+      "gen_s": 1434.9,
+      "by_ds": {
+        "aime_24_25_test": {
+          "n": 30,
+          "acc": 0.0,
+          "mean_tokens": 1013.0,
+          "truncated": 29
+        },
+        "aqua_rat_test_num": {
+          "n": 169,
+          "acc": 0.4734,
+          "mean_tokens": 633.2,
+          "truncated": 46
+        },
+        "gsm_hard_400": {
+          "n": 400,
+          "acc": 0.4075,
+          "mean_tokens": 528.9,
+          "truncated": 66
+        },
+        "theoremqa_test_num": {
+          "n": 585,
+          "acc": 0.1607,
+          "mean_tokens": 851.9,
+          "truncated": 340
+        }
+      }
+    },
+    {
+      "model": "wave58_notch_s1",
+      "gen_s": 1399.3,
+      "by_ds": {
+        "aime_24_25_test": {
+          "n": 30,
+          "acc": 0.0333,
+          "mean_tokens": 1015.8,
+          "truncated": 29
+        },
+        "aqua_rat_test_num": {
+          "n": 169,
+          "acc": 0.4793,
+          "mean_tokens": 634.8,
+          "truncated": 48
+        },
+        "gsm_hard_400": {
+          "n": 400,
+          "acc": 0.41,
+          "mean_tokens": 544.0,
+          "truncated": 73
+        },
+        "theoremqa_test_num": {
+          "n": 585,
+          "acc": 0.1573,
+          "mean_tokens": 860.1,
+          "truncated": 336
+        }
+      }
+    },
+    {
+      "model": "wave58_notch_s2",
+      "gen_s": 1420.0,
+      "by_ds": {
+        "aime_24_25_test": {
+          "n": 30,
+          "acc": 0.0,
+          "mean_tokens": 1013.3,
+          "truncated": 28
+        },
+        "aqua_rat_test_num": {
+          "n": 169,
+          "acc": 0.5089,
+          "mean_tokens": 614.4,
+          "truncated": 42
+        },
+        "gsm_hard_400": {
+          "n": 400,
+          "acc": 0.41,
+          "mean_tokens": 526.5,
+          "truncated": 63
+        },
+        "theoremqa_test_num": {
+          "n": 585,
+          "acc": 0.1385,
+          "mean_tokens": 852.1,
+          "truncated": 326
+        }
+      }
+    },
+    {
+      "model": "e5_kl_prop_s0",
+      "gen_s": 1327.3,
+      "by_ds": {
+        "aime_24_25_test": {
+          "n": 30,
+          "acc": 0.0333,
+          "mean_tokens": 999.8,
+          "truncated": 27
+        },
+        "aqua_rat_test_num": {
+          "n": 169,
+          "acc": 0.4675,
+          "mean_tokens": 590.0,
+          "truncated": 38
+        },
+        "gsm_hard_400": {
+          "n": 400,
+          "acc": 0.4175,
+          "mean_tokens": 504.1,
+          "truncated": 57
+        },
+        "theoremqa_test_num": {
+          "n": 585,
+          "acc": 0.1607,
+          "mean_tokens": 843.3,
+          "truncated": 306
+        }
+      }
+    },
+    {
+      "model": "e5_kl_prop_s1",
+      "gen_s": 1406.0,
+      "by_ds": {
+        "aime_24_25_test": {
+          "n": 30,
+          "acc": 0.0,
+          "mean_tokens": 1019.3,
+          "truncated": 29
+        },
+        "aqua_rat_test_num": {
+          "n": 169,
+          "acc": 0.4556,
+          "mean_tokens": 611.9,
+          "truncated": 41
+        },
+        "gsm_hard_400": {
+          "n": 400,
+          "acc": 0.4275,
+          "mean_tokens": 514.7,
+          "truncated": 58
+        },
+        "theoremqa_test_num": {
+          "n": 585,
+          "acc": 0.1453,
+          "mean_tokens": 845.8,
+          "truncated": 338
+        }
+      }
+    },
+    {
+      "model": "e5_kl_prop_s2",
+      "gen_s": 1309.3,
+      "by_ds": {
+        "aime_24_25_test": {
+          "n": 30,
+          "acc": 0.0333,
+          "mean_tokens": 1017.2,
+          "truncated": 28
+        },
+        "aqua_rat_test_num": {
+          "n": 169,
+          "acc": 0.4911,
+          "mean_tokens": 603.6,
+          "truncated": 40
+        },
+        "gsm_hard_400": {
+          "n": 400,
+          "acc": 0.4375,
+          "mean_tokens": 500.0,
+          "truncated": 47
+        },
+        "theoremqa_test_num": {
+          "n": 585,
+          "acc": 0.1504,
+          "mean_tokens": 829.0,
+          "truncated": 297
+        }
+      }
+    },
+    {
+      "model": "e5_sparse_topkl_s0",
+      "gen_s": 1622.6,
+      "by_ds": {
+        "aime_24_25_test": {
+          "n": 30,
+          "acc": 0.0,
+          "mean_tokens": 1024.0,
+          "truncated": 30
+        },
+        "aqua_rat_test_num": {
+          "n": 169,
+          "acc": 0.3373,
+          "mean_tokens": 686.5,
+          "truncated": 56
+        },
+        "gsm_hard_400": {
+          "n": 400,
+          "acc": 0.28,
+          "mean_tokens": 641.7,
+          "truncated": 112
+        },
+        "theoremqa_test_num": {
+          "n": 585,
+          "acc": 0.1368,
+          "mean_tokens": 899.7,
+          "truncated": 388
+        }
+      }
+    },
+    {
+      "model": "e5_sparse_topkl_s1",
+      "gen_s": 1587.9,
+      "by_ds": {
+        "aime_24_25_test": {
+          "n": 30,
+          "acc": 0.0,
+          "mean_tokens": 1020.4,
+          "truncated": 29
+        },
+        "aqua_rat_test_num": {
+          "n": 169,
+          "acc": 0.355,
+          "mean_tokens": 708.8,
+          "truncated": 66
+        },
+        "gsm_hard_400": {
+          "n": 400,
+          "acc": 0.305,
+          "mean_tokens": 663.2,
+          "truncated": 121
+        },
+        "theoremqa_test_num": {
+          "n": 585,
+          "acc": 0.1419,
+          "mean_tokens": 900.7,
+          "truncated": 389
+        }
+      }
+    },
+    {
+      "model": "e5_sparse_topkl_s2",
+      "gen_s": 1652.5,
+      "by_ds": {
+        "aime_24_25_test": {
+          "n": 30,
+          "acc": 0.0,
+          "mean_tokens": 1024.0,
+          "truncated": 30
+        },
+        "aqua_rat_test_num": {
+          "n": 169,
+          "acc": 0.355,
+          "mean_tokens": 699.6,
+          "truncated": 60
+        },
+        "gsm_hard_400": {
+          "n": 400,
+          "acc": 0.285,
+          "mean_tokens": 663.0,
+          "truncated": 135
+        },
+        "theoremqa_test_num": {
+          "n": 585,
+          "acc": 0.1214,
+          "mean_tokens": 904.2,
+          "truncated": 395
+        }
+      }
+    }
+  ]
+}

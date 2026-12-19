@@ -1,0 +1,30 @@
+{
+  "model": "e5_sparse_topkl_s1",
+  "gen_s": 837.1,
+  "by_ds": {
+    "amc23": {
+      "n": 40,
+      "acc": 0.15,
+      "mean_tokens": 954.6,
+      "truncated": 30
+    },
+    "calc_mawps": {
+      "n": 520,
+      "acc": 0.6712,
+      "mean_tokens": 394.1,
+      "truncated": 63
+    },
+    "gsm_symbolic_500": {
+      "n": 500,
+      "acc": 0.47,
+      "mean_tokens": 562.2,
+      "truncated": 106
+    },
+    "multiarith": {
+      "n": 180,
+      "acc": 0.9,
+      "mean_tokens": 250.9,
+      "truncated": 5
+    }
+  }
+}

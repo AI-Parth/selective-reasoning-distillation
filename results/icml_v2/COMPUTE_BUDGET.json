@@ -1,0 +1,258 @@
+{
+  "cycle_reset_ist": "2026-12-12T05:30:00+05:30",
+  "total_budget_session_hours": 45.0,
+  "used_session_hours": 40.42,
+  "remaining_estimated_session_hours": null,
+  "allocations": {
+    "E1_learning_horizon": {
+      "cap_hours": 8.0,
+      "used_hours": 2.51
+    },
+    "E2_consequence_horizon": {
+      "cap_hours": 5.0,
+      "used_hours": 0.66
+    },
+    "E3_repair_paradox": {
+      "cap_hours": 2.0,
+      "used_hours": 0.0
+    },
+    "E4_capacity_generalization": {
+      "cap_hours": 8.0,
+      "used_hours": 5.36
+    },
+    "E5_consequence_distillation": {
+      "cap_hours": 7.0,
+      "used_hours": 1.84
+    },
+    "E6_adaptive_inference": {
+      "cap_hours": 4.0,
+      "used_hours": 2.13
+    },
+    "E7_verifier": {
+      "cap_hours": 2.0,
+      "used_hours": 0.0
+    },
+    "E8_robustness": {
+      "cap_hours": 2.0,
+      "used_hours": 1.85
+    },
+    "E9_mechanistic_controls": {
+      "cap_hours": 2.0,
+      "used_hours": 0.0
+    },
+    "E10_replication": {
+      "cap_hours": 5.0,
+      "used_hours": 10.29
+    },
+    "E11_position_controlled": {
+      "cap_hours": 3.0,
+      "used_hours": 1.53
+    },
+    "E12_preservation_regularization": {
+      "cap_hours": 2.0,
+      "used_hours": 1.55
+    },
+    "E13_disagreement_proxy": {
+      "cap_hours": 2.0,
+      "used_hours": 1.14
+    },
+    "E13B_counterfactual_horizon": {
+      "cap_hours": 3.0,
+      "used_hours": 1.7
+    },
+    "E14_shared_prefix_execution": {
+      "cap_hours": 3.0,
+      "used_hours": 2.31
+    },
+    "E15_fragmentation": {
+      "cap_hours": 3.0,
+      "used_hours": 1.16
+    },
+    "E16_hybrid": {
+      "cap_hours": 2.0,
+      "used_hours": 1.18
+    },
+    "C004_accuracy_training": {
+      "cap_hours": 5.0,
+      "used_hours": 1.46
+    },
+    "C003_decode_length": {
+      "cap_hours": 3.0,
+      "used_hours": 2.55
+    },
+    "C006_E15B_E17": {
+      "cap_hours": 2.0,
+      "used_hours": 1.2
+    }
+  },
+  "runs": [
+    {
+      "run_id": "e2_qwen3_06b_clean_v1_err",
+      "experiment": "E2_consequence_horizon",
+      "gpu_hours": 0.08,
+      "status": "ERROR"
+    },
+    {
+      "run_id": "e2_qwen3_06b_clean_v2",
+      "experiment": "E2_consequence_horizon",
+      "gpu_hours": 0.58,
+      "status": "COMPLETE"
+    },
+    {
+      "run_id": "e1a_pilot_s0",
+      "experiment": "E1_learning_horizon",
+      "gpu_hours": 1.14,
+      "status": "COMPLETE"
+    },
+    {
+      "run_id": "e4_smollm2_360m_to_1_7b_s0",
+      "experiment": "E4_capacity_generalization",
+      "gpu_hours": 1.28,
+      "status": "COMPLETE"
+    },
+    {
+      "run_id": "e4_qwen3_1_7b_to_8b_s0",
+      "experiment": "E4_capacity_generalization",
+      "gpu_hours": 1.9,
+      "status": "COMPLETE"
+    },
+    {
+      "run_id": "e13_disagreement_proxy_s0",
+      "experiment": "E13_disagreement_proxy",
+      "gpu_hours": 1.14,
+      "status": "COMPLETE"
+    },
+    {
+      "run_id": "e12_err32_s0",
+      "experiment": "E12_preservation_regularization",
+      "gpu_hours": 1.55,
+      "status": "COMPLETE"
+    },
+    {
+      "run_id": "e11_pos_s0",
+      "experiment": "E11_position_controlled",
+      "gpu_hours": 1.53,
+      "status": "COMPLETE"
+    },
+    {
+      "run_id": "e13b_cf_s0",
+      "experiment": "E13B_counterfactual_horizon",
+      "gpu_hours": 1.7,
+      "status": "COMPLETE"
+    },
+    {
+      "run_id": "e4b_s0",
+      "experiment": "E4_capacity_generalization",
+      "gpu_hours": 2.18,
+      "status": "COMPLETE"
+    },
+    {
+      "run_id": "e5_learned_cgd_s0",
+      "experiment": "E5_consequence_distillation",
+      "gpu_hours": 1.84,
+      "status": "COMPLETE"
+    },
+    {
+      "run_id": "e6_adaptive_s0",
+      "experiment": "E6_adaptive_inference",
+      "gpu_hours": 2.13,
+      "status": "COMPLETE"
+    },
+    {
+      "run_id": "e4b_s1",
+      "experiment": "E10_replication",
+      "gpu_hours": 2.27,
+      "status": "COMPLETE"
+    },
+    {
+      "run_id": "e1a_s1",
+      "experiment": "E10_replication",
+      "gpu_hours": 1.1,
+      "status": "COMPLETE"
+    },
+    {
+      "run_id": "e1a_s2",
+      "experiment": "E10_replication",
+      "gpu_hours": 1.1,
+      "status": "COMPLETE"
+    },
+    {
+      "run_id": "e4b_s2",
+      "experiment": "E10_replication",
+      "gpu_hours": 2.16,
+      "status": "COMPLETE"
+    },
+    {
+      "run_id": "e5_s1",
+      "experiment": "E10_replication",
+      "gpu_hours": 1.83,
+      "status": "COMPLETE"
+    },
+    {
+      "run_id": "e14_pilot",
+      "experiment": "E14_shared_prefix_execution",
+      "gpu_hours": 0.43,
+      "status": "COMPLETE"
+    },
+    {
+      "run_id": "e15_s0",
+      "experiment": "E15_fragmentation",
+      "gpu_hours": 1.16,
+      "status": "COMPLETE"
+    },
+    {
+      "run_id": "e5_s2",
+      "experiment": "E10_replication",
+      "gpu_hours": 1.83,
+      "status": "COMPLETE"
+    },
+    {
+      "run_id": "e14_main",
+      "experiment": "E14_shared_prefix_execution",
+      "gpu_hours": 1.88,
+      "status": "COMPLETE"
+    },
+    {
+      "run_id": "e8_9models",
+      "experiment": "E8_robustness",
+      "gpu_hours": 1.85,
+      "status": "COMPLETE"
+    },
+    {
+      "run_id": "e1c_s0",
+      "experiment": "E1C_directionality",
+      "gpu_hours": 1.37,
+      "status": "COMPLETE"
+    },
+    {
+      "run_id": "e16_s0",
+      "experiment": "E16_hybrid",
+      "gpu_hours": 1.18,
+      "status": "COMPLETE"
+    },
+    {
+      "run_id": "c004_data",
+      "experiment": "C004_accuracy_training",
+      "gpu_hours": 0.44,
+      "status": "COMPLETE"
+    },
+    {
+      "run_id": "c003_s0",
+      "experiment": "C003_decode_length",
+      "gpu_hours": 2.55,
+      "status": "COMPLETE"
+    },
+    {
+      "run_id": "c004_pilot_s0",
+      "experiment": "C004_accuracy_training",
+      "gpu_hours": 1.02,
+      "status": "COMPLETE"
+    },
+    {
+      "run_id": "c006_s0",
+      "experiment": "C006_E15B_E17",
+      "gpu_hours": 1.2,
+      "status": "COMPLETE"
+    }
+  ]
+}

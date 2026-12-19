@@ -1,0 +1,46 @@
+{
+  "e14_pilot": {
+    "n_rows": 64,
+    "n_unique_neutral_ids": 37,
+    "kl_prop_minus_sparse": {
+      "delta": 0.3125,
+      "clustered_ci95": [
+        0.1818,
+        0.4462
+      ],
+      "n_rows": 64,
+      "n_unique_neutral_ids": 37
+    },
+    "base_minus_sparse": {
+      "delta": 0.2344,
+      "clustered_ci95": [
+        0.0847,
+        0.381
+      ],
+      "n_rows": 64,
+      "n_unique_neutral_ids": 37
+    }
+  },
+  "e14_main": {
+    "n_rows": 524,
+    "n_unique_neutral_ids": 299,
+    "kl_prop_minus_sparse": {
+      "delta": 0.208,
+      "clustered_ci95": [
+        0.1597,
+        0.2571
+      ],
+      "n_rows": 524,
+      "n_unique_neutral_ids": 299
+    },
+    "base_minus_sparse": {
+      "delta": 0.2347,
+      "clustered_ci95": [
+        0.1853,
+        0.2863
+      ],
+      "n_rows": 524,
+      "n_unique_neutral_ids": 299
+    }
+  }
+}

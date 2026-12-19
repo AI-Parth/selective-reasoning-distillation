@@ -1,0 +1,118 @@
+{
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "base_acc": 0.3821,
+      "cov_0pct": {
+        "acc": 0.4647,
+        "repairs": 219,
+        "regressions": 110,
+        "net": 109,
+        "base_rel_reg_rate": 0.2183
+      },
+      "cov_50pct": {
+        "acc": 0.4852,
+        "repairs": 230,
+        "regressions": 94,
+        "net": 136,
+        "base_rel_reg_rate": 0.1865
+      },
+      "cov_50pct_vs_0pct": {
+        "n": 1319,
+        "acc_a": 0.4852,
+        "acc_b": 0.4647,
+        "diff_pp": 2.05,
+        "ci95_pp": [
+          -0.15,
+          4.25
+        ],
+        "n10": 122,
+        "n01": 95,
+        "mcnemar_p": 0.0773233
+      },
+      "cov_50pct_vs_base": {
+        "n": 1319,
+        "acc_a": 0.4852,
+        "acc_b": 0.3821,
+        "diff_pp": 10.31,
+        "ci95_pp": [
+          7.66,
+          12.89
+        ],
+        "n10": 230,
+        "n01": 94,
+        "mcnemar_p": 2.6593e-14
+      },
+      "cov_0pct_vs_base": {
+        "n": 1319,
+        "acc_a": 0.4647,
+        "acc_b": 0.3821,
+        "diff_pp": 8.26,
+        "ci95_pp": [
+          5.61,
+          10.77
+        ],
+        "n10": 219,
+        "n01": 110,
+        "mcnemar_p": 1.8744e-09
+      }
+    },
+    "svamp": {
+      "n": 300,
+      "base_acc": 0.57,
+      "cov_0pct": {
+        "acc": 0.6467,
+        "repairs": 41,
+        "regressions": 18,
+        "net": 23,
+        "base_rel_reg_rate": 0.1053
+      },
+      "cov_50pct": {
+        "acc": 0.6767,
+        "repairs": 44,
+        "regressions": 12,
+        "net": 32,
+        "base_rel_reg_rate": 0.0702
+      },
+      "cov_50pct_vs_0pct": {
+        "n": 300,
+        "acc_a": 0.6767,
+        "acc_b": 0.6467,
+        "diff_pp": 3.0,
+        "ci95_pp": [
+          -0.67,
+          6.67
+        ],
+        "n10": 20,
+        "n01": 11,
+        "mcnemar_p": 0.149613
+      },
+      "cov_50pct_vs_base": {
+        "n": 300,
+        "acc_a": 0.6767,
+        "acc_b": 0.57,
+        "diff_pp": 10.67,
+        "ci95_pp": [
+          6.0,
+          15.33
+        ],
+        "n10": 44,
+        "n01": 12,
+        "mcnemar_p": 2.08766e-05
+      },
+      "cov_0pct_vs_base": {
+        "n": 300,
+        "acc_a": 0.6467,
+        "acc_b": 0.57,
+        "diff_pp": 7.67,
+        "ci95_pp": [
+          2.67,
+          12.67
+        ],
+        "n10": 41,
+        "n01": 18,
+        "mcnemar_p": 0.00379371
+      }
+    }
+  }
+}

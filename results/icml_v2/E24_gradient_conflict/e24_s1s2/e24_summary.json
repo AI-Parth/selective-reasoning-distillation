@@ -1,0 +1,10 @@
+{
+  "experiment_id": "C020_E24_gradient_conflict_s1s2",
+  "wall_s": 3092.4,
+  "arms": [
+    "cov_0pct",
+    "cov_50pct",
+    "cov_0pct",
+    "cov_50pct"
+  ]
+}

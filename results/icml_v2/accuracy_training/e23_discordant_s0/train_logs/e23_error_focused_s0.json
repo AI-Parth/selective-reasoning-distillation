@@ -1,0 +1,11 @@
+{
+  "name": "e23_error_focused_s0",
+  "arm": "error_focused",
+  "seed": 0,
+  "pos_mask_sha256": "cddf55d26a78a161",
+  "teacher_labels": 29696,
+  "parent_labels": 0,
+  "total_labels": 29696,
+  "steps": 38,
+  "train_s": 215.8
+}

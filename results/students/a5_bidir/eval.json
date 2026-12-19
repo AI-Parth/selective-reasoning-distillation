@@ -1,0 +1,10 @@
+{
+ "mask": "bidir",
+ "train_s": 617,
+ "n_eval_tokens": 250653,
+ "strong_auroc_head_s": 0.8792483017979211,
+ "within_candidates_n": 2349,
+ "within_candidates_flip_rate": 0.24265644955300128,
+ "within_candidates_auroc_head_cf": 0.5663264400461525,
+ "within_candidates_auroc_head_s": 0.51756802067
+}

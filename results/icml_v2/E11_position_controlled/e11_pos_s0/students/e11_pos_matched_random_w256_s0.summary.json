@@ -1,0 +1,18 @@
+{
+  "model": "e11_pos_matched_random_w256_s0",
+  "gen_s": 715.0,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.7036,
+      "mean_tokens": 359.5,
+      "truncated": 44
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.6639,
+      "mean_tokens": 514.9,
+      "truncated": 36
+    }
+  }
+}

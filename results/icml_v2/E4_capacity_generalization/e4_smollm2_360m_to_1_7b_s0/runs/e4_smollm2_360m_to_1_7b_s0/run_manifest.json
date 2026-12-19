@@ -1,0 +1,31 @@
+{
+  "files": [
+    "base_eval.jsonl",
+    "base_eval.summary.json",
+    "compute.json",
+    "config.json",
+    "dense_0",
+    "dense_0_eval.jsonl",
+    "dense_0_eval.summary.json",
+    "environment.json",
+    "error_256",
+    "error_256_eval.jsonl",
+    "error_256_eval.summary.json",
+    "error_32",
+    "error_32_eval.jsonl",
+    "error_32_eval.summary.json",
+    "metrics.json",
+    "predictions.jsonl",
+    "random_256",
+    "random_256_eval.jsonl",
+    "random_256_eval.summary.json",
+    "random_32",
+    "random_32_eval.jsonl",
+    "random_32_eval.summary.json",
+    "stderr.log",
+    "stdout.log",
+    "teacher_eval.jsonl",
+    "teacher_eval.summary.json",
+    "training_log.jsonl"
+  ]
+}

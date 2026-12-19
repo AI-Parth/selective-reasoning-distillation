@@ -1,0 +1,58 @@
+{
+  "model": "c006_cov_100pct_s0",
+  "gen_s": 1573.5,
+  "by_ds_cap": {
+    "gsm8k": {
+      "512": {
+        "n": 1319,
+        "acc": 0.674,
+        "truncated": 110,
+        "mean_tokens": 307.8
+      },
+      "1024": {
+        "n": 1319,
+        "acc": 0.6892,
+        "truncated": 37,
+        "mean_tokens": 328.6
+      },
+      "2048": {
+        "n": 1319,
+        "acc": 0.6907,
+        "truncated": 26,
+        "mean_tokens": 352.6
+      },
+      "4096": {
+        "n": 1319,
+        "acc": 0.6907,
+        "truncated": 23,
+        "mean_tokens": 390.1
+      }
+    },
+    "math500_l1-3": {
+      "512": {
+        "n": 238,
+        "acc": 0.5798,
+        "truncated": 83,
+        "mean_tokens": 375.2
+      },
+      "1024": {
+        "n": 238,
+        "acc": 0.7017,
+        "truncated": 37,
+        "mean_tokens": 486.9
+      },
+      "2048": {
+        "n": 238,
+        "acc": 0.7269,
+        "truncated": 14,
+        "mean_tokens": 572.7
+      },
+      "4096": {
+        "n": 238,
+        "acc": 0.7269,
+        "truncated": 14,
+        "mean_tokens": 693.2
+      }
+    }
+  }
+}

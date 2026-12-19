@@ -1,0 +1,30 @@
+{
+  "model": "e23_targeted_discordant_paired_s0",
+  "gen_s": 752.4,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.7559,
+      "mean_tokens": 336.7,
+      "truncated": 40
+    },
+    "gsm8k_dev": {
+      "n": 256,
+      "acc": 0.8125,
+      "mean_tokens": 307.2,
+      "truncated": 3
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.7395,
+      "mean_tokens": 512.6,
+      "truncated": 38
+    },
+    "transfer_dev": {
+      "n": 100,
+      "acc": 1.0,
+      "mean_tokens": 171.9,
+      "truncated": 0
+    }
+  }
+}

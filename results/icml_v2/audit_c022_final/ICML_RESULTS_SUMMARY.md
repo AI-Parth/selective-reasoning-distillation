@@ -1,0 +1,14 @@
+# ICML Results Summary (C001–C022 Consolidated)
+
+## Core Narrative (Defensible, Replicated, ICML-Ready)
+**Title direction:** *When Better Corrections Hurt Reasoning: Execution, Preservation, and the Coverage Trade-Off in Small-Model Distillation*
+
+1. **The Local Repair Paradox (`E5`, `E8`, 3 seeds):** Concentrating selective distillation on the highest-disagreement tokens yields the highest local teacher agreement at verified repair forks (`FixFlip = 43.33%`) yet collapses GSM8K accuracy by **`−17.21 pp`** (`54.51%` vs `71.72%`, CI `[+15.11, +19.28]`) and degrades all 5 OOD benchmarks (`E8`), driven by massive regressions (`271.7` base-correct problems destroyed).
+2. **Correction–Execution–Preservation Decomposition (`E14`, `E19`, 3 seeds):** Supplying verified correct intermediate steps (`D`) leaves `~75%–80%` of the accuracy gap intact (`+13.09 / +11.75 / +14.48 pp`, all $p < 6 \times 10^{-8}$), and neutral correct prefixes (`N`) expose `−21% to −24%` preservation loss (`p < 3 \times 10^{-11}$). Pure token fragmentation is ruled out (`E15`: `highnll_isolated = 74.30%`).
+3. **The 3-Seed Inverted-U Coverage Trade-Off (`E20`, `E21`, 21 models, `0` shortages):** At fixed `64` labels/rollout (`128,832`/ep), reserving `25%–75%` ordinary tokens lifts GSM8K by **`+2.48 to +2.91 pp`** (`71.01% → 73.62%–73.92%`), lifts MATH L1–3 (`+3.50 pp` at `25%`), and cuts regressions by `20%–24%` (`112.0 → 84.7–89.0`). Going to `100%` ordinary (`64/64`) keeps regressions low (`87.7`) and truncations minimal (`30.3`), **but collapses repairs (`212 → 151.3`)**, dropping GSM8K to **`69.04% ± 0.16%`** (`−4.45 pp` vs `50%`).
+4. **Target Source & Mechanism (`E22`, `E24`, 3 seeds):**
+   - Frozen pre-training student targets on the preservation positions (`aligned_parent = 73.69%`) match/edge teacher targets (`aligned_teacher = 73.06%`) on identical masks (`E22`).
+   - Within 10 gradient updates, correction and preservation gradients enter **universal conflict across 100% of layers and 100% of 256 permutations** (`cos = −0.564 ± 0.021` for `0/64` vs `−0.408 ± 0.029` for `50/64`, cutting preservation gradient norm `−18.7%` across 3/3 seeds). Explicit PCGrad projection (`C020`) does not beat simple joint coverage (`−0.61 pp` at `2×` compute).
+5. **Generalization Governed by Realized Coverage (`E25`, 3 seeds each):**
+   - **`Llama-3.2-1B → 3B`** (`0/64` realized aligned `32.8%`): `50%` coverage rescues MATH L1–3 by **`+5.46 pp [+2.10, +8.82]`** (2 seeds, where `0/64` degraded below untouched base) and trends positively on GSM8K (`+1.06 pp`) and SVAMP (`+1.78 pp`).
+   - **`Qwen3-1.7B → 8B`** (`0/64` already `48.6%` realized aligned!): Already sits on the flat plateau, producing a null GSM8K effect across 3 seeds (`−0.25 pp` @ `50%`, `+0.33 pp` @ `25%`) and `+1.56 pp [+0.44, +2.78]` on untouched SVAMP @ `25%`.

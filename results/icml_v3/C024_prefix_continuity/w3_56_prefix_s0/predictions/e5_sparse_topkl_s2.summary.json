@@ -1,0 +1,54 @@
+{
+  "model": "e5_sparse_topkl_s2",
+  "gen_s": 1086.9,
+  "conditions": {
+    "chain::D": {
+      "n": 192,
+      "acc": 0.9688,
+      "mean_suffix_tok": 121.3,
+      "truncated": 0
+    },
+    "chain::E": {
+      "n": 192,
+      "acc": 0.0052,
+      "mean_suffix_tok": 119.1,
+      "truncated": 0
+    },
+    "chain::equiv": {
+      "n": 192,
+      "acc": 0.3646,
+      "mean_suffix_tok": 128.9,
+      "truncated": 2
+    },
+    "chain::omit": {
+      "n": 192,
+      "acc": 0.9792,
+      "mean_suffix_tok": 232.9,
+      "truncated": 1
+    },
+    "gsm::D": {
+      "n": 587,
+      "acc": 0.586,
+      "mean_suffix_tok": 255.8,
+      "truncated": 46
+    },
+    "gsm::E": {
+      "n": 587,
+      "acc": 0.2419,
+      "mean_suffix_tok": 285.6,
+      "truncated": 50
+    },
+    "gsm::equiv": {
+      "n": 587,
+      "acc": 0.4566,
+      "mean_suffix_tok": 351.4,
+      "truncated": 62
+    },
+    "gsm::omit": {
+      "n": 587,
+      "acc": 0.5366,
+      "mean_suffix_tok": 402.0,
+      "truncated": 63
+    }
+  }
+}

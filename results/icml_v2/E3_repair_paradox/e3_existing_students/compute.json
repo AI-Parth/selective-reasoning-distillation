@@ -1,0 +1,13 @@
+{
+  "accelerator_type": "CPU",
+  "num_gpus": 0,
+  "wall_clock_seconds": 1.94,
+  "gpu_hours": 0.0,
+  "training_tokens_processed": 0,
+  "supervised_target_tokens": 0,
+  "teacher_scoring_cost": 0,
+  "counterfactual_generation_cost": 0,
+  "evaluation_cost_seconds": 1.94,
+  "peak_memory_gb": null,
+  "optimizer_steps": 0
+}

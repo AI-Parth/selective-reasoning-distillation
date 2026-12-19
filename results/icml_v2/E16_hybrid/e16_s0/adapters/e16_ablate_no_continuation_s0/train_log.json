@@ -1,0 +1,26 @@
+{
+  "name": "e16_ablate_no_continuation_s0",
+  "arm": "ablate_no_continuation",
+  "seed": 0,
+  "n_train_items": 2013,
+  "n_supervised_tokens": 128832,
+  "steps": 167,
+  "train_s": 1063.1,
+  "val": [
+    {
+      "step": 0,
+      "kd": 0.3850889398654302,
+      "top1_agree": 0.8960404521226883
+    },
+    {
+      "step": 100,
+      "kd": 0.3389494663476944,
+      "top1_agree": 0.903862356543541
+    },
+    {
+      "step": 167,
+      "kd": 0.3357829754551252,
+      "top1_agree": 0.9056651937961578
+    }
+  ]
+}

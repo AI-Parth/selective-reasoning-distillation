@@ -1,0 +1,8 @@
+task,stream,null,null_hit,mixed,available,m2_vs_full
+G,mix,0,0,0,1233,45
+G,regroup,16,0,0,1233,49
+G,fresh,26,0,4,1240,54
+M,mix,0,0,0,224,6
+M,regroup,25,0,16,224,7
+M,fresh,27,0,11,222,10
+S,fresh,2,0,0,291,6

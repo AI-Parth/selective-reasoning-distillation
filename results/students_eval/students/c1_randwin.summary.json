@@ -1,0 +1,20 @@
+{
+  "model": "c1_randwin",
+  "path": "/kaggle/tmp/merged/c1_randwin",
+  "mode": "full",
+  "gen_s": 694.2,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.7248,
+      "mean_tokens": 344.3,
+      "truncated": 36
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.7143,
+      "mean_tokens": 483.2,
+      "truncated": 32
+    }
+  }
+}

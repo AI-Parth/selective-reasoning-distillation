@@ -1,0 +1,18 @@
+\subsection{Paired effects and reference checks}
+The first three rows below give the paired optimizer seeds 0 through 4. The last three give the optimizer seeds 11 and 29, matched within each archive. Each row uses the same 847 initially solved and 472 initially missed GSM8K questions. Differences are in percentage points.
+\begin{table}[h]
+\centering\caption{Individual paired effects on GSM8K. Means use unrounded values.}
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule
+Comparison &1&2&3&4&5&Mean\\\midrule
+Window pool minus full pool&10.08&8.11&11.22&8.72&9.17&9.46\\
+Rank 64 minus window pool&5.46&4.47&3.94&1.90&3.71&3.90\\
+Rank 64 minus First 64&$-0.08$&1.21&0.00&$-0.30$&0.76&0.32\\
+Strong minus random, archive 1&4.62&2.96&---&---&---&3.79\\
+Strong minus random, archive 2&1.67&1.82&---&---&---&1.74\\
+Strong minus random, archive 3&2.50&5.23&---&---&---&3.87\\\bottomrule\end{tabular*}\end{table}
+\paragraph{Inference.}
+Within the two primary studies, the randomization test for accuracy flips signs on the mean paired difference per question. For $D$, each initially missed question contributes $d_i/n_0$ and each initially solved question contributes $-d_i/n_1$, where $n_0$ and $n_1$ are group sizes. We compare absolute sums and add one to both the exceedance count and draw count. In the paired bootstrap the denominators vary with the sampled questions. An exploratory crossed bootstrap draws paired optimizer seeds and questions with replacement. For three archives it additionally samples archive indices, with seed indices shared across the sampled archives. The accuracy ranges for B minus A, C minus B and C minus D are [7.42, 11.49], [2.14, 5.64] and [$-1.40$, 2.03].
+\paragraph{Turnover and perturbation.}
+On the fresh archives, strong and random selection disagree in correctness on 17.13\% of paired outcomes. The same-policy rates across optimizer seeds within archives are 14.33\% and 13.42\%. For the perturbation check, the reference weights are the first archive's strong adapter at seed 11. Each random low-rank product is scaled separately to match the corresponding reference product's Frobenius norm, using random seeds 101, 202 and 303. This preserves neither singular vectors nor the singular value spectrum.
+\paragraph{Selected sites.}
+We sampled 150 distinct training problems uniformly without replacement from the 1,386 eligible problems in the original matched Qwen cohort. We selected one trace per problem and one of the eight extra positions per arm. One position coincided. The student token matched the teacher's top choice at 0 of 150 strong sites and 114 of 150 binned random sites. This observable cue can compromise blinding. It measures agreement only.

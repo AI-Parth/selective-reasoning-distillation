@@ -1,0 +1,43 @@
+{
+  "name": "c004_error_focused_s0",
+  "arm": "error_focused",
+  "seed": 0,
+  "steps": 147,
+  "train_s": 794.9,
+  "eval_s": 697.7,
+  "mask_audit": {
+    "arm": "error_focused",
+    "n_items": 1024,
+    "total_labels": 65536,
+    "teacher_labels": 65536,
+    "parent_labels": 0,
+    "shortages": 0,
+    "mask_sha256": "c35b11ffc7360ec1"
+  },
+  "by_bucket": {
+    "dev::gsm8k": {
+      "n": 192,
+      "acc": 0.8542,
+      "mean_tokens": 311.1,
+      "truncated": 1
+    },
+    "dev::math": {
+      "n": 64,
+      "acc": 0.7656,
+      "mean_tokens": 491.2,
+      "truncated": 9
+    },
+    "test::gsm8k": {
+      "n": 1319,
+      "acc": 0.7551,
+      "mean_tokens": 339.2,
+      "truncated": 40
+    },
+    "test::math500_l1-3": {
+      "n": 238,
+      "acc": 0.7479,
+      "mean_tokens": 517.3,
+      "truncated": 37
+    }
+  }
+}

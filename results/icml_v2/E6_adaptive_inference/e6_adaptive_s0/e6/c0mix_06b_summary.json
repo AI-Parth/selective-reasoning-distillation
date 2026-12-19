@@ -1,0 +1,170 @@
+{
+  "greedy": {
+    "method": "greedy",
+    "wall_s": 587.2,
+    "by_ds": {
+      "gsm8k": {
+        "n": 1319,
+        "acc": 0.7566,
+        "mean_total_tokens": 330.0,
+        "median_total_tokens": 294.0,
+        "p90_total_tokens": 485.2,
+        "mean_preview_tokens": 0.0,
+        "mean_discarded_tokens": 0.0
+      },
+      "math500_l1-3": {
+        "n": 238,
+        "acc": 0.7773,
+        "mean_total_tokens": 508.1,
+        "median_total_tokens": 425.5,
+        "p90_total_tokens": 1024.0,
+        "mean_preview_tokens": 0.0,
+        "mean_discarded_tokens": 0.0
+      }
+    }
+  },
+  "preview_ent_k8": {
+    "method": "preview_ent_k8",
+    "wall_s": 992.5,
+    "by_ds": {
+      "gsm8k": {
+        "n": 1319,
+        "acc": 0.765,
+        "mean_total_tokens": 526.2,
+        "median_total_tokens": 473.0,
+        "p90_total_tokens": 840.2,
+        "mean_preview_tokens": 27.0,
+        "mean_discarded_tokens": 166.8
+      },
+      "math500_l1-3": {
+        "n": 238,
+        "acc": 0.7605,
+        "mean_total_tokens": 807.6,
+        "median_total_tokens": 637.0,
+        "p90_total_tokens": 1662.3,
+        "mean_preview_tokens": 27.0,
+        "mean_discarded_tokens": 267.7
+      }
+    }
+  },
+  "preview_ent_k16": {
+    "method": "preview_ent_k16",
+    "wall_s": 1024.5,
+    "by_ds": {
+      "gsm8k": {
+        "n": 1319,
+        "acc": 0.7642,
+        "mean_total_tokens": 556.8,
+        "median_total_tokens": 497.0,
+        "p90_total_tokens": 895.2,
+        "mean_preview_tokens": 51.0,
+        "mean_discarded_tokens": 172.6
+      },
+      "math500_l1-3": {
+        "n": 238,
+        "acc": 0.7479,
+        "mean_total_tokens": 821.1,
+        "median_total_tokens": 660.0,
+        "p90_total_tokens": 1608.4,
+        "mean_preview_tokens": 51.0,
+        "mean_discarded_tokens": 246.9
+      }
+    }
+  },
+  "preview_ent_k32": {
+    "method": "preview_ent_k32",
+    "wall_s": 1049.6,
+    "by_ds": {
+      "gsm8k": {
+        "n": 1319,
+        "acc": 0.7635,
+        "mean_total_tokens": 600.8,
+        "median_total_tokens": 533.0,
+        "p90_total_tokens": 932.4,
+        "mean_preview_tokens": 99.0,
+        "mean_discarded_tokens": 170.5
+      },
+      "math500_l1-3": {
+        "n": 238,
+        "acc": 0.7647,
+        "mean_total_tokens": 846.3,
+        "median_total_tokens": 674.5,
+        "p90_total_tokens": 1566.4,
+        "mean_preview_tokens": 99.0,
+        "mean_discarded_tokens": 232.1
+      }
+    }
+  },
+  "preview_rand_k16": {
+    "method": "preview_rand_k16",
+    "wall_s": 929.1,
+    "by_ds": {
+      "gsm8k": {
+        "n": 1319,
+        "acc": 0.7506,
+        "mean_total_tokens": 508.9,
+        "median_total_tokens": 432.0,
+        "p90_total_tokens": 802.4,
+        "mean_preview_tokens": 51.0,
+        "mean_discarded_tokens": 128.2
+      },
+      "math500_l1-3": {
+        "n": 238,
+        "acc": 0.7479,
+        "mean_total_tokens": 753.6,
+        "median_total_tokens": 587.5,
+        "p90_total_tokens": 1576.0,
+        "mean_preview_tokens": 51.0,
+        "mean_discarded_tokens": 190.9
+      }
+    }
+  },
+  "sc_n4": {
+    "method": "sc_n4",
+    "wall_s": 2467.0,
+    "by_ds": {
+      "gsm8k": {
+        "n": 1319,
+        "acc": 0.7961,
+        "mean_total_tokens": 1359.4,
+        "median_total_tokens": 1225.0,
+        "p90_total_tokens": 2143.4,
+        "mean_preview_tokens": 0.0,
+        "mean_discarded_tokens": 0.0
+      },
+      "math500_l1-3": {
+        "n": 238,
+        "acc": 0.7815,
+        "mean_total_tokens": 2096.4,
+        "median_total_tokens": 1788.5,
+        "p90_total_tokens": 3978.2,
+        "mean_preview_tokens": 0.0,
+        "mean_discarded_tokens": 0.0
+      }
+    }
+  },
+  "adaptive_sc_m2": {
+    "method": "adaptive_sc_m2",
+    "wall_s": 2220.3,
+    "by_ds": {
+      "gsm8k": {
+        "n": 1319,
+        "acc": 0.8188,
+        "mean_total_tokens": 1205.2,
+        "median_total_tokens": 652.0,
+        "p90_total_tokens": 2923.4,
+        "mean_preview_tokens": 0.0,
+        "mean_discarded_tokens": 0.0
+      },
+      "math500_l1-3": {
+        "n": 238,
+        "acc": 0.8067,
+        "mean_total_tokens": 2316.3,
+        "median_total_tokens": 1051.5,
+        "p90_total_tokens": 7717.0,
+        "mean_preview_tokens": 0.0,
+        "mean_discarded_tokens": 0.0
+      }
+    }
+  }
+}

@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="300" viewBox="0 0 580 300">
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#111;} .t{font-size:13px;font-weight:bold;} .ax{font-size:11px;} .tk{font-size:10px;fill:#333;} .lg{font-size:10px;}</style>
+<rect width="580" height="300" fill="#ffffff"/>
+<text x="290.0" y="22" text-anchor="middle" class="t">Fig 10: E24 Gradient Conflict (3s) & C020 PCGrad Null (1.98× Cost)</text>
+<line x1="387.0" y1="38" x2="387.0" y2="252" stroke="#444" stroke-dasharray="4,3" stroke-width="1.2"/>
+<line x1="205" y1="252" x2="556" y2="252" stroke="#222" stroke-width="1.2"/>
+<text x="205.0" y="268" text-anchor="middle" class="tk">-7.0</text>
+<text x="292.8" y="268" text-anchor="middle" class="tk">-3.6</text>
+<text x="380.5" y="268" text-anchor="middle" class="tk">-0.2</text>
+<text x="468.2" y="268" text-anchor="middle" class="tk">+3.1</text>
+<text x="556.0" y="268" text-anchor="middle" class="tk">+6.5</text>
+<text x="380.5" y="290" text-anchor="middle" class="ax">Scaled Cosine (×10) / Accuracy Difference (pp)</text>
+<text x="197" y="83.8" text-anchor="end" class="tk">E24 cov_0pct cos(c, pres_cp) ×10</text>
+<line x1="229.7" y1="80.8" x2="251.0" y2="80.8" stroke="#D55E00" stroke-width="2.2"/>
+<circle cx="240.4" cy="80.8" r="4.5" fill="#D55E00"/>
+<text x="257.0" y="83.8" class="tk">-5.64</text>
+<text x="197" y="126.6" text-anchor="end" class="tk">E24 cov_50pct cos(c, pres_cp) ×10</text>
+<line x1="266.1" y1="123.6" x2="295.7" y2="123.6" stroke="#0072B2" stroke-width="2.2"/>
+<circle cx="280.9" cy="123.6" r="4.5" fill="#0072B2"/>
+<text x="301.7" y="126.6" class="tk">-4.08</text>
+<text x="197" y="169.4" text-anchor="end" class="tk">C020 PCGrad − Std (GSM8K pp, 2s)</text>
+<line x1="330.8" y1="166.4" x2="412.7" y2="166.4" stroke="#E69F00" stroke-width="2.2"/>
+<circle cx="371.1" cy="166.4" r="4.5" fill="#E69F00"/>
+<text x="418.7" y="169.4" class="tk">-0.61</text>
+<text x="197" y="212.2" text-anchor="end" class="tk">C020 PCGrad − Std (MATH pp, 2s)</text>
+<line x1="321.5" y1="209.2" x2="523.5" y2="209.2" stroke="#56B4E9" stroke-width="2.2"/>
+<circle cx="419.8" cy="209.2" r="4.5" fill="#56B4E9"/>
+<text x="529.5" y="212.2" class="tk">+1.26</text>
+</svg>

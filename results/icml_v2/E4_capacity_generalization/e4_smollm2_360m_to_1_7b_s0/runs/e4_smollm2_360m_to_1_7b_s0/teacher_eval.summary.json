@@ -1,0 +1,18 @@
+{
+  "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+  "gen_s": 900.1,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.4382,
+      "mean_tokens": 258.9,
+      "truncated": 22
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.3529,
+      "mean_tokens": 362.8,
+      "truncated": 34
+    }
+  }
+}

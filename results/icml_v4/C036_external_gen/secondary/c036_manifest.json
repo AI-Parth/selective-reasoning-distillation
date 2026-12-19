@@ -1,0 +1,45 @@
+{
+  "prior_index_counts": {
+    "openai/gsm8k:train": 7473,
+    "openai/gsm8k:test": 1319,
+    "HuggingFaceH4/MATH-500:test": 500,
+    "ChilleD/SVAMP:test": 300,
+    "ChilleD/MultiArith:test": 180,
+    "MU-NLPC/Calc-mawps:test": 520,
+    "math-ai/amc23:test": 40,
+    "apple/GSM-Symbolic:test": 5000
+  },
+  "benchmarks": {
+    "orca_math_500": {
+      "repo": "microsoft/orca-math-word-problems-200k",
+      "license": "mit",
+      "category": "independent_non_gsm",
+      "n": 500,
+      "excluded": 4010
+    },
+    "aqua_num_500": {
+      "repo": "deepmind/aqua_rat",
+      "license": "apache-2.0",
+      "category": "independent_non_gsm",
+      "n": 500,
+      "excluded": 0
+    },
+    "aimo_amc": {
+      "repo": "AI-MO/aimo-validation-amc",
+      "license": "apache-2.0",
+      "category": "independent_competition_math",
+      "n": 43,
+      "excluded": 40
+    },
+    "gsm_plus_600": {
+      "repo": "qintongli/GSM-Plus",
+      "license": "cc-by-sa-4.0",
+      "category": "related_gsm_derived",
+      "n": 600,
+      "n_unique_templates": 490,
+      "excluded": 0
+    }
+  },
+  "total_unique_items": 1643,
+  "suite_sha256": "3417af70cdd94e5365fb9a26ee17d5f52da0d09907a322423ccbf8b79cfc270e"
+}

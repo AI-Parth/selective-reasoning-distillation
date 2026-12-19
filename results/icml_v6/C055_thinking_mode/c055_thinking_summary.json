@@ -1,0 +1,28 @@
+{
+  "experiment_id": "c055-86-thinking-mode-3s",
+  "status": "VERIFIED_1SEED_PILOT_TIMEOUT_BEFORE_S1S2",
+  "wall_s": 40081.5,
+  "dev_audit": {
+    "n_dev": 100,
+    "eval_max_tokens": 2048,
+    "has_close_think_pct": 79.0,
+    "truncation_pct": 24.0,
+    "mean_prompt_tokens": 85.3,
+    "mean_gen_tokens": 1308.7,
+    "dev_greedy_acc": 68.0
+  },
+  "gen_meta": {
+    "n_prompts": 3500,
+    "n_samples_per_prompt": 2,
+    "failed_ge_260_raw": 2494,
+    "failed_ge_260_scored": 2494,
+    "gen_s": 22690.0
+  },
+  "score_meta": {
+    "teacher_scored_tokens": 3666989,
+    "mean_tokens_per_failed_rollout": 1470.3,
+    "score_s": 3612.1
+  },
+  "seeds_completed": [0],
+  "seeds_not_completed_due_to_12h_wall": [1, 2]
+}

@@ -1,0 +1,18 @@
+{
+  "model": "e13b_retro_low_32_s0",
+  "gen_s": 664.7,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.6679,
+      "mean_tokens": 340.3,
+      "truncated": 20
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.6891,
+      "mean_tokens": 459.2,
+      "truncated": 22
+    }
+  }
+}

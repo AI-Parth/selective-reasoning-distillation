@@ -1,0 +1,87 @@
+{
+ "args": {
+  "name": "error_256_s1",
+  "mode": "errwin",
+  "arch": "lora",
+  "rank": 8,
+  "alpha": 16,
+  "win": 256,
+  "epochs": 2.0,
+  "lr": 0.0002,
+  "tok_budget": 6144,
+  "accum": 2,
+  "rollouts": "/kaggle/input/datasets/parthasati/small-model-rollouts/gsm8k",
+  "cf": "results/probes/probes/cf.jsonl",
+  "out": "/kaggle/working/adapters",
+  "device": "cuda:0",
+  "limit": 0,
+  "max_steps": 0,
+  "val_n": 300,
+  "seed": 1,
+  "precision": "fp16amp",
+  "max_hours": 0,
+  "init": "",
+  "src_frac": ""
+ },
+ "n_train_items": 2013,
+ "n_supervised_tokens": 64416,
+ "trainable_params": 5046272,
+ "steps": [
+  {
+   "step": 25,
+   "kd": 0.5679631644487381,
+   "agree": 0.8493638813495636,
+   "s": 130
+  },
+  {
+   "step": 50,
+   "kd": 0.5231050753593445,
+   "agree": 0.8626823854446412,
+   "s": 264
+  },
+  {
+   "step": 75,
+   "kd": 0.5321736389398575,
+   "agree": 0.8602923357486725,
+   "s": 401
+  },
+  {
+   "step": 100,
+   "kd": 0.47369005978107454,
+   "agree": 0.8794552993774414,
+   "s": 537
+  },
+  {
+   "step": 125,
+   "kd": 0.4533604031801224,
+   "agree": 0.8882124054431916,
+   "s": 671
+  },
+  {
+   "step": 150,
+   "kd": 0.4711276084184647,
+   "agree": 0.882619342803955,
+   "s": 807
+  },
+  {
+   "step": 167,
+   "kd": null,
+   "agree": null,
+   "s": 900
+  }
+ ],
+ "val": [
+  {
+   "step": 0,
+   "kd": 0.4082125145196915,
+   "top1_agree": 0.8909174619118373
+  },
+  {
+   "step": 167,
+   "kd": 0.3528495573004087,
+   "top1_agree": 0.9033156222105027
+  }
+ ],
+ "precision": "fp16amp",
+ "train_s": 917
+}

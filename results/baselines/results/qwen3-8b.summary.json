@@ -1,0 +1,24 @@
+{
+  "model": "qwen3-8b",
+  "hf_id": "Qwen/Qwen3-8B",
+  "tp": 2,
+  "quant": null,
+  "mode": "full",
+  "load_s": 239.0,
+  "gen_s": 803.2,
+  "total_out_tokens": 511398,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.9348,
+      "mean_tokens": 305.0,
+      "truncated": 2
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.8908,
+      "mean_tokens": 458.5,
+      "truncated": 15
+    }
+  }
+}

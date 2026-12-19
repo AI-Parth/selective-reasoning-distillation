@@ -1,0 +1,155 @@
+{
+  "consequence_auroc_by_k": {
+    "0": {
+      "split_A_oof": 0.5349,
+      "split_B_oos": 0.5463
+    },
+    "4": {
+      "split_A_oof": 0.5458,
+      "split_B_oos": 0.5723
+    },
+    "8": {
+      "split_A_oof": 0.5593,
+      "split_B_oos": 0.5761
+    },
+    "16": {
+      "split_A_oof": 0.5827,
+      "split_B_oos": 0.5763
+    },
+    "32": {
+      "split_A_oof": 0.6009,
+      "split_B_oos": 0.6133
+    },
+    "64": {
+      "split_A_oof": 0.6225,
+      "split_B_oos": 0.6477
+    },
+    "128": {
+      "split_A_oof": 0.6924,
+      "split_B_oos": 0.7075
+    },
+    "256": {
+      "split_A_oof": 0.7707,
+      "split_B_oos": 0.7964
+    }
+  },
+  "estimator_correlations_split_B": {
+    "A_earliest_stable_k": {
+      "A_earliest_stable_k": 1.0,
+      "B_uncertainty_auc": 0.2276,
+      "C_marginal_brier_gain": 0.0729,
+      "D_time_to_informative": -0.0068,
+      "E_disagreement_persistence": 0.0478
+    },
+    "B_uncertainty_auc": {
+      "A_earliest_stable_k": 0.2276,
+      "B_uncertainty_auc": 1.0,
+      "C_marginal_brier_gain": 0.0097,
+      "D_time_to_informative": -0.1732,
+      "E_disagreement_persistence": -0.1469
+    },
+    "C_marginal_brier_gain": {
+      "A_earliest_stable_k": 0.0729,
+      "B_uncertainty_auc": 0.0097,
+      "C_marginal_brier_gain": 1.0,
+      "D_time_to_informative": -0.0998,
+      "E_disagreement_persistence": -0.0425
+    },
+    "D_time_to_informative": {
+      "A_earliest_stable_k": -0.0068,
+      "B_uncertainty_auc": -0.1732,
+      "C_marginal_brier_gain": -0.0998,
+      "D_time_to_informative": 1.0,
+      "E_disagreement_persistence": 0.0661
+    },
+    "E_disagreement_persistence": {
+      "A_earliest_stable_k": 0.0478,
+      "B_uncertainty_auc": -0.1469,
+      "C_marginal_brier_gain": -0.0425,
+      "D_time_to_informative": 0.0661,
+      "E_disagreement_persistence": 1.0
+    }
+  },
+  "prospective_prediction_from_k_le_8": {
+    "A_earliest_stable_k": {
+      "split_A_oof_spearman": 0.1111,
+      "split_A_oof_r2": 0.0188,
+      "split_B_oos_spearman": 0.1468,
+      "split_B_oos_spearman_ci95": [
+        0.1082,
+        0.1878
+      ],
+      "split_B_oos_r2": 0.0291,
+      "split_B_oos_mae": 70.2177,
+      "split_B_high_vs_low_auroc": 0.5948,
+      "split_B_high_vs_low_bal_acc": 0.5195,
+      "split_B_high_vs_low_brier": 0.2266,
+      "target_mean_B": 197.5343,
+      "target_std_B": 81.9701
+    },
+    "B_uncertainty_auc": {
+      "split_A_oof_spearman": 0.7714,
+      "split_A_oof_r2": 0.6209,
+      "split_B_oos_spearman": 0.8057,
+      "split_B_oos_spearman_ci95": [
+        0.7894,
+        0.8202
+      ],
+      "split_B_oos_r2": 0.6728,
+      "split_B_oos_mae": 0.0449,
+      "split_B_high_vs_low_auroc": 0.8913,
+      "split_B_high_vs_low_bal_acc": 0.8051,
+      "split_B_high_vs_low_brier": 0.1345,
+      "target_mean_B": 0.763,
+      "target_std_B": 0.0961
+    },
+    "C_marginal_brier_gain": {
+      "split_A_oof_spearman": 0.1172,
+      "split_A_oof_r2": -0.0044,
+      "split_B_oos_spearman": 0.1286,
+      "split_B_oos_spearman_ci95": [
+        0.0881,
+        0.1693
+      ],
+      "split_B_oos_r2": -0.003,
+      "split_B_oos_mae": 0.0978,
+      "split_B_high_vs_low_auroc": 0.6503,
+      "split_B_high_vs_low_bal_acc": 0.61,
+      "split_B_high_vs_low_brier": 0.2322,
+      "target_mean_B": 0.0345,
+      "target_std_B": 0.1629
+    },
+    "D_time_to_informative": {
+      "split_A_oof_spearman": 0.2394,
+      "split_A_oof_r2": 0.0459,
+      "split_B_oos_spearman": 0.2596,
+      "split_B_oos_spearman_ci95": [
+        0.2212,
+        0.2942
+      ],
+      "split_B_oos_r2": 0.0592,
+      "split_B_oos_mae": 76.3295,
+      "split_B_high_vs_low_auroc": 0.6262,
+      "split_B_high_vs_low_bal_acc": 0.5804,
+      "split_B_high_vs_low_brier": 0.2342,
+      "target_mean_B": 100.9655,
+      "target_std_B": 93.1876
+    },
+    "E_disagreement_persistence": {
+      "split_A_oof_spearman": 0.1382,
+      "split_A_oof_r2": 0.0276,
+      "split_B_oos_spearman": 0.1811,
+      "split_B_oos_spearman_ci95": [
+        0.1425,
+        0.221
+      ],
+      "split_B_oos_r2": 0.0443,
+      "split_B_oos_mae": 32.7722,
+      "split_B_high_vs_low_auroc": 0.5692,
+      "split_B_high_vs_low_bal_acc": 0.5496,
+      "split_B_high_vs_low_brier": 0.2458,
+      "target_mean_B": 113.2595,
+      "target_std_B": 40.6242
+    }
+  }
+}

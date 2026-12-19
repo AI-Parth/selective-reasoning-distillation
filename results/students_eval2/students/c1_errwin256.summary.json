@@ -1,0 +1,20 @@
+{
+  "model": "c1_errwin256",
+  "path": "/kaggle/tmp/merged/c1_errwin256",
+  "mode": "full",
+  "gen_s": 702.5,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.7491,
+      "mean_tokens": 341.6,
+      "truncated": 32
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.6933,
+      "mean_tokens": 517.3,
+      "truncated": 41
+    }
+  }
+}

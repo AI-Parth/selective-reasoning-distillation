@@ -1,0 +1,61 @@
+{
+  "parent_gsm8k": 0.7619,
+  "arms": {
+    "uniform_cont": {
+      "gsm8k_acc": 0.7589,
+      "diff_vs_parent_pp": -0.3,
+      "ci95_pp": [
+        -2.2,
+        1.59
+      ],
+      "repairs_vs_parent": 75,
+      "regressions_vs_parent": 79,
+      "net_vs_parent": -4,
+      "mcnemar_p_vs_parent": 0.809073
+    },
+    "error_focused": {
+      "gsm8k_acc": 0.7672,
+      "diff_vs_parent_pp": 0.53,
+      "ci95_pp": [
+        -1.36,
+        2.58
+      ],
+      "repairs_vs_parent": 90,
+      "regressions_vs_parent": 83,
+      "net_vs_parent": 7,
+      "mcnemar_p_vs_parent": 0.648393
+    },
+    "targeted_discordant_paired": {
+      "gsm8k_acc": 0.7703,
+      "diff_vs_parent_pp": 0.83,
+      "ci95_pp": [
+        -0.91,
+        2.58
+      ],
+      "repairs_vs_parent": 72,
+      "regressions_vs_parent": 61,
+      "net_vs_parent": 11,
+      "mcnemar_p_vs_parent": 0.385959
+    },
+    "same_mask_teacher_only": {
+      "gsm8k_acc": 0.7635,
+      "diff_vs_parent_pp": 0.15,
+      "ci95_pp": [
+        -1.59,
+        1.97
+      ],
+      "repairs_vs_parent": 72,
+      "regressions_vs_parent": 70,
+      "net_vs_parent": 2,
+      "mcnemar_p_vs_parent": 0.933161
+    }
+  },
+  "contrasts": {
+    "targeted_vs_same_mask_teacher": {
+      "diff_pp": 0.68,
+      "n10": 64,
+      "n01": 55,
+      "mcnemar_p": 0.463488
+    }
+  }
+}

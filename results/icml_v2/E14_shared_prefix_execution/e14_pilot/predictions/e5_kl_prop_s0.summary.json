@@ -1,0 +1,50 @@
+{
+  "model": "e5_kl_prop_s0",
+  "gen_s": 266.4,
+  "conditions": {
+    "e2_split_b::A_free": {
+      "n": 64,
+      "acc": 0.5312,
+      "mean_suffix_tok": 435.0,
+      "truncated": 4,
+      "local_agree_teacher": 0.4219,
+      "local_agree_student": 0.4062
+    },
+    "e2_split_b::B_student": {
+      "n": 64,
+      "acc": 0.4375,
+      "mean_suffix_tok": 424.5,
+      "truncated": 6
+    },
+    "e2_split_b::C_teacher": {
+      "n": 64,
+      "acc": 0.5781,
+      "mean_suffix_tok": 464.8,
+      "truncated": 7
+    },
+    "e2_split_b::N_neutral": {
+      "n": 64,
+      "acc": 0.9688,
+      "mean_suffix_tok": 269.8,
+      "truncated": 0
+    },
+    "gsm8k_test_verified::A_free": {
+      "n": 64,
+      "acc": 0.8281,
+      "mean_suffix_tok": 374.4,
+      "truncated": 4
+    },
+    "gsm8k_test_verified::D_correct_step": {
+      "n": 64,
+      "acc": 0.7812,
+      "mean_suffix_tok": 184.2,
+      "truncated": 3
+    },
+    "gsm8k_test_verified::E_incorrect_step": {
+      "n": 64,
+      "acc": 0.2344,
+      "mean_suffix_tok": 230.2,
+      "truncated": 7
+    }
+  }
+}

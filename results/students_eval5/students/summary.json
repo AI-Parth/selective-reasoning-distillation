@@ -1,0 +1,25 @@
+{
+  "mode": "full",
+  "status": {
+    "errwinmix256_r32_e3": {
+      "returncode": 0,
+      "wall_s": 736.0
+    }
+  },
+  "results": {
+    "errwinmix256_r32_e3": {
+      "gsm8k": {
+        "n": 1319,
+        "acc": 0.7536,
+        "mean_tokens": 343.8,
+        "truncated": 27
+      },
+      "math500_l1-3": {
+        "n": 238,
+        "acc": 0.7353,
+        "mean_tokens": 534.6,
+        "truncated": 43
+      }
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "model": "e22_aligned_parent_s2",
+  "gen_s": 732.9,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.7453,
+      "mean_tokens": 375.1,
+      "truncated": 63
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.7185,
+      "mean_tokens": 530.8,
+      "truncated": 43
+    }
+  }
+}

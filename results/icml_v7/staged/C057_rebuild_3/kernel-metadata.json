@@ -1,0 +1,17 @@
+{
+  "id": "riyaas06/icml-c057-rebuild-3",
+  "title": "icml-c057-rebuild-3",
+  "code_file": "C057_rebuild_3.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "riyaas06/small-model-rollouts"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": []
+}

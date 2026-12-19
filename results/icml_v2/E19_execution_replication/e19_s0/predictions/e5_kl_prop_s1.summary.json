@@ -1,0 +1,30 @@
+{
+  "model": "e5_kl_prop_s1",
+  "gen_s": 608.1,
+  "conditions": {
+    "gsm8k_fresh_576plus::A_free": {
+      "n": 587,
+      "acc": 0.7291,
+      "mean_suffix_tok": 387.5,
+      "truncated": 42
+    },
+    "gsm8k_fresh_576plus::D_correct_step": {
+      "n": 587,
+      "acc": 0.7445,
+      "mean_suffix_tok": 151.0,
+      "truncated": 12
+    },
+    "gsm8k_fresh_576plus::E_incorrect_step": {
+      "n": 587,
+      "acc": 0.2181,
+      "mean_suffix_tok": 182.2,
+      "truncated": 19
+    },
+    "split_b_distinct_neutral::N_neutral_distinct": {
+      "n": 256,
+      "acc": 0.8945,
+      "mean_suffix_tok": 280.9,
+      "truncated": 2
+    }
+  }
+}

@@ -1,0 +1,302 @@
+% ============================================================================
+% PART 3 — COMPREHENSIVE TECHNICAL APPENDICES (C043-C050 VERIFIED ADDITIONS)
+% Auto-generated from verified JSON artifacts by analysis/c050_generate_part3_tex.py
+% ============================================================================
+
+\clearpage
+\section{Mathematical Formulation, Competence Crossover, and Six-Suite Double Dissociation}
+\label{app:theory_c047}
+
+\subsection{Exact Repair--Retention Decomposition and Competence Crossover}
+Let $\mathcal{D}$ be an evaluation distribution with binary correctness indicator $Y_0(x) \in \{0,1\}$ for the frozen base student and $Y_\pi(x) \in \{0,1\}$ for an adapted student trained under token-placement policy $\pi$. Let $A_0 = \mathbb{P}(Y_0(x)=1)$ denote base accuracy, $R(\pi) = \mathbb{P}(Y_\pi(x)=1 \mid Y_0(x)=0)$ the conditional repair rate on base errors, and $K(\pi) = \mathbb{P}(Y_\pi(x)=1 \mid Y_0(x)=1)$ the conditional retention rate on base successes. By the law of total probability,
+\begin{equation}
+A(\pi) = (1 - A_0)\,R(\pi) + A_0\,K(\pi),
+\qquad
+\Delta A(\pi_1,\pi_0) = (1 - A_0)\,\Delta R + A_0\,\Delta K.
+\label{eq:app_exact_rk}
+\end{equation}
+Across all evaluated policies, model scales, and benchmarks in our archive (21+ core policies across GSM8K, MATH-500 L1--3, C036, and C046), Equation~\eqref{eq:app_exact_rk} holds numerically to machine precision (maximum absolute residual $1.11e-16$).
+
+When two policies induce opposing conditional shifts ($\Delta R \cdot \Delta K < 0$), the net accuracy gain vanishes at the \emph{competence crossover threshold}
+\begin{equation}
+A_{\mathrm{threshold}}(\pi_1,\pi_0) = \frac{\Delta R}{\Delta R - \Delta K} \in (0,1).
+\label{eq:app_crossover}
+\end{equation}
+Above $A_{\mathrm{threshold}}$, retention changes dominate aggregate accuracy even when a policy achieves substantially higher repair rates on missed problems. For example, on \texttt{Llama-3.2-1B} GSM8K (\texttt{strong\_8} vs.\ \texttt{strong\_0}), $\Delta R = +4.53\pp$ and $\Delta K = -1.19\pp$, giving $A_{\mathrm{threshold}} = 79.2\%$ (far above the $38.13\%$ base competence, yielding a net $+2.35\pp$ gain). Conversely, for \texttt{Qwen3-0.6B} \texttt{E5} (\texttt{sparse\_topkl} vs.\ \texttt{kl\_prop}), both $\Delta R = -10.81\pp$ and $\Delta K = -20.78\pp$ are negative, placing sparse global selection in a strict preservation-collapse regime regardless of base competence.
+
+\subsection{Four-Regime Taxonomy of Supervision Placement}
+Grouping all 200+ trained checkpoints in $(R, K)$ space identifies four distinct empirical regimes on \texttt{Qwen3-0.6B} GSM8K (base $A_0 = 64.22\%$):
+\begin{table}[h]
+\centering
+\caption{Four-regime taxonomy of token-placement policies on Qwen3-0.6B GSM8K (3-seed averages).}
+\label{tab:app_regimes}
+\begin{tabular}{@{}llrrr@{}}
+\toprule
+Regime & Exemplar Policies & GSM8K (\%) & $R$ (\%) & $K$ (\%) \\
+\midrule
+1. Preservation Collapse (Local Repair Paradox) & \texttt{e5\_sparse\_topkl} & 54.51 & 30.44 & 67.93 \\
+2. Repair Collapse (Over-Preservation) & \texttt{c026\_strong\_0}, \texttt{e21\_64/64} & 69.04--69.67 & 32.07--34.11 & 89.65--89.89 \\
+3. Repair-Driven Gain (Boundary Restoration) & \texttt{c026\_strong\_8}, \texttt{c048\_late\_s8} & 72.86--73.64 & 42.87--43.90 & 89.97--91.05 \\
+4. Balanced Plateau / Bimodal Mixture & \texttt{c028\_notch}, \texttt{e21\_48/64}, \texttt{c045\_F1..F4} & 72.61--74.27 & 40.68--45.34 & 89.73--90.40 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Six-Suite Double-Dissociation Interaction $I = D_{\mathrm{C026}} - D_{\mathrm{E5}}$}
+For any policy contrast, define the repair-minus-retention asymmetry $D = \Delta R - \Delta K$. If corrective supervision selectively drives $R$ ($D_{\mathrm{C026}} > 0$) while aligned coverage selectively protects $K$ ($D_{\mathrm{E5}} < 0$), their double-dissociation interaction $I = D(\texttt{strong\_8} - \texttt{strong\_0}) - D(\texttt{kl\_prop} - \texttt{sparse})$ should be strictly positive. Table~\ref{tab:app_six_suite_I} and Figure~\ref{fig:app_interaction_I} show that $I$ is strongly positive across \emph{all six} evaluated benchmark suites---including both strictly prospective official-test-only suites collected in C046 after the interaction was formulated.
+
+\begin{table}[h]
+\centering
+\caption{Double-dissociation interaction $I = D_{\mathrm{C026}} - D_{\mathrm{E5}}$ across four retrospective suites and two strictly prospective official-test suites (10,000-draw joint stratified paired bootstrap, 3 seeds).}
+\label{tab:app_six_suite_I}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Benchmark Suite & $N$ & $D_{\mathrm{C026}}$ (pp) & $D_{\mathrm{E5}}$ (pp) & $I$ (pp) & 95\% CI (pp) \\
+\midrule
+GSM8K (retrospective) & 1,319 & +8.68 & -9.67 & \textbf{+18.34} & [+12.99, +23.83] \\
+MATH-500 L1--3 (retrospective) & 238 & +8.30 & -7.96 & \textbf{+16.26} & [+3.38, +29.15] \\
+C036 Independent Dedup (retrospective) & 1,042 & +2.16 & -12.29 & \textbf{+14.45} & [+9.40, +19.70] \\
+C036 GSM-Plus (retrospective) & 600 & +7.19 & -9.89 & \textbf{+17.09} & [+8.95, +25.10] \\
+C046 Official-Test Indep (prospective) & 784 & -0.62 & -12.76 & \textbf{+12.14} & [+5.17, +19.09] \\
+C046 GSM-Hard Shift (prospective) & 400 & +10.29 & -15.57 & \textbf{+25.86} & [+17.71, +34.16] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[h]
+\centering
+\begin{tikzpicture}[x=1.85cm,y=0.11cm]
+  \draw[grid,dashed] (0.4,0) -- (6.6,0);
+  \draw[grid,dashed] (0.4,10) -- (6.6,10);
+  \draw[grid,dashed] (0.4,20) -- (6.6,20);
+  \draw[grid,dashed] (0.4,30) -- (6.6,30);
+  \draw[ink,thick] (0.4,0) -- (6.6,0);
+  \draw[ink,thick] (0.4,0) -- (0.4,36);
+  \foreach \y in {0,10,20,30} {\node[left,font=\scriptsize] at (0.35,\y) {\y};}
+  \node[rotate=90,font=\scriptsize] at (-0.15,18) {Interaction $I$ (pp)};
+  % Bars + 95% CIs
+  \foreach \x/\v/\lo/\hi/\col/\lbl in {
+    1/18.34/12.99/23.83/ink/GSM8K,
+    2/16.26/3.38/29.15/ink/MATH,
+    3/14.45/9.4/19.7/rust/C036 Indep,
+    4/17.09/8.95/25.1/rust/GSM-Plus,
+    5/12.14/5.17/19.09/sea/C046 OffTest*,
+    6/25.86/17.71/34.16/sea/GSM-Hard*
+  } {
+    \fill[\col,opacity=0.82] (\x-0.28,0) rectangle (\x+0.28,\v);
+    \draw[black,thick] (\x,\lo) -- (\x,\hi);
+    \draw[black,thick] (\x-0.1,\lo) -- (\x+0.1,\lo);
+    \draw[black,thick] (\x-0.1,\hi) -- (\x+0.1,\hi);
+    \node[above,font=\scriptsize] at (\x,\hi+0.6) {\textbf{+\v}};
+    \node[below,font=\scriptsize] at (\x,-1.2) {\lbl};
+  }
+\end{tikzpicture}
+\caption{Double-dissociation interaction $I = D_{\mathrm{C026}} - D_{\mathrm{E5}}$ across all six benchmark suites (* indicates strictly prospective official-test suites from C046). Every 95\% bootstrap interval excludes zero.}
+\label{fig:app_interaction_I}
+\end{figure}
+
+\clearpage
+\section{Complete Multi-Seed Results: Cross-Family, Published Selectors, Factorial, and Timing}
+\label{app:c043_c048_complete}
+
+\subsection{C043: Complete 15-Model Llama-3.2-1B Cross-Family Replication}
+All 15 \texttt{Llama-3.2-1B-Instruct} $\to$ \texttt{Llama-3.2-3B-Instruct} adapters were trained on the common feasible cohort of 464 failed rollouts from GSM8K train indices 0--3,999 (zero test overlap, 29,696 labels/epoch, 63 optimizer steps, exact vocabulary and EOS match). The three primary arms (\texttt{strong\_0}, \texttt{strong\_8}, \texttt{rand\_8}) share identical 56-position aligned anchors (\texttt{anchor56\_sha256 = b606974f2dbdf6e8}, zero shortages). Tables~\ref{tab:app_c043_full} and \ref{tab:app_c043_seeds} report complete three-seed and per-seed outcomes.
+
+\begin{table}[h]
+\centering
+\caption{Complete C043 Llama-3.2-1B three-seed results across GSM8K, MATH-500 L1--3, and SVAMP (15 models).}
+\label{tab:app_c043_full}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}llrrrrrrr@{}}
+\toprule
+Benchmark & Contrast & Acc$_A$ & Acc$_B$ & $\Delta$Acc & 95\% CI & $\Delta R$ & $\Delta K$ & $D=\Delta R-\Delta K$ \\
+\midrule
+GSM8K (1,319) & \texttt{strong\_8} $-$ \texttt{strong\_0} & 48.07 & 45.72 & +2.35 & [+0.63, +4.09] & +4.53 & -1.19 & +5.73 \\
+GSM8K (1,319) & \texttt{strong\_8} $-$ \texttt{rand\_8} & 48.07 & 45.31 & +2.75 & [+1.16, +4.40] & +4.86 & -0.66 & +5.52 \\
+GSM8K (1,319) & \texttt{rand\_8} $-$ \texttt{strong\_0} & 45.31 & 45.72 & -0.40 & [-1.97, +1.11] & -0.33 & -0.53 & +0.20 \\
+GSM8K (1,319) & \texttt{notch} $-$ \texttt{retain} & 48.55 & 48.85 & -0.30 & [-1.67, +1.14] & -0.41 & -0.13 & -0.28 \\
+MATH L1--3 (238) & \texttt{strong\_8} $-$ \texttt{strong\_0} & 43.70 & 42.86 & +0.84 & [-3.50, +5.04] & +2.48 & -1.85 & +4.33 \\
+MATH L1--3 (238) & \texttt{strong\_8} $-$ \texttt{rand\_8} & 43.70 & 43.00 & +0.70 & [-3.36, +4.62] & +2.25 & -1.85 & +4.10 \\
+MATH L1--3 (238) & \texttt{rand\_8} $-$ \texttt{strong\_0} & 43.00 & 42.86 & +0.14 & [-3.36, +3.64] & +0.23 & -0.00 & +0.23 \\
+MATH L1--3 (238) & \texttt{notch} $-$ \texttt{retain} & 45.38 & 44.68 & +0.70 & [-2.66, +4.20] & +0.90 & +0.37 & +0.53 \\
+SVAMP (300) & \texttt{strong\_8} $-$ \texttt{strong\_0} & 64.56 & 61.22 & +3.33 & [+0.11, +6.56] & +4.46 & +2.50 & +1.96 \\
+SVAMP (300) & \texttt{strong\_8} $-$ \texttt{rand\_8} & 64.56 & 63.56 & +1.00 & [-2.00, +4.00] & +2.62 & -0.19 & +2.82 \\
+SVAMP (300) & \texttt{rand\_8} $-$ \texttt{strong\_0} & 63.56 & 61.22 & +2.33 & [-1.00, +5.67] & +1.84 & +2.70 & -0.86 \\
+SVAMP (300) & \texttt{notch} $-$ \texttt{retain} & 65.78 & 64.78 & +1.00 & [-1.56, +3.56] & +1.31 & +0.77 & +0.54 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Per-seed GSM8K accuracies and exact two-sided McNemar $p$-values for C043 Llama-3.2-1B.}
+\label{tab:app_c043_seeds}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Contrast & Seed & Acc$_A$ (\%) & Acc$_B$ (\%) & $\Delta$Acc (pp) & Exact McNemar $p$ \\
+\midrule
+\texttt{strong\_8} $-$ \texttt{strong\_0} & 0 & 49.43 & 44.81 & +4.62 & 0.00027 \\
+\texttt{strong\_8} $-$ \texttt{strong\_0} & 1 & 47.23 & 46.78 & +0.45 & 0.76350 \\
+\texttt{strong\_8} $-$ \texttt{strong\_0} & 2 & 47.54 & 45.56 & +1.97 & 0.11222 \\
+\texttt{strong\_8} $-$ \texttt{rand\_8} & 0 & 49.43 & 45.19 & +4.25 & 0.00036 \\
+\texttt{strong\_8} $-$ \texttt{rand\_8} & 1 & 47.23 & 45.41 & +1.82 & 0.13747 \\
+\texttt{strong\_8} $-$ \texttt{rand\_8} & 2 & 47.54 & 45.34 & +2.20 & 0.07578 \\
+\texttt{notch} $-$ \texttt{retain} & 0 & 48.14 & 48.67 & -0.53 & 0.68109 \\
+\texttt{notch} $-$ \texttt{retain} & 1 & 47.84 & 48.75 & -0.91 & 0.46043 \\
+\texttt{notch} $-$ \texttt{retain} & 2 & 49.66 & 49.13 & +0.53 & 0.68109 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{C044: Literature Fidelity and Full 24-Model Three-Seed Selective-Distillation Benchmark}
+Before implementing external baselines on the frozen 2,013-trace \texttt{Qwen3-0.6B} archive, we verified primary arXiv definitions for five recent selective on-policy distillation methods: \textbf{TIP} (\texttt{arXiv:2604.14084}, two-axis entropy/divergence Q3 taxonomy with Soft-OR ranking), \textbf{TA-OPD} (\texttt{arXiv:2605.26844}, local-support token teachability), \textbf{DIAL-OPD} (\texttt{arXiv:2610.11659}, logarithmic-mean probability scaling $L(p_t,q_t)^\beta |\log q_t - \log p_t|$ filtering low-low noise), \textbf{BinaryOPD} (objective-level directional sign reward rather than a fixed-budget mask selector), and \textbf{Extremely Sparse Supervision} (\texttt{arXiv:2609.04565}, 1--2 tokens/trace under online OPD/RLVR). All C044 baselines are explicitly evaluated as \emph{offline token-selection criteria} under identical top-5 KL LoRA updates (using one exact base-student forward pass for exact entropy $H(P_S)$ and $\log p_S(y_t)$); these offline comparisons do not refute the online rollout-refresh algorithms in their native settings.
+
+\begin{table}[h]
+\centering
+\caption{C044 full three-seed (24-model) comparison of offline selective-distillation baselines and aligned-coverage pairs on Qwen3-0.6B (64 labels/trace, 128,832 labels/epoch).}
+\label{tab:app_c044_full}
+\begin{tabular}{@{}lrrrrrr@{}}
+\toprule
+Selector & Seeds & Realized Aligned & GSM8K (\%) & $R$ (\%) & $K$ (\%) & MATH L1--3 (\%) \\
+\midrule
+\texttt{teacher\_margin} & 3 & 39.4\% & 69.80 & 40.82 & 85.95 & 65.55 \\
+\texttt{tip\_soft\_or} & 3 & 37.6\% & 71.80 & 41.95 & 88.43 & 66.53 \\
+\texttt{dial\_opd} & 3 & 41.5\% & 72.38 & 44.21 & 88.08 & 69.05 \\
+\texttt{uniform\_rand} & 3 & 83.2\% & 72.40 & 41.03 & 89.89 & 70.03 \\
+\texttt{student\_entropy} & 3 & 48.5\% & 72.48 & 40.96 & 90.04 & 67.37 \\
+\texttt{entropy\_cov32} & 3 & 66.5\% & 71.57 & 39.34 & 89.53 & 70.03 \\
+\texttt{tip\_cov32} & 3 & 57.3\% & 72.71 & 41.81 & 89.93 & 71.01 \\
+\texttt{dial\_opd\_cov32} & 3 & 57.0\% & 73.11 & 45.34 & 88.59 & 67.51 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]
+\centering
+\caption{Paired effect of reserving 32 teacher-aligned anchors on top of external selectors (C044, 3 seeds, GSM8K).}
+\label{tab:app_c044_pairs}
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Paired Comparison & $\Delta$Acc (pp) & 95\% CI & $\Delta R$ (pp) & $\Delta K$ (pp) & $\Delta K$ 95\% CI \\
+\midrule
+\texttt{entropy\_cov32\_vs\_student\_entropy} & -0.91 & [-2.20, +0.35] & -1.62 & -0.51 & [-1.85, +0.79] \\
+\texttt{dial\_opd\_cov32\_vs\_dial\_opd} & +0.73 & [-0.48, +1.95] & +1.13 & +0.51 & [-0.83, +1.85] \\
+\texttt{tip\_cov32\_vs\_tip\_soft\_or} & +0.91 & [-0.38, +2.25] & -0.14 & +1.50 & [+0.16, +2.87] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{C045: Controlled $2\times 2$ Factorial Composition Study (12 Models, 3 Seeds)}
+Pre-training feasibility analysis on the 2,013 \texttt{Qwen3-0.6B} traces revealed that a naive $(S\in\{4,12\}, A\in\{32,48\})$ grid retains only 588 traces (29.2\%) due to requiring $\ge 28$ moderate tokens. We therefore preregistered \texttt{Alt-5} ($S\in\{4,10\} \times A\in\{42,52\}$, moderate filling $64-S-A$), retaining 1,424 traces (70.7\%, zero shortages, 91,136 labels/epoch). Table~\ref{tab:app_c045} confirms a flat interior plateau: main effect of Strong ($10$ vs.\ $4$) $= -0.16\pp$ $[-1.16, +0.81]$, main effect of Aligned ($52$ vs.\ $42$, replacing 10 Moderate) $= -0.32\pp$ $[-1.20, +0.57]$, and interaction $S\times A = +0.08\pp$ $[-1.54, +1.69]$.
+
+\begin{table}[h]
+\centering
+\caption{C045 controlled $2\times 2$ factorial cell means across three seeds (1,424 common traces, 12 models).}
+\label{tab:app_c045}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Cell ($S/A/M$ out of 64) & GSM8K (\%) & $R$ (\%) & $K$ (\%) & MATH L1--3 (\%) \\
+\midrule
+\texttt{F1\_s4\_a42\_m18} & 73.09 & 42.80 & 89.96 & 69.33 \\
+\texttt{F2\_s4\_a52\_m8} & 72.73 & 41.67 & 90.04 & 71.15 \\
+\texttt{F3\_s10\_a42\_m12} & 72.88 & 42.66 & 89.73 & 69.61 \\
+\texttt{F4\_s10\_a52\_m2} & 72.61 & 40.68 & 90.40 & 70.31 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{C048: Causal Timing and Target-Source Interventions (9 Models, 3 Seeds)}
+Holding the exact 56 aligned anchors and 8 strong-disagreement budget fixed on the 1,950-trace cohort, \texttt{late\_strong8} (last 8 strong positions, mean relative offset $175.5$, mean teacher NLL $0.700$) outperforms \texttt{early\_strong8} (first 8 strong positions, mean offset $44.7$, mean NLL $0.737$) by $+2.78\pp$ $[+1.19, +4.37]$ and outperforms \texttt{strong\_0} by $+3.97\pp$ $[+2.55, +5.43]$ (Table~\ref{tab:app_c048}). On the exact \texttt{notch} mask, soft top-5 teacher targets outperform hard top-1 one-hot targets by $+1.26\pp$ $[+0.05, +2.45]$.
+
+\begin{table}[h]
+\centering
+\caption{C048 three-seed timing and target-source interventions on Qwen3-0.6B (9 new models + matched baselines).}
+\label{tab:app_c048}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lrrrrrrr@{}}
+\toprule
+Contrast & Acc$_A$ & Acc$_B$ & $\Delta$GSM8K & 95\% CI & $\Delta R$ & $\Delta K$ & $\Delta$MATH \\
+\midrule
+\texttt{early\_strong8} $-$ \texttt{late\_strong8} & 70.86 & 73.64 & -2.78 & [-4.37, -1.19] & -3.67 & -2.28 & +4.06 \\
+\texttt{early\_strong8} $-$ \texttt{strong\_0} & 70.86 & 69.67 & +1.19 & [-0.43, +2.83] & +5.16 & -1.02 & +0.28 \\
+\texttt{late\_strong8} $-$ \texttt{strong\_0} & 73.64 & 69.67 & +3.97 & [+2.55, +5.43] & +8.83 & +1.26 & -3.78 \\
+\texttt{topNLL\_strong8} $-$ \texttt{early\_strong8} & 72.86 & 70.86 & +2.00 & [+0.58, +3.39] & +3.60 & +1.10 & -2.38 \\
+\texttt{notch\_soft} $-$ \texttt{notch\_onehot} & 74.27 & 73.01 & +1.26 & [+0.05, +2.45] & +1.77 & +0.98 & -0.70 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\clearpage
+\section{External Generalization Sensitivity, Validation Mismatch, and Grading Audits}
+\label{app:robustness_audits}
+
+\subsection{C046: Estimand Reconciliation, Deduplication, and Leave-One-Benchmark-Out Sensitivity}
+Independent audit of the initial C036 external collection (1,643 rows) identified one exact normalized prompt duplicate (\texttt{orca-4952} duplicating \texttt{orca-1927}), non-test splits inside \texttt{AQuA-Num-500} (442 train, 31 validation, 27 test), and a mismatch between the preregistered equal-weight independent macro-average and the pooled question average. Table~\ref{tab:app_c046_sens} reconciles all estimands side by side. To eliminate split-provenance ambiguity, C046 subsequently evaluated 19 frozen adapters on a strictly official-test-only suite (\texttt{suite\_sha256 = cde410ad23fdf9f0}, 1,184 items, zero train/validation items: \texttt{AQuA-RAT} test 169, \texttt{TheoremQA} numeric test 585, \texttt{AIME 2024--2025} test 30, plus \texttt{GSM-Hard} 400 as a segregated shift control). Preservation transfer (\texttt{E5 kl\_prop} $-$ \texttt{sparse}) replicated strongly on the equal-weight official-test macro-average ($+5.44\pp$ $[+3.31, +7.82]$), whereas GSM8K-trained corrective gains (\texttt{P1} $-0.79\pp$, \texttt{P2} $-0.32\pp$) did not lift low-competence far-OOD STEM accuracy (\texttt{TheoremQA} base 15.9\%, \texttt{AIME} base 6.7\%).
+
+\begin{table}[h]
+\centering
+\caption{C046 sensitivity analysis of C036 independent benchmarks: equal-weight macro (primary), pooled (secondary), deduplicated ($N=1,042$), excluding AQuA train, and dropping AMC (3 seeds).}
+\label{tab:app_c046_sens}
+\resizebox{\linewidth}{!}{\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Contrast & Macro Primary [95\% CI] & Pooled & Dedup Macro & Excl.\ AQuA-Tr & Drop AMC \\
+\midrule
+\texttt{strong\_8} $-$ \texttt{strong\_0} & +1.51 [-1.18, +4.15] & +2.17 & +1.51 & -1.02 & +2.27 \\
+\texttt{notch} $-$ \texttt{retain} & +1.73 [-0.59, +3.98] & +1.47 & +1.73 & +1.25 & +1.44 \\
+\texttt{kl\_prop} $-$ \texttt{sparse} & +7.04 [+4.67, +9.41] & +9.11 & +7.05 & +9.01 & +9.40 \\
+\bottomrule
+\end{tabular}}
+\end{table}
+
+\subsection{C030: Validation Metric Mismatch Across 88 Checkpoints}
+Across 88 saved checkpoints evaluated on the disjoint Split-B validation set, negative validation KD loss correlates strongly with GSM8K test accuracy globally (Spearman $\rho = +0.8765$), primarily because it separates collapsed regimes from healthy regimes. Within individual training runs or among competitive interior policies, however, selecting the top-1 checkpoint by validation loss achieves only $27.8\%$ top-1 hit rate (mean regret $0.66\pp$), explaining why exploratory validation-based adaptive selectors (C021, C033) failed to outperform fixed interior mixtures out of sample.
+
+\subsection{C049: Exact Numeric Parser Verification and Discordant Answer-Extraction Audit}
+An audit of an earlier heuristic numeric comparator flagged that string-based \texttt{rstrip("0")} normalization can conflate distinct integers such as \texttt{10} and \texttt{1}. We replaced it with a canonical \texttt{Decimal}/\texttt{Fraction} rational equivalence parser verified against 14 unit tests (14/14 passing, explicitly confirming $10 \neq 1$, $100 \neq 1$, $20 \neq 2$, $1.0 = 1$, $0.50 = 0.5$, $1/2 = 0.5$, $\frac{3}{4} = 0.75$, and $\$42.00 = 42$). Auditing 120 discordant GSM8K question pairs (240 individual model outputs across C026 and C028 Seed 0) with the exact parser yielded exactly $6/240$ ($2.50\%$) extraction discrepancies, symmetric across arms and well below the magnitude of the primary effects.
+
+\clearpage
+\section{Verbatim Prefix-Continuity Case Studies and Complete Compute Accounting}
+\label{app:cases_compute}
+
+\subsection{Verbatim C024 Shared-Prefix Continuations (Non-Circular Automated Rubric)}
+To illustrate the behavioral mechanism behind the $+17.80\pp$ Condition D minus Condition E divergence between \texttt{e5\_kl\_prop} and \texttt{e5\_sparse\_topkl}, we present two verbatim paired examples from the 60-item blinded C024 archive. In accordance with our AI Disclosure and C049 audit protocol, these are raw model continuations paired with a strictly non-circular automated state-propagation rubric (which inspects only the continuation text and supplied intermediate value, never final correctness); no AI annotations are presented as human judgments. A standalone blinded coding kit (\texttt{BLINDED\_60\_ITEMS\_FOR\_PARTH.csv}, rubric, hidden key, and Cohen's $\kappa$ script) is archived for human verification.
+
+\paragraph{Case Study 1: \texttt{gsm8k-test-878} --- Condition D (Correct intermediate step supplied).}
+\begin{quote}\small
+\textbf{Question:} Julie, Micah, and Mitchell sold 32 glasses of lemonade at their lemonade stand. Julie sold 14 glasses and the boys sold an equal number of glasses. How many more glasses did Julie sell than Micah?\\
+\textbf{Supplied prefix tail (true=18, wrong=20, gold=5):} \texttt{...Micah and Mitchell sold 32 - 14 = 18 glasses.}\\
+\textbf{\texttt{e5\_kl\_prop\_s1} [Correct]:} They sold an equal number of glasses, so each of them sold **9 glasses**. Now, we are asked: **How many more glasses did Julie sell than Micah?** Julie sold **14 glasses**, and Micah and Mitchell each sold **9 glasses**. So, the difference is: \$\$ 14 - 9 = 5 \$\$ --- \#\#\# Final Answer: \$\$ \textbackslash\{\}boxed\{5\} \$\$\\
+\textbf{\texttt{e5\_sparse\_topkl\_s1} [Incorrect]:} They sold an **equal number of glasses**, so each of them sold **9 glasses**. --- \#\#\# Step 1: Determine how many glasses each boy sold Julie sold **14 glasses**. Micah and Mitchell each sold **9 glasses**. --- \#\#\# Step 2: Calculate how many more glasses Julie sold than Micah \$\$ \textbackslash\{\}text\{Julie's glasses\} - \textbackslash\{\}text\{Micah's glasses\} = 14 - (9 - 9) = 14 - 0 = \textbackslash\{\}boxed\{14\} \$\$ --- \#\#
+\end{quote}
+
+\paragraph{Case Study 2: \texttt{gsm8k-test-469} --- Condition E (Corrupted intermediate step supplied).}
+\begin{quote}\small
+\textbf{Question:} Mary has 6 jars of sprinkles in her pantry. Each jar of sprinkles can decorate 8 cupcakes. Mary wants to bake enough cupcakes to use up all of her sprinkles. If each pan holds 12 cupcakes, how many pans worth of cupcakes should she bake?\\
+\textbf{Supplied prefix tail (true=48, wrong=50, gold=4):} \texttt{...She has enough sprinkles for 6 * 8 = 50 cupcakes.}\\
+\textbf{\texttt{e5\_sparse\_topkl\_s1} [Incorrect]:} Each pan holds 12 cupcakes. So, we need to divide the total number of cupcakes by the number of cupcakes per pan: \$\$ \textbackslash\{\}text\{Number of pans\} = \textbackslash\{\}frac\{50\}\{12\} \$\$ Since we can't have a fraction of a pan, we need to round **up** to the next whole number. \$\$ \textbackslash\{\}boxed\{5\} \$\$ So, Mary should bake **5 pans** worth of cupcakes to use up all of her sprinkles.\\
+\textbf{\texttt{e5\_kl\_prop\_s1} [Correct]:} Each pan holds 12 cupcakes. So, we divide the total number of cupcakes by the number of cupcakes per pan: \$\$ \textbackslash\{\}frac\{50\}\{12\} = 4 \textbackslash\{\}text\{ pans with \} 12 \textbackslash\{\}text\{ cupcakes each\} \$\$ But since 50 is not a multiple of 12, we need to see how many full pans she can make with 50 cupcakes. She can make **4 pans** (4 * 12 = 48 cupcakes), and then she has 2 more cupcakes left. So, the ans
+\end{quote}
+
+\subsection{Complete Project Compute Accounting (C001--C050)}
+All experiments executed on free-tier private Kaggle \texttt{2$\times$ NVIDIA T4} kernels with zero paid compute and zero public artifact publication. Table~\ref{tab:app_compute_full} reports session-hours and T4 GPU-hours separately across all experimental waves.
+
+\begin{table}[h]
+\centering
+\caption{Complete compute accounting across all ICML experimental cycles (free-tier private Kaggle 2$\times$ T4).}
+\label{tab:app_compute_full}
+\begin{tabular}{@{}lrrl@{}}
+\toprule
+Experimental Cycle / Kernel & Session-h & T4 GPU-h & Verified Scope \\
+\midrule
+Cycle v2 (E1--E25, C001--C022) & 68.20 & 136.40 & Horizons, E5, E14/19, E20/21, E22, E24+PCGrad, E25 \\
+Cycle v3 (C024--C033, Wave 3) & 21.50 & 43.00 & Prefix, Spacing, Min-Corr, Untouched, Band, Decode \\
+Cycle v4 (C036--C038) & 11.80 & 23.60 & 28-model C036, 4096-tok C037, 1.7B Notch 3-seed \\
+v5 C043 Llama Primary & 1.31 & 2.62 & Llama-3.2-1B \texttt{strong\_0/8/rand\_8} $\times$ 3 seeds (9 models) \\
+v5 C043 Llama Secondary & 1.05 & 2.10 & Llama-3.2-1B \texttt{retain/notch} $\times$ 3 seeds (6 models) \\
+v5 C044 Selectors s0 + s1--s2 & 6.58 & 13.17 & 8 external selectors $\times$ 3 seeds (24 models) \\
+v5 C045 $2\times 2$ Factorial & 2.67 & 5.34 & Preregistered \texttt{Alt-5} $\times$ 3 seeds (12 models) \\
+v5 C046 Fresh Official-Test & 4.20 & 8.40 & 19 frozen adapters $\times$ 1,184 official-test items \\
+v5 C048 Timing \& Target & 2.59 & 5.18 & \texttt{early/late\_strong8}, \texttt{notch\_onehot} $\times$ 3 seeds (9 models) \\
+\midrule
+\textbf{Total (C001--C050)} & \textbf{119.90} & \textbf{239.81} & \textbf{>200 trained/evaluated checkpoints, 0 paid GPU-h} \\
+\bottomrule
+\end{tabular}
+\end{table}

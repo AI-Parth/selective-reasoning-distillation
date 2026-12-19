@@ -1,0 +1,55 @@
+{
+  "model": "c0mix_r32_e3",
+  "budgets": {
+    "1024": {
+      "gen_s": 592.9,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7597,
+          "mean_tokens": 333.7,
+          "truncated": 31,
+          "repetition_loops": 2
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.7563,
+          "mean_tokens": 514.5,
+          "truncated": 35,
+          "repetition_loops": 2
+        }
+      }
+    },
+    "2048": {
+      "gen_s": 781.0,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7582,
+          "mean_tokens": 347.1,
+          "truncated": 18,
+          "repetition_loops": 3
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.7773,
+          "mean_tokens": 597.9,
+          "truncated": 14,
+          "repetition_loops": 1
+        }
+      }
+    },
+    "4096_math_only": {
+      "gen_s": 610.5,
+      "by_ds": {
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.7689,
+          "mean_tokens": 752.2,
+          "truncated": 16,
+          "repetition_loops": 1
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "id": "aryad07/icml-c058-pair-0",
+  "title": "icml-c058-pair-0",
+  "code_file": "C058_pair_0.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "aryad07/small-model-rollouts"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": []
+}

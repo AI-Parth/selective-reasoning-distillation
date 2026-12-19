@@ -1,0 +1,18 @@
+{
+  "model": "c026_rand_8_s1",
+  "gen_s": 646.5,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.7074,
+      "mean_tokens": 338.7,
+      "truncated": 26
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.7101,
+      "mean_tokens": 495.8,
+      "truncated": 35
+    }
+  }
+}

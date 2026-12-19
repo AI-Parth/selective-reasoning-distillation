@@ -1,0 +1,15 @@
+{
+  "id": "parthasati/small-model-conf-score",
+  "title": "small-model-conf-score",
+  "code_file": "conf_score.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": ["parthasati/small-model-students"],
+  "competition_sources": [],
+  "kernel_sources": ["parthasati/small-model-d1mix", "parthasati/small-model-d1"],
+  "model_sources": []
+}

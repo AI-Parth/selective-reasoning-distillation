@@ -1,0 +1,28 @@
+{
+  "experiment_id": "E2_consequence_horizon",
+  "run_id": "e2_qwen3_06b_clean_v1",
+  "model_name": "Qwen/Qwen3-0.6B",
+  "teacher_name": "Qwen/Qwen3-8B",
+  "max_a_problems": 600,
+  "layers": [
+    6,
+    14,
+    28
+  ],
+  "offsets": [
+    "0",
+    "1",
+    "2",
+    "4",
+    "8",
+    "16",
+    "32",
+    "64",
+    "128",
+    "256",
+    "512",
+    "end"
+  ],
+  "max_new_total": 1024,
+  "seed": 0
+}

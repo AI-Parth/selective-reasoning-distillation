@@ -1,0 +1,48 @@
+[
+  {
+    "row": {
+      "item_id": "blind-19",
+      "cond": "D",
+      "problem_id": "gsm8k-test-878",
+      "question": "Julie, Micah, and Mitchell sold 32 glasses of lemonade at their lemonade stand. Julie sold 14 glasses and the boys sold an equal number of glasses. How many more glasses did Julie sell than Micah?",
+      "prefix": "Micah and Mitchell sold 32 - 14 = 18 glasses.\n",
+      "true_value": 18,
+      "wrong_value": 20,
+      "gold": "5",
+      "continuation_A": "They sold an equal number of glasses, so each of them sold **9 glasses**.\n\nNow, we are asked: **How many more glasses did Julie sell than Micah?**\n\nJulie sold **14 glasses**, and Micah and Mitchell each sold **9 glasses**.\n\nSo, the difference is:\n\n$$\n14 - 9 = 5\n$$\n\n---\n\n### \u2705 Final Answer:\n$$\n\\boxed{5}\n$$",
+      "continuation_B": "They sold an **equal number of glasses**, so each of them sold **9 glasses**.\n\n---\n\n### Step 1: Determine how many glasses each boy sold\nJulie sold **14 glasses**.\n\nMicah and Mitchell each sold **9 glasses**.\n\n---\n\n### Step 2: Calculate how many more glasses Julie sold than Micah\n$$\n\\text{Julie's glasses} - \\text{Micah's glasses} = 14 - (9 - 9) = 14 - 0 = \\boxed{14}\n$$\n\n---\n\n### \u2705 Final Answer:\n$$\n\\boxed{14}\n$$"
+    },
+    "key": {
+      "item_id": "blind-19",
+      "cond": "D",
+      "problem_id": "gsm8k-test-878",
+      "model_A": "e5_kl_prop_s1",
+      "correct_A": true,
+      "model_B": "e5_sparse_topkl_s1",
+      "correct_B": false
+    }
+  },
+  {
+    "row": {
+      "item_id": "blind-02",
+      "cond": "E",
+      "problem_id": "gsm8k-test-469",
+      "question": "Mary has 6 jars of sprinkles in her pantry. Each jar of sprinkles can decorate 8 cupcakes. Mary wants to bake enough cupcakes to use up all of her sprinkles. If each pan holds 12 cupcakes, how many pans worth of cupcakes should she bake?",
+      "prefix": "She has enough sprinkles for 6 * 8 = 50 cupcakes.\n",
+      "true_value": 48,
+      "wrong_value": 50,
+      "gold": "4",
+      "continuation_A": "Each pan holds 12 cupcakes.\n\nSo, we need to divide the total number of cupcakes by the number of cupcakes per pan:\n\n$$\n\\text{Number of pans} = \\frac{50}{12}\n$$\n\nSince we can't have a fraction of a pan, we need to round **up** to the next whole number.\n\n$$\n\\boxed{5}\n$$\n\nSo, Mary should bake **5 pans** worth of cupcakes to use up all of her sprinkles.",
+      "continuation_B": "Each pan holds 12 cupcakes.\n\nSo, we divide the total number of cupcakes by the number of cupcakes per pan:\n\n$$\n\\frac{50}{12} = 4 \\text{ pans with } 12 \\text{ cupcakes each}\n$$\n\nBut since 50 is not a multiple of 12, we need to see how many full pans she can make with 50 cupcakes.\n\nShe can make **4 pans** (4 * 12 = 48 cupcakes), and then she has 2 more cupcakes left.\n\nSo, the answer is:\n\n$$\n\\boxed{4}\n$$"
+    },
+    "key": {
+      "item_id": "blind-02",
+      "cond": "E",
+      "problem_id": "gsm8k-test-469",
+      "model_A": "e5_sparse_topkl_s1",
+      "correct_A": false,
+      "model_B": "e5_kl_prop_s1",
+      "correct_B": true
+    }
+  }
+]

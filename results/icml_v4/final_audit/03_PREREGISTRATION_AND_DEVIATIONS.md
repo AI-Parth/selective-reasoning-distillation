@@ -1,0 +1,6 @@
+# 03 — Preregistration and Deviations (C035–C042)
+
+- **Frozen Preregistration Path:** `results/icml_v4/preregistration/PREREGISTRATION_C035_C042_2026_12_17.md` (locked `2026-12-17 14:08 IST` prior to any `C036/C037/C038` evaluation).
+- **Deviation #1 (Documented, Zero Leakage):** In `C036` v1, `allenai/math_qa` failed on Kaggle (`datasets>=3.0`) with `RuntimeError: Dataset scripts are no longer supported, but found math_qa.py`. Replaced in `C036` v2 with native-Parquet `deepmind/aqua_rat` (`raw`, Apache-2.0, `500` numeric-choice GRE/GMAT items — explicitly listed as an approved candidate in the `C036` prompt, same domain, verified `0` `.py` scripts). Zero results were inspected prior to this loader fix.
+- **Deviation #2 (Compute Hygiene):** `C037` focused on all `12` preregistered primary 3-seed checkpoints (`strong_0`, `strong_8`, `retain`, `notch` × `3` seeds) on full GSM8K + MATH L1–3 (`0` prefix drift) to preserve free quota for `C038` (`Qwen3-1.7B` Notch 3-seed). Secondary checkpoints (`strong_16`, `mod_8`, `rand_8`, `48/64`) were already evaluated at `1024` (and `48/64` at `4096` in `C029`).
+- **Zero Primary Hypothesis Changes:** Neither primary contrast (`P1: strong_8 − strong_0`, `P2: notch − retain`) nor Holm correction was altered after seeing outcomes.

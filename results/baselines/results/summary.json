@@ -1,0 +1,124 @@
+{
+  "mode": "full",
+  "status": {
+    "qwen3-0.6b": {
+      "returncode": 0,
+      "wall_s": 563.9
+    },
+    "qwen3-1.7b": {
+      "returncode": 0,
+      "wall_s": 743.6
+    },
+    "qwen3-4b": {
+      "returncode": 0,
+      "wall_s": 1241.2
+    },
+    "qwen3-1.7b-bnb4": {
+      "returncode": 1,
+      "wall_s": 1241.2
+    },
+    "qwen3-8b": {
+      "returncode": 0,
+      "wall_s": 1072.6
+    }
+  },
+  "models": {
+    "qwen3-0.6b": {
+      "model": "qwen3-0.6b",
+      "hf_id": "Qwen/Qwen3-0.6B",
+      "tp": 1,
+      "quant": null,
+      "mode": "full",
+      "load_s": 131.5,
+      "gen_s": 390.9,
+      "total_out_tokens": 450486,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.6422,
+          "mean_tokens": 268.0,
+          "truncated": 8
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.6933,
+          "mean_tokens": 407.3,
+          "truncated": 21
+        }
+      }
+    },
+    "qwen3-1.7b": {
+      "model": "qwen3-1.7b",
+      "hf_id": "Qwen/Qwen3-1.7B",
+      "tp": 1,
+      "quant": null,
+      "mode": "full",
+      "load_s": 137.0,
+      "gen_s": 565.8,
+      "total_out_tokens": 502871,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.8226,
+          "mean_tokens": 298.6,
+          "truncated": 7
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.8193,
+          "mean_tokens": 458.2,
+          "truncated": 26
+        }
+      }
+    },
+    "qwen3-4b": {
+      "model": "qwen3-4b",
+      "hf_id": "Qwen/Qwen3-4B",
+      "tp": 1,
+      "quant": null,
+      "mode": "full",
+      "load_s": 155.1,
+      "gen_s": 1060.1,
+      "total_out_tokens": 497933,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.9181,
+          "mean_tokens": 295.2,
+          "truncated": 3
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.9118,
+          "mean_tokens": 456.4,
+          "truncated": 19
+        }
+      }
+    },
+    "qwen3-8b": {
+      "model": "qwen3-8b",
+      "hf_id": "Qwen/Qwen3-8B",
+      "tp": 2,
+      "quant": null,
+      "mode": "full",
+      "load_s": 239.0,
+      "gen_s": 803.2,
+      "total_out_tokens": 511398,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.9348,
+          "mean_tokens": 305.0,
+          "truncated": 2
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.8908,
+          "mean_tokens": 458.5,
+          "truncated": 15
+        }
+      }
+    }
+  },
+  "total_wall_s": 3305.1
+}

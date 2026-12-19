@@ -1,0 +1,20 @@
+{
+  "model": "c2_loop",
+  "path": "/kaggle/tmp/merged/c2_loop",
+  "mode": "full",
+  "gen_s": 872.7,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.7316,
+      "mean_tokens": 340.5,
+      "truncated": 44
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.6807,
+      "mean_tokens": 519.6,
+      "truncated": 41
+    }
+  }
+}

@@ -1,0 +1,7 @@
+compiled and imported all nine notebooks in CPU test mode
+seed 0 both static policies preserve exact first-round masks and 78/60 blocks of 1600 targets
+seed 1 both static policies preserve exact first-round masks and 78/60 blocks of 1600 targets
+seed 2 both static policies preserve exact first-round masks and 78/60 blocks of 1600 targets
+all reconstruction and thinking selectors pass historical archive tests
+nested cap and closure test passed
+kappa edge cases passed

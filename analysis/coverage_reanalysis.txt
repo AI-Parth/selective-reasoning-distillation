@@ -1,0 +1,111 @@
+arm correct repairs regressions length meanTokens
+0_0 933 207 121 90 390.676
+0_12_5 961 217 103 70 384.52
+0_25 969 211 89 68 380.449
+0_50 981 213 79 71 384.974
+0_75 988 224 83 50 370.422
+0_87_5 969 204 82 41 352.4
+0_100 909 147 85 37 329.569
+1_0 936 197 108 85 392.888
+1_12_5 954 218 111 79 390.816
+1_25 969 214 92 79 390.697
+1_50 966 207 88 75 395.989
+2_0 941 201 107 85 395.61
+2_12_5 956 213 104 83 390.02
+2_25 975 214 86 74 386.301
+2_50 961 216 102 72 386.576
+aligned_teacher 958 202 91 69 382.518
+aligned_parent 966 209 90 64 375.22
+middle_nll_rank 945 193 95 61 373.68
+random_posmatched 973 214 88 71 381.415
+gsm8k 0 25 pp CI [ 2.603, 1.44, 3.74 ] ever win/loss/both, unanimous win/loss [ 258, 192, 56, 6, 0 ]
+true 847 [ 2.715, 1.377, 4.014 ] net [ 32, 16, 21 ]
+false 472 [ 2.401, 0.071, 4.732 ] net [ 4, 17, 13 ]
+correct in 0..3 seeds [ 242, 126, 169, 782 ]
+correct in 0..3 seeds [ 210, 123, 168, 818 ]
+gsm8k 0 50 pp CI [ 2.477, 1.162, 3.816 ] ever win/loss/both, unanimous win/loss [ 260, 202, 61, 15, 4 ]
+true 847 [ 2.637, 1.141, 4.172 ] net [ 42, 20, 5 ]
+false 472 [ 2.189, -0.353, 4.661 ] net [ 6, 10, 15 ]
+correct in 0..3 seeds [ 242, 126, 169, 782 ]
+correct in 0..3 seeds [ 222, 120, 143, 834 ]
+gsm8k 25 50 pp CI [ -0.126, -1.314, 1.061 ] ever win/loss/both, unanimous win/loss [ 218, 210, 59, 2, 5 ]
+true 847 [ -0.079, -1.299, 1.141 ] net [ 10, 4, -16 ]
+false 472 [ -0.212, -2.825, 2.189 ] net [ 2, -7, 2 ]
+correct in 0..3 seeds [ 210, 123, 168, 818 ]
+correct in 0..3 seeds [ 222, 120, 143, 834 ]
+math500_l1-3 0 25 pp CI [ 3.501, 0.7, 6.303 ] ever win/loss/both, unanimous win/loss [ 50, 30, 12, 2, 0 ]
+math500_l1-3 0 50 pp CI [ 2.381, -0.84, 5.742 ] ever win/loss/both, unanimous win/loss [ 42, 38, 8, 3, 0 ]
+math500_l1-3 25 50 pp CI [ -1.12, -3.782, 1.681 ] ever win/loss/both, unanimous win/loss [ 25, 38, 7, 1, 1 ]
+q17b0 1142 117 60 14 330.116
+q17b50 1113 105 77 7 327.318
+llama320 613 219 110 30 220.053
+llama3250 640 230 94 24 218.267
+0 25 net, both stop net and pp CI 103 89 [ 2.249, 1.137, 3.336 ]
+retention minus repair rate pp [ 0.314, -2.371, 2.96 ]
+held seed 0 other seeds agree win/loss, test net [ [ 15, 3 ], [ 7, 1 ] ]
+held seed 1 other seeds agree win/loss, test net [ [ 24, 4 ], [ 5, 0 ] ]
+held seed 2 other seeds agree win/loss, test net [ [ 24, 3 ], [ 8, 1 ] ]
+0 50 net, both stop net and pp CI 98 79 [ 1.996, 0.783, 3.21 ]
+retention minus repair rate pp [ 0.447, -2.484, 3.36 ]
+held seed 0 other seeds agree win/loss, test net [ [ 27, 12 ], [ 19, 0 ] ]
+held seed 1 other seeds agree win/loss, test net [ [ 32, 14 ], [ 17, -2 ] ]
+held seed 2 other seeds agree win/loss, test net [ [ 39, 10 ], [ 11, -2 ] ]
+25 50 net, both stop net and pp CI -5 -6 [ -0.152, -1.213, 0.885 ]
+retention minus repair rate pp [ 0.133, -2.644, 2.945 ]
+held seed 0 other seeds agree win/loss, test net [ [ 11, 0 ], [ 25, -1 ] ]
+held seed 1 other seeds agree win/loss, test net [ [ 17, -1 ], [ 23, -1 ] ]
+held seed 2 other seeds agree win/loss, test net [ [ 15, -3 ], [ 11, -4 ] ]
+75 100 net, both stop net and pp CI -79 -77 [ -5.838, -8.036, -3.639 ]
+50 100 net, both stop net and pp CI -72 -68 [ -5.155, -7.278, -2.881 ]
+cov_0pct step, -dot with frozen parent, -dot/corr norm squared [
+  [ 0, 0.038, 0.002 ],
+  [ 10, 0.328, 0.29 ],
+  [ 50, 0.31, 0.445 ],
+  [ 150, 0.441, 0.348 ],
+  [ 167, 0.444, 0.347 ]
+]
+cov_50pct step, -dot with frozen parent, -dot/corr norm squared [
+  [ 0, 0.038, 0.002 ],
+  [ 10, 0.322, 0.263 ],
+  [ 50, 0.249, 0.276 ],
+  [ 150, 0.3, 0.185 ],
+  [ 167, 0.303, 0.185 ]
+]
+results/scoring/rollouts/
+N,aligned share,strong count,swapped vs zero,max gap,top16 intact,p0 selected,runs,moderate count,any moderate
+2013 0.339 19.627 0 30.763 1 1 38.179 22.665 1
+2013 0.355 19.627 7.144 23.624 1 1 40.005 21.684 1
+2013 0.385 19.627 14.372 13.578 1 1 42.888 19.706 1
+2013 0.523 19.379 28.776 7.611 1 0.994 49.396 11.151 0.937
+2013 0.75 14.695 43.228 6.867 1 0.784 56.508 1.28 0.306
+2013 0.875 7.954 50.441 7.095 0 0.403 60.358 0.046 0.024
+2013 1 0 57.699 7.717 0 0 64 0 0
+unique 1420 strong labels removed vs 0 [
+      0,    0,     0,
+    499, 9927, 23498,
+  39509
+] only aligned removed [
+  2013, 1680, 1367,
+   500,   27,    1,
+     0
+]
+kaggle/e4b_ds/pkg/q17b_
+N,aligned share,strong count,swapped vs zero,max gap,top16 intact,p0 selected,runs,moderate count,any moderate
+1073 0.486 10.85 0 32.415 1 1 37.385 22.034 1
+1073 0.489 10.85 6.862 24.582 1 1 39.287 21.836 1
+1073 0.498 10.85 13.74 14.074 1 1 42.053 21.277 1
+1073 0.569 10.85 27.632 7.24 1 1 48.792 16.73 1
+1073 0.753 10.456 41.371 6.268 1 0.979 56.322 5.333 0.835
+1073 0.875 7.344 48.295 6.445 0 0.733 60.089 0.649 0.256
+1073 1 0 55.325 6.993 0 0 64 0 0
+shared question IDs and text 515
+unique 726 strong labels removed vs 0 [
+      0,   0,    0,
+      0, 423, 3762,
+  11642
+] only aligned removed [
+  1073, 1037, 962,
+   554,   71,   6,
+     0
+]
+q17 minus q06 seed0 pp interaction [ -5.838, -8.415, -3.26 ]

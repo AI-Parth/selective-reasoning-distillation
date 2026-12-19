@@ -1,0 +1,20 @@
+{
+ "B": {
+  "n": 2349,
+  "flip_rate": 0.24265644955300128,
+  "auroc_entropy": 0.4998925081111999,
+  "auroc_probe_cf": 0.5148930505014644,
+  "auroc_probe_strong": 0.5198495113556798,
+  "auroc_probe_dis": 0.516068558129444,
+  "auroc_probe_wrong": 0.46619133556206427
+ },
+ "A": {
+  "n": 2400,
+  "flip_rate": 0.285,
+  "auroc_entropy": 0.4872289017025859,
+  "auroc_probe_cf": 0.6362026131762974,
+  "auroc_probe_strong": 0.5014023500865606,
+  "auroc_probe_dis": 0.5024519827151406,
+  "auroc_probe_wrong": 0.417685628211944
+ }
+}

@@ -1,0 +1,34 @@
+{
+ "base": {
+  "fix_flip": 0.007017543859649123,
+  "n_flip": 570,
+  "fix_noflip": 0.0016863406408094434,
+  "n_noflip": 1779,
+  "keep_agree": 1.0,
+  "agree_all": 0.8753007932028163
+ },
+ "wave57_spread_s2": {
+  "fix_flip": 0.4421052631578947,
+  "n_flip": 570,
+  "fix_noflip": 0.41989881956155145,
+  "n_noflip": 1779,
+  "keep_agree": 0.9634067009463687,
+  "agree_all": 0.8845993880158046
+ },
+ "wave57_cluster_s2": {
+  "fix_flip": 0.4298245614035088,
+  "n_flip": 570,
+  "fix_noflip": 0.419336706014615,
+  "n_noflip": 1779,
+  "keep_agree": 0.963027700940712,
+  "agree_all": 0.8844756048047692
+ },
+ "wave57_random_s2": {
+  "fix_flip": 0.4368421052631579,
+  "n_flip": 570,
+  "fix_noflip": 0.4204609331084879,
+  "n_noflip": 1779,
+  "keep_agree": 0.9637347905035043,
+  "agree_all": 0.884921224364497
+ }
+}

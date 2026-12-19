@@ -1,0 +1,54 @@
+{
+  "model": "c006_cov_0pct_s0",
+  "gen_s": 724.5,
+  "conditions": {
+    "chain::D": {
+      "n": 192,
+      "acc": 0.9896,
+      "mean_suffix_tok": 116.2,
+      "truncated": 0
+    },
+    "chain::E": {
+      "n": 192,
+      "acc": 0.0,
+      "mean_suffix_tok": 113.8,
+      "truncated": 0
+    },
+    "chain::equiv": {
+      "n": 192,
+      "acc": 0.2969,
+      "mean_suffix_tok": 116.2,
+      "truncated": 0
+    },
+    "chain::omit": {
+      "n": 192,
+      "acc": 0.9948,
+      "mean_suffix_tok": 227.1,
+      "truncated": 0
+    },
+    "gsm::D": {
+      "n": 587,
+      "acc": 0.7172,
+      "mean_suffix_tok": 173.0,
+      "truncated": 15
+    },
+    "gsm::E": {
+      "n": 587,
+      "acc": 0.2249,
+      "mean_suffix_tok": 211.2,
+      "truncated": 26
+    },
+    "gsm::equiv": {
+      "n": 587,
+      "acc": 0.5128,
+      "mean_suffix_tok": 240.0,
+      "truncated": 19
+    },
+    "gsm::omit": {
+      "n": 587,
+      "acc": 0.6968,
+      "mean_suffix_tok": 308.2,
+      "truncated": 31
+    }
+  }
+}

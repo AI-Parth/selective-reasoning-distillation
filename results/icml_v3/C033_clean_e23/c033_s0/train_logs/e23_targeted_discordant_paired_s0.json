@@ -1,0 +1,11 @@
+{
+  "name": "e23_targeted_discordant_paired_s0",
+  "arm": "targeted_discordant_paired",
+  "seed": 0,
+  "pos_mask_sha256": "2f24f9a1c85a668f",
+  "teacher_labels": 19520,
+  "parent_labels": 19520,
+  "total_labels": 39040,
+  "steps": 51,
+  "train_s": 311.6
+}

@@ -1,0 +1,24 @@
+{
+  "model": "e23_same_mask_teacher_only_s0",
+  "gen_s": 723.5,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.7635,
+      "mean_tokens": 333.0,
+      "truncated": 35
+    },
+    "gsm8k_dev": {
+      "n": 256,
+      "acc": 0.8672,
+      "mean_tokens": 301.0,
+      "truncated": 4
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.7521,
+      "mean_tokens": 513.4,
+      "truncated": 35
+    }
+  }
+}

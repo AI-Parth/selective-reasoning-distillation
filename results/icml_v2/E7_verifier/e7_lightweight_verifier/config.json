@@ -1,0 +1,7 @@
+{
+  "experiment_id": "E7_verifier",
+  "run_id": "e7_lightweight_verifier",
+  "train_source": "gsm8k_train_split_A_only",
+  "test_source": "c0mix_r32_e3_16_samples",
+  "n_train_rollouts": 11208
+}

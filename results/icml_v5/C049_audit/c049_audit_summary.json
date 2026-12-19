@@ -1,0 +1,166 @@
+{
+  "parser_unit_tests_passed": 14,
+  "parser_unit_tests": [
+    {
+      "a": "10",
+      "b": "1",
+      "expected": false,
+      "passed": true
+    },
+    {
+      "a": "100",
+      "b": "1",
+      "expected": false,
+      "passed": true
+    },
+    {
+      "a": "20",
+      "b": "2",
+      "expected": false,
+      "passed": true
+    },
+    {
+      "a": "1000",
+      "b": "1",
+      "expected": false,
+      "passed": true
+    },
+    {
+      "a": "1.0",
+      "b": "1",
+      "expected": true,
+      "passed": true
+    },
+    {
+      "a": "0.50",
+      "b": "0.5",
+      "expected": true,
+      "passed": true
+    },
+    {
+      "a": "1/2",
+      "b": "0.5",
+      "expected": true,
+      "passed": true
+    },
+    {
+      "a": "\\frac{3}{4}",
+      "b": "0.75",
+      "expected": true,
+      "passed": true
+    },
+    {
+      "a": "-0.0",
+      "b": "0",
+      "expected": true,
+      "passed": true
+    },
+    {
+      "a": "1,250",
+      "b": "1250",
+      "expected": true,
+      "passed": true
+    },
+    {
+      "a": "$42.00",
+      "b": "42",
+      "expected": true,
+      "passed": true
+    },
+    {
+      "a": "0.10",
+      "b": "0.1",
+      "expected": true,
+      "passed": true
+    },
+    {
+      "a": "10.0",
+      "b": "10",
+      "expected": true,
+      "passed": true
+    },
+    {
+      "a": "10.0",
+      "b": "1",
+      "expected": false,
+      "passed": true
+    }
+  ],
+  "non_circular_qualitative_60": {
+    "n_items": 60,
+    "depends_on_final_correctness": false,
+    "by_condition_and_model": {
+      "unknown__unknown": {
+        "n": 60,
+        "propagates_supplied_state": 0,
+        "ignores_supplied_state": 60,
+        "explicit_rejection_or_recomputation": 0,
+        "repetition_loop": 0,
+        "late_reference_to_supplied_state": 0
+      }
+    }
+  },
+  "discordant_grading_audit": {
+    "n_discordant_pairs_audited": 120,
+    "n_outputs_audited": 240,
+    "n_suspect_discrepancies": 6,
+    "exact_suspect_rate_pct": 2.5,
+    "suspect_examples": [
+      {
+        "pair": "c026_s8_vs_s0",
+        "id": "gsm8k-1179",
+        "side": "A",
+        "gold": "50",
+        "extracted": "50\\%",
+        "recorded_correct": true,
+        "exact_parser_match": false
+      },
+      {
+        "pair": "c026_s8_vs_s0",
+        "id": "gsm8k-1198",
+        "side": "B",
+        "gold": "140",
+        "extracted": "140",
+        "recorded_correct": false,
+        "exact_parser_match": true
+      },
+      {
+        "pair": "c026_s8_vs_s0",
+        "id": "gsm8k-1239",
+        "side": "A",
+        "gold": "50",
+        "extracted": "50\\%",
+        "recorded_correct": true,
+        "exact_parser_match": false
+      },
+      {
+        "pair": "c026_s8_vs_s0",
+        "id": "gsm8k-1241",
+        "side": "A",
+        "gold": "8",
+        "extracted": "\\$8",
+        "recorded_correct": true,
+        "exact_parser_match": false
+      },
+      {
+        "pair": "c028_notch_vs_retain",
+        "id": "gsm8k-115",
+        "side": "A",
+        "gold": "90",
+        "extracted": "\\$90",
+        "recorded_correct": true,
+        "exact_parser_match": false
+      },
+      {
+        "pair": "c028_notch_vs_retain",
+        "id": "gsm8k-1239",
+        "side": "A",
+        "gold": "50",
+        "extracted": "50\\%",
+        "recorded_correct": true,
+        "exact_parser_match": false
+      }
+    ]
+  },
+  "human_review_kit_dir": "D:\\Research\\results\\icml_v5\\C049_audit\\human_review_kit"
+}

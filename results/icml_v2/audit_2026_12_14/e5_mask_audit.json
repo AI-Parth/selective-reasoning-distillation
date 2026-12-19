@@ -1,0 +1,354 @@
+{
+  "n_eligible_rollouts": 2013,
+  "n_eligible_problems": 1420,
+  "arms": {
+    "fixed_64": {
+      "mask_audit": {
+        "total_supervised_labels": 128832,
+        "rollouts_with_labels": 2013,
+        "rollout_coverage_frac": 1.0,
+        "unique_problems_covered": 1420,
+        "labels_per_rollout": {
+          "min": 64,
+          "p10": 64.0,
+          "median": 64.0,
+          "mean": 64.0,
+          "p90": 64.0,
+          "max": 64
+        },
+        "teacher_nll": {
+          "mean": 0.7119,
+          "p10": 0.0,
+          "p50": 0.0025,
+          "p90": 2.2676
+        },
+        "relative_position": {
+          "mean": 0.1221,
+          "median": 0.1158
+        },
+        "contiguity": {
+          "mean_runs_per_covered_rollout": 1.0,
+          "mean_run_length": 64.0,
+          "frac_runs_length_1": 0.0
+        },
+        "token_composition": {
+          "formatting_frac": 0.3265,
+          "number_frac": 0.1142,
+          "last_10pct_final_region_frac": 0.0
+        },
+        "optimizer_steps": 167,
+        "final_val_kd": 0.3537,
+        "final_val_top1_agree": 0.9036
+      },
+      "eval_gsm8k_audit": {
+        "acc": 0.6983,
+        "C_to_C": 748,
+        "C_to_I": 99,
+        "I_to_C": 173,
+        "I_to_I": 299,
+        "retention_of_base_correct": 0.8831,
+        "mean_tokens": 355.3,
+        "median_tokens": 307.0,
+        "p90_tokens": 555.2,
+        "truncated_count": 43,
+        "no_boxed_count": 46,
+        "repetition_loop_count": 4,
+        "among_C_to_I_regressions": {
+          "truncated": 6,
+          "no_boxed": 6,
+          "repetition_loops": 0
+        }
+      }
+    },
+    "random_alloc": {
+      "mask_audit": {
+        "total_supervised_labels": 128832,
+        "rollouts_with_labels": 2013,
+        "rollout_coverage_frac": 1.0,
+        "unique_problems_covered": 1420,
+        "labels_per_rollout": {
+          "min": 8,
+          "p10": 8.0,
+          "median": 32.0,
+          "mean": 64.0,
+          "p90": 128.0,
+          "max": 256
+        },
+        "teacher_nll": {
+          "mean": 0.6818,
+          "p10": 0.0,
+          "p50": 0.0021,
+          "p90": 2.1738
+        },
+        "relative_position": {
+          "mean": 0.2377,
+          "median": 0.183
+        },
+        "contiguity": {
+          "mean_runs_per_covered_rollout": 1.0,
+          "mean_run_length": 64.0,
+          "frac_runs_length_1": 0.0
+        },
+        "token_composition": {
+          "formatting_frac": 0.332,
+          "number_frac": 0.1309,
+          "last_10pct_final_region_frac": 0.0032
+        },
+        "optimizer_steps": 167,
+        "final_val_kd": 0.3503,
+        "final_val_top1_agree": 0.9039
+      },
+      "eval_gsm8k_audit": {
+        "acc": 0.7089,
+        "C_to_C": 748,
+        "C_to_I": 99,
+        "I_to_C": 187,
+        "I_to_I": 285,
+        "retention_of_base_correct": 0.8831,
+        "mean_tokens": 363.1,
+        "median_tokens": 313.0,
+        "p90_tokens": 547.6000000000001,
+        "truncated_count": 52,
+        "no_boxed_count": 50,
+        "repetition_loop_count": 2,
+        "among_C_to_I_regressions": {
+          "truncated": 10,
+          "no_boxed": 8,
+          "repetition_loops": 0
+        }
+      }
+    },
+    "kl_prop": {
+      "mask_audit": {
+        "total_supervised_labels": 128832,
+        "rollouts_with_labels": 2013,
+        "rollout_coverage_frac": 1.0,
+        "unique_problems_covered": 1420,
+        "labels_per_rollout": {
+          "min": 8,
+          "p10": 8.0,
+          "median": 32.0,
+          "mean": 64.0,
+          "p90": 128.0,
+          "max": 256
+        },
+        "teacher_nll": {
+          "mean": 0.8807,
+          "p10": 0.0,
+          "p50": 0.0129,
+          "p90": 2.8516
+        },
+        "relative_position": {
+          "mean": 0.2293,
+          "median": 0.1767
+        },
+        "contiguity": {
+          "mean_runs_per_covered_rollout": 1.0,
+          "mean_run_length": 64.0,
+          "frac_runs_length_1": 0.0
+        },
+        "token_composition": {
+          "formatting_frac": 0.3268,
+          "number_frac": 0.1227,
+          "last_10pct_final_region_frac": 0.0022
+        },
+        "optimizer_steps": 167,
+        "final_val_kd": 0.3525,
+        "final_val_top1_agree": 0.9024
+      },
+      "eval_gsm8k_audit": {
+        "acc": 0.7369,
+        "C_to_C": 763,
+        "C_to_I": 84,
+        "I_to_C": 209,
+        "I_to_I": 263,
+        "retention_of_base_correct": 0.9008,
+        "mean_tokens": 372.3,
+        "median_tokens": 319.0,
+        "p90_tokens": 595.4000000000001,
+        "truncated_count": 51,
+        "no_boxed_count": 47,
+        "repetition_loop_count": 1,
+        "among_C_to_I_regressions": {
+          "truncated": 11,
+          "no_boxed": 10,
+          "repetition_loops": 0
+        }
+      }
+    },
+    "heuristic_disagreement_persistence": {
+      "mask_audit": {
+        "total_supervised_labels": 128832,
+        "rollouts_with_labels": 2013,
+        "rollout_coverage_frac": 1.0,
+        "unique_problems_covered": 1420,
+        "labels_per_rollout": {
+          "min": 8,
+          "p10": 8.0,
+          "median": 32.0,
+          "mean": 64.0,
+          "p90": 128.0,
+          "max": 256
+        },
+        "teacher_nll": {
+          "mean": 0.8091,
+          "p10": 0.0,
+          "p50": 0.0072,
+          "p90": 2.6641
+        },
+        "relative_position": {
+          "mean": 0.2264,
+          "median": 0.1724
+        },
+        "contiguity": {
+          "mean_runs_per_covered_rollout": 1.0,
+          "mean_run_length": 64.0,
+          "frac_runs_length_1": 0.0
+        },
+        "token_composition": {
+          "formatting_frac": 0.3274,
+          "number_frac": 0.1248,
+          "last_10pct_final_region_frac": 0.0034
+        },
+        "optimizer_steps": 167,
+        "final_val_kd": 0.3532,
+        "final_val_top1_agree": 0.9023
+      },
+      "eval_gsm8k_audit": {
+        "acc": 0.7202,
+        "C_to_C": 758,
+        "C_to_I": 89,
+        "I_to_C": 192,
+        "I_to_I": 280,
+        "retention_of_base_correct": 0.8949,
+        "mean_tokens": 370.1,
+        "median_tokens": 314.0,
+        "p90_tokens": 586.0,
+        "truncated_count": 61,
+        "no_boxed_count": 64,
+        "repetition_loop_count": 2,
+        "among_C_to_I_regressions": {
+          "truncated": 12,
+          "no_boxed": 12,
+          "repetition_loops": 0
+        }
+      }
+    },
+    "cgd_learned_cf": {
+      "mask_audit": {
+        "total_supervised_labels": 128832,
+        "rollouts_with_labels": 2013,
+        "rollout_coverage_frac": 1.0,
+        "unique_problems_covered": 1420,
+        "labels_per_rollout": {
+          "min": 8,
+          "p10": 8.0,
+          "median": 32.0,
+          "mean": 64.0,
+          "p90": 128.0,
+          "max": 256
+        },
+        "teacher_nll": {
+          "mean": 0.681,
+          "p10": 0.0,
+          "p50": 0.0014,
+          "p90": 2.127
+        },
+        "relative_position": {
+          "mean": 0.2383,
+          "median": 0.1837
+        },
+        "contiguity": {
+          "mean_runs_per_covered_rollout": 1.0,
+          "mean_run_length": 64.0,
+          "frac_runs_length_1": 0.0
+        },
+        "token_composition": {
+          "formatting_frac": 0.3331,
+          "number_frac": 0.131,
+          "last_10pct_final_region_frac": 0.0054
+        },
+        "optimizer_steps": 167,
+        "final_val_kd": 0.3529,
+        "final_val_top1_agree": 0.9032
+      },
+      "eval_gsm8k_audit": {
+        "acc": 0.6922,
+        "C_to_C": 727,
+        "C_to_I": 120,
+        "I_to_C": 186,
+        "I_to_I": 286,
+        "retention_of_base_correct": 0.8583,
+        "mean_tokens": 370.7,
+        "median_tokens": 314.0,
+        "p90_tokens": 578.4000000000001,
+        "truncated_count": 61,
+        "no_boxed_count": 59,
+        "repetition_loop_count": 3,
+        "among_C_to_I_regressions": {
+          "truncated": 15,
+          "no_boxed": 15,
+          "repetition_loops": 1
+        }
+      }
+    },
+    "sparse_topkl": {
+      "mask_audit": {
+        "total_supervised_labels": 128832,
+        "rollouts_with_labels": 2013,
+        "rollout_coverage_frac": 1.0,
+        "unique_problems_covered": 1420,
+        "labels_per_rollout": {
+          "min": 15,
+          "p10": 33.20000000000002,
+          "median": 56.0,
+          "mean": 64.0,
+          "p90": 105.0,
+          "max": 235
+        },
+        "teacher_nll": {
+          "mean": 2.8403,
+          "p10": 0.7754,
+          "p50": 1.8301,
+          "p90": 6.1289
+        },
+        "relative_position": {
+          "mean": 0.4654,
+          "median": 0.4503
+        },
+        "contiguity": {
+          "mean_runs_per_covered_rollout": 43.84,
+          "mean_run_length": 1.43,
+          "frac_runs_length_1": 0.7228
+        },
+        "token_composition": {
+          "formatting_frac": 0.3056,
+          "number_frac": 0.0507,
+          "last_10pct_final_region_frac": 0.0721
+        },
+        "optimizer_steps": 167,
+        "final_val_kd": 0.4238,
+        "final_val_top1_agree": 0.8839
+      },
+      "eval_gsm8k_audit": {
+        "acc": 0.5262,
+        "C_to_C": 556,
+        "C_to_I": 291,
+        "I_to_C": 138,
+        "I_to_I": 334,
+        "retention_of_base_correct": 0.6564,
+        "mean_tokens": 496.3,
+        "median_tokens": 391.0,
+        "p90_tokens": 1024.0,
+        "truncated_count": 196,
+        "no_boxed_count": 144,
+        "repetition_loop_count": 28,
+        "among_C_to_I_regressions": {
+          "truncated": 74,
+          "no_boxed": 58,
+          "repetition_loops": 14
+        }
+      }
+    }
+  }
+}

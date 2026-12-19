@@ -1,0 +1,26 @@
+ExpID,Cycle,Model_Student_Teacher,Cohort_N,Seeds,Status,Primary_Finding,Artifact_Path
+E1A,v2,Qwen3-0.6B -> 8B,2013,3,VERIFIED,Span 256 vs 32 (+2.98 pp +/- 0.24 GSM8K),results/icml_v2/E10_replication/
+E2,v2,Qwen3-0.6B -> 8B,4747 pairs,1,VERIFIED,Consequence AUROC 0.529 (k=0) -> 0.797 (k=256),results/icml_v2/E2_consequence_horizon/
+E5,v2,Qwen3-0.6B -> 8B,2013,3,VERIFIED,Local Repair Paradox: sparse 54.51% vs kl_prop 71.72% (+17.21 pp),results/icml_v2/E10_replication/
+E14/E19,v2,Qwen3-0.6B -> 8B,512/299,3,VERIFIED,"Shared-prefix D_correct +13.09 pp, N_neutral +20.80 pp",results/icml_v2/E14_shared_prefix_execution/
+E20/E21,v2,Qwen3-0.6B -> 8B,2013,3 (21 models),VERIFIED,7-pt inverted-U: 0/64 71.01% -> 48/64 73.92% -> 64/64 69.04%,results/icml_v2/E21_upper_coverage/e21_full_7pt_3seed_verified_stats.json
+E22,v2,Qwen3-0.6B -> 8B,2013,3,VERIFIED,aligned_parent 73.69% vs aligned_teacher 73.06% (+0.63 pp); MATH jump failed rep,results/icml_v2/E22_selection_vs_target/e22_3seed_verified_stats.json
+E24+PCGrad,v2,Qwen3-0.6B -> 8B,2013,3/2,VERIFIED,Universal 28-layer conflict (-0.564 vs -0.408); PCGrad null (-0.61 pp at 1.97x),results/icml_v2/E24_gradient_conflict/e24_3seed_verified_stats.json
+E25_1.7B,v2,Qwen3-1.7B -> 8B,1073,3,VERIFIED,"Seed-0 reversal failed rep (-0.25 pp [-1.09,+0.56]); 48.6% aligned at 0/64",results/icml_v2/E25_generalization/e25_q17b_3seed_verified_stats.json
+C024,v3,Qwen3-0.6B -> 8B,587,2,VERIFIED,"Prefix continuity D-E prop-sparse = +17.80 pp [+13.54,+21.98]",results/icml_v3/C024_prefix_continuity/w3_56_prefix_s0/c024_verified_stats.json
+C025,v3,Qwen3-0.6B -> 8B,2013,3,VERIFIED,"Pure spacing REJECTED: spread-cluster = +0.23 pp [-0.83,+1.29]",results/icml_v3/C025_spacing/
+C026,v3,Qwen3-0.6B -> 8B,1950,3 (20 models),VERIFIED,"Min corrective: s8-s0 = +3.18 pp [+1.59,+4.68]; dR=+8.76 vs dK=+0.08",results/icml_v3/C026_min_corrective/c026_3seed_verified_stats.json
+C027,v3,Qwen3-0.6B -> 8B,1240 eval,18 models,VERIFIED,"Untouched suite: GSM-Sym inverted-U (+3.40/-6.20), kl_prop-sparse +20.27",results/icml_v3/C027_untouched_generalization/c027_eval/c027_verified_stats.json
+C028,v3,Qwen3-0.6B/1.7B,2013/1073,3 (15 models),VERIFIED,0.6B notch = 74.27% +/- 0.12% (+1.44 pp vs retain); swap null,results/icml_v3/C028_moderate_band/c028_3seed_verified_stats.json
+C029/C037,v3/v4,Qwen3-0.6B -> 8B,1557 eval,3 (12 models),VERIFIED,"Exact 4096 nested decode (0 drift): s8-s0 +3.08, notch-retain +1.26",results/icml_v4/C037_long_decode/c037_verified_stats.json
+C030,v3,Qwen3-0.6B -> 8B,88 ckpts,CPU,VERIFIED,"Global -val_kd rho=+0.8765, within-run top-1 hit 27.8% (regret 0.66 pp)",results/icml_v3/C030_validation_mismatch/c030_validation_mismatch.json
+C033,v3,Qwen3-0.6B -> 8B,Clean Split-A,1,VERIFIED,Clean E23 discordant paired = 75.59% vs parent 76.04% (honest null),results/icml_v3/C033_clean_e23/c033_s0/c033_verified_stats.json
+C036/C046Re,v4/v5,Qwen3-0.6B -> 8B,1642 dedup,28 models,VERIFIED,"Equal-wt macro P1 +1.51[-1.18,+4.15], P2 +1.73[-0.59,+3.98], E5 +7.04[+4.67,+9.41]",results/icml_v5/C046_fresh_external/c046_c036_reanalysis.json
+C038,v4,Qwen3-1.7B -> 8B,1073,3,VERIFIED,"1.7B notch 86.02% vs retain 85.62% (+0.40 pp [-0.53,+1.34])",results/icml_v4/C038_q17b_notch/q17b_notch_3s/c038_verified_stats.json
+C043,v5,Llama-3.2-1B -> 3B,464,3 (15 models),VERIFIED,"CROSS-FAMILY CONFIRMED: GSM s8-s0 +2.35 pp (D=+5.73), s8-r8 +2.75; notch-ret -0.30 null",results/icml_v5/C043_llama/c043_verified_stats.json
+C044,v5,Qwen3-0.6B -> 8B,2013,3 (24 models),VERIFIED,"Published selectors (DIAL 72.38%, TIP 71.8%, Ent 72.48%, Margin 69.8%) + aligned coverage generality",results/icml_v5/C044_selectors/c044_verified_stats.json
+C045,v5,Qwen3-0.6B -> 8B,1424,3 (12 models),VERIFIED,"2x2 Factorial plateau null: ME_S=-0.16, ME_A=-0.32, SxA=+0.08",results/icml_v5/C045_factorial/c045_verified_stats.json
+C046_Fresh,v5,Qwen3-0.6B -> 8B,1184 off-test,19 models,VERIFIED,"Official-test macro E5 +5.44, P1 -0.79, P2 -0.32; Prospective I=+12.14 Indep / +25.86 GSM-Hard",results/icml_v5/C046_fresh_external/c046_fresh_official_verified_stats.json
+C047,v5,All suites,CPU,10k boot,VERIFIED,"Identity err=1.1e-16; I=+18.34 GSM8K, +16.26 MATH, +14.45 C036-Ind, +17.09 GSM-Plus (3/3 pos)",results/icml_v5/C047_theory/c047_verified_theory.json
+C048,v5,Qwen3-0.6B -> 8B,1950/2013,3 (9 models),VERIFIED,Timing: late_s8 beats early_s8 by +2.78 pp & s0 by +3.97 pp; Target: notch_soft beats onehot by +1.26 pp,results/icml_v5/C048_timing_target/c048_verified_stats.json
+C049,v5,C024/C026/C028,60/240,CPU,VERIFIED,14/14 parser tests pass (10!=1); non-circular 60-item rubric + Parth human kit; discordant suspects 6/240 (2.5%),results/icml_v5/C049_audit/c049_audit_summary.json

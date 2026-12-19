@@ -1,0 +1,13 @@
+{
+  "python": "3.13.16",
+  "platform": "Linux-6.18.55+-x86_64-with-glibc2.39",
+  "torch": "2.14.0+cu130",
+  "transformers": "5.20.2",
+  "vllm": "0.35.0",
+  "cuda": "13.0",
+  "gpu_count": 2,
+  "gpus": [
+    "Tesla T4",
+    "Tesla T4"
+  ]
+}

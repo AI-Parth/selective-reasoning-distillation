@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="340" viewBox="0 0 580 340">
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#111;} .t{font-size:13px;font-weight:bold;} .ax{font-size:11px;} .tk{font-size:10px;fill:#333;} .lg{font-size:10px;}</style>
+<rect width="580" height="340" fill="#ffffff"/>
+<text x="290.0" y="22" text-anchor="middle" class="t">Fig 6: Spatial Spacing Null (C025) vs. Composition Effects (C026)</text>
+<line x1="334.3" y1="38" x2="334.3" y2="292" stroke="#444" stroke-dasharray="4,3" stroke-width="1.2"/>
+<line x1="205" y1="292" x2="556" y2="292" stroke="#222" stroke-width="1.2"/>
+<text x="205.0" y="308" text-anchor="middle" class="tk">-3.5</text>
+<text x="292.8" y="308" text-anchor="middle" class="tk">-1.1</text>
+<text x="380.5" y="308" text-anchor="middle" class="tk">+1.2</text>
+<text x="468.2" y="308" text-anchor="middle" class="tk">+3.6</text>
+<text x="556.0" y="308" text-anchor="middle" class="tk">+6.0</text>
+<text x="380.5" y="330" text-anchor="middle" class="ax">Paired Difference (pp, 3-Seed 95% CI)</text>
+<text x="197" y="77.3" text-anchor="end" class="tk">C025 spread − cluster (GSM8K)</text>
+<line x1="303.6" y1="74.3" x2="382.0" y2="74.3" stroke="#666666" stroke-width="2.2"/>
+<circle cx="342.8" cy="74.3" r="4.5" fill="#666666"/>
+<text x="388.0" y="77.3" class="tk">+0.23</text>
+<text x="197" y="113.6" text-anchor="end" class="tk">C025 spread − cluster (MATH)</text>
+<line x1="230.9" y1="110.6" x2="437.8" y2="110.6" stroke="#666666" stroke-width="2.2"/>
+<circle cx="334.3" cy="110.6" r="4.5" fill="#666666"/>
+<text x="443.8" y="113.6" class="tk">+0.00</text>
+<text x="197" y="149.9" text-anchor="end" class="tk">C026 strong_4 − strong_0 (GSM8K)</text>
+<line x1="370.5" y1="146.9" x2="478.0" y2="146.9" stroke="#56B4E9" stroke-width="2.2"/>
+<circle cx="424.1" cy="146.9" r="4.5" fill="#56B4E9"/>
+<text x="484.0" y="149.9" class="tk">+2.43</text>
+<text x="197" y="186.1" text-anchor="end" class="tk">C026 strong_8 − strong_0 (GSM8K)</text>
+<line x1="393.1" y1="183.1" x2="507.2" y2="183.1" stroke="#0072B2" stroke-width="2.2"/>
+<circle cx="451.8" cy="183.1" r="4.5" fill="#0072B2"/>
+<text x="513.2" y="186.1" class="tk">+3.18</text>
+<text x="197" y="222.4" text-anchor="end" class="tk">C026 strong_8 − rand_8 (GSM8K)</text>
+<line x1="353.9" y1="219.4" x2="467.7" y2="219.4" stroke="#009E73" stroke-width="2.2"/>
+<circle cx="410.8" cy="219.4" r="4.5" fill="#009E73"/>
+<text x="473.7" y="222.4" class="tk">+2.07</text>
+<text x="197" y="258.7" text-anchor="end" class="tk">C026 strong_8 − mod_8 (GSM8K)</text>
+<line x1="341.0" y1="255.7" x2="448.1" y2="255.7" stroke="#E69F00" stroke-width="2.2"/>
+<circle cx="394.9" cy="255.7" r="4.5" fill="#E69F00"/>
+<text x="454.1" y="258.7" class="tk">+1.64</text>
+</svg>

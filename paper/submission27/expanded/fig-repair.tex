@@ -1,0 +1,21 @@
+\begin{tikzpicture}[x=1pt,y=1pt,font=\footnotesize,text=ink]
+\foreach \v in {0,5,10,15,20}{
+ \draw[grid] (29,\v*4)--(231,\v*4);
+ \node[anchor=east] at (25,\v*4) {\v};}
+\draw[ink] (29,0)--(231,0);
+\node[rotate=90] at (3,40) {Change (pp)};
+\foreach \a/\b/\delta in {53/76/10.81,120/143/8.76,187/210/4.53}{
+ \fill[sea] (\a-9,0) rectangle (\a+9,\delta*4);
+ \node[sea,above] at (\a,\delta*4) {\delta};}
+\foreach \a/\delta in {76/20.78,143/0.08,210/-1.19}{
+ \fill[rust] (\a-9,0) rectangle (\a+9,\delta*4);}
+\node[rust,above] at (76,83) {20.78};
+\node[rust,above] at (143,0.5) {0.08};
+\node[rust,below] at (210,-5) {$-1.19$};
+\foreach \a/\b/\c in {64.5/Spans/Qwen,131.5/Eight strong/Qwen,198.5/Eight strong/Llama}{
+\node[align=center] at (\a,-30) {\b\\\c};}
+\fill[sea] (53,102) rectangle (61,110);
+\node[right] at (63,106){Repair};
+\fill[rust] (132,102) rectangle (140,110);
+\node[right] at (142,106){Retention};
+\end{tikzpicture}

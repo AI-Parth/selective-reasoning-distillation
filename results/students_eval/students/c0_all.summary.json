@@ -1,0 +1,20 @@
+{
+  "model": "c0_all",
+  "path": "/kaggle/tmp/merged/c0_all",
+  "mode": "full",
+  "gen_s": 698.8,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.7506,
+      "mean_tokens": 336.3,
+      "truncated": 37
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.7353,
+      "mean_tokens": 495.9,
+      "truncated": 38
+    }
+  }
+}

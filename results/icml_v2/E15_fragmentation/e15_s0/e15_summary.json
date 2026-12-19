@@ -1,0 +1,87 @@
+{
+  "experiment_id": "E15_fragmentation_factorial",
+  "seed": 0,
+  "wall_s": 4167.5,
+  "runs": [
+    {
+      "name": "e15_random_isolated_s0",
+      "arm": "random_isolated",
+      "total_s": 1747.9,
+      "tokens": 128832,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7339,
+          "mean_tokens": 357.0,
+          "truncated": 46
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.6765,
+          "mean_tokens": 515.1,
+          "truncated": 42
+        }
+      }
+    },
+    {
+      "name": "e15_random_contiguous_s0",
+      "arm": "random_contiguous",
+      "total_s": 1788.5,
+      "tokens": 128832,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7293,
+          "mean_tokens": 365.5,
+          "truncated": 52
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.7143,
+          "mean_tokens": 521.6,
+          "truncated": 42
+        }
+      }
+    },
+    {
+      "name": "e15_highnll_isolated_s0",
+      "arm": "highnll_isolated",
+      "total_s": 1752.1,
+      "tokens": 128832,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.743,
+          "mean_tokens": 367.5,
+          "truncated": 56
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.6807,
+          "mean_tokens": 539.9,
+          "truncated": 53
+        }
+      }
+    },
+    {
+      "name": "e15_highnll_contiguous_s0",
+      "arm": "highnll_contiguous",
+      "total_s": 1822.6,
+      "tokens": 128832,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7271,
+          "mean_tokens": 379.3,
+          "truncated": 65
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.7017,
+          "mean_tokens": 535.2,
+          "truncated": 49
+        }
+      }
+    }
+  ]
+}

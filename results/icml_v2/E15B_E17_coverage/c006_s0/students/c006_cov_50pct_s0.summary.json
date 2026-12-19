@@ -1,0 +1,18 @@
+{
+  "model": "c006_cov_50pct_s0",
+  "gen_s": 793.1,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.7437,
+      "mean_tokens": 385.0,
+      "truncated": 71
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.7017,
+      "mean_tokens": 541.2,
+      "truncated": 43
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "model": "e5_cgd_learned_cf_s2",
+  "gen_s": 704.1,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.7005,
+      "mean_tokens": 360.6,
+      "truncated": 54
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.7101,
+      "mean_tokens": 513.9,
+      "truncated": 37
+    }
+  }
+}

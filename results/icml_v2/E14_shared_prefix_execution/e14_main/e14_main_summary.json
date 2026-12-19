@@ -1,0 +1,373 @@
+{
+  "experiment_id": "E14_shared_prefix_execution",
+  "mode": "main",
+  "wall_s": 6753.0,
+  "manifest": {
+    "mode": "main",
+    "e2_split_b_total_eligible": 588,
+    "e2_split_b_selected": 524,
+    "e2_split_b_zero_split_a_overlap_verified": true,
+    "gsm8k_test_total_eligible": 1163,
+    "gsm8k_test_selected": 512,
+    "gsm8k_test_exclusions": {
+      "val_not_found_in_clean_line": 21,
+      "non_positive_int_intermediate": 31,
+      "intermediate_equals_gold": 21,
+      "fewer_than_2_verified_steps": 83
+    },
+    "e2_problem_ids_sha256": "fa60984873e3bd531b89cbf9696c9d53e8083a905dc6545a8f3feca8b666bb4c",
+    "gsm_problem_ids_sha256": "f9aa2dee6f889f4dc5601646380c7dfda2670ae4bb310a3428bfc9190a440842"
+  },
+  "runs": [
+    {
+      "model": "base_06b",
+      "gen_s": 781.7,
+      "conditions": {
+        "e2_split_b::A_free": {
+          "n": 524,
+          "acc": 0.0172,
+          "mean_suffix_tok": 296.3,
+          "truncated": 10,
+          "local_agree_teacher": 0.0019,
+          "local_agree_student": 0.9924
+        },
+        "e2_split_b::B_student": {
+          "n": 524,
+          "acc": 0.0191,
+          "mean_suffix_tok": 295.7,
+          "truncated": 10
+        },
+        "e2_split_b::C_teacher": {
+          "n": 524,
+          "acc": 0.2405,
+          "mean_suffix_tok": 286.8,
+          "truncated": 3
+        },
+        "e2_split_b::N_neutral": {
+          "n": 524,
+          "acc": 0.9313,
+          "mean_suffix_tok": 218.6,
+          "truncated": 0
+        },
+        "gsm8k_test_verified::A_free": {
+          "n": 512,
+          "acc": 0.6191,
+          "mean_suffix_tok": 267.1,
+          "truncated": 2
+        },
+        "gsm8k_test_verified::D_correct_step": {
+          "n": 512,
+          "acc": 0.6289,
+          "mean_suffix_tok": 76.1,
+          "truncated": 0
+        },
+        "gsm8k_test_verified::E_incorrect_step": {
+          "n": 512,
+          "acc": 0.0566,
+          "mean_suffix_tok": 79.1,
+          "truncated": 0
+        }
+      }
+    },
+    {
+      "model": "c0_all",
+      "gen_s": 1242.0,
+      "conditions": {
+        "e2_split_b::A_free": {
+          "n": 524,
+          "acc": 0.4561,
+          "mean_suffix_tok": 394.7,
+          "truncated": 31,
+          "local_agree_teacher": 0.5439,
+          "local_agree_student": 0.3435
+        },
+        "e2_split_b::B_student": {
+          "n": 524,
+          "acc": 0.4504,
+          "mean_suffix_tok": 390.6,
+          "truncated": 25
+        },
+        "e2_split_b::C_teacher": {
+          "n": 524,
+          "acc": 0.4695,
+          "mean_suffix_tok": 398.5,
+          "truncated": 29
+        },
+        "e2_split_b::N_neutral": {
+          "n": 524,
+          "acc": 0.9408,
+          "mean_suffix_tok": 260.5,
+          "truncated": 1
+        },
+        "gsm8k_test_verified::A_free": {
+          "n": 512,
+          "acc": 0.7305,
+          "mean_suffix_tok": 336.0,
+          "truncated": 11
+        },
+        "gsm8k_test_verified::D_correct_step": {
+          "n": 512,
+          "acc": 0.7422,
+          "mean_suffix_tok": 138.2,
+          "truncated": 5
+        },
+        "gsm8k_test_verified::E_incorrect_step": {
+          "n": 512,
+          "acc": 0.209,
+          "mean_suffix_tok": 161.7,
+          "truncated": 8
+        }
+      }
+    },
+    {
+      "model": "e5_fixed_64_s0",
+      "gen_s": 1255.6,
+      "conditions": {
+        "e2_split_b::A_free": {
+          "n": 524,
+          "acc": 0.4332,
+          "mean_suffix_tok": 420.1,
+          "truncated": 36,
+          "local_agree_teacher": 0.5248,
+          "local_agree_student": 0.3607
+        },
+        "e2_split_b::B_student": {
+          "n": 524,
+          "acc": 0.4084,
+          "mean_suffix_tok": 414.7,
+          "truncated": 30
+        },
+        "e2_split_b::C_teacher": {
+          "n": 524,
+          "acc": 0.4389,
+          "mean_suffix_tok": 409.7,
+          "truncated": 30
+        },
+        "e2_split_b::N_neutral": {
+          "n": 524,
+          "acc": 0.9218,
+          "mean_suffix_tok": 273.6,
+          "truncated": 4
+        },
+        "gsm8k_test_verified::A_free": {
+          "n": 512,
+          "acc": 0.6758,
+          "mean_suffix_tok": 354.3,
+          "truncated": 15
+        },
+        "gsm8k_test_verified::D_correct_step": {
+          "n": 512,
+          "acc": 0.7188,
+          "mean_suffix_tok": 144.5,
+          "truncated": 9
+        },
+        "gsm8k_test_verified::E_incorrect_step": {
+          "n": 512,
+          "acc": 0.207,
+          "mean_suffix_tok": 163.2,
+          "truncated": 10
+        }
+      }
+    },
+    {
+      "model": "e5_sparse_topkl_s0",
+      "gen_s": 2434.1,
+      "conditions": {
+        "e2_split_b::A_free": {
+          "n": 524,
+          "acc": 0.3282,
+          "mean_suffix_tok": 601.6,
+          "truncated": 131,
+          "local_agree_teacher": 0.5382,
+          "local_agree_student": 0.3149
+        },
+        "e2_split_b::B_student": {
+          "n": 524,
+          "acc": 0.3149,
+          "mean_suffix_tok": 589.0,
+          "truncated": 115
+        },
+        "e2_split_b::C_teacher": {
+          "n": 524,
+          "acc": 0.3111,
+          "mean_suffix_tok": 582.1,
+          "truncated": 110
+        },
+        "e2_split_b::N_neutral": {
+          "n": 524,
+          "acc": 0.6966,
+          "mean_suffix_tok": 390.1,
+          "truncated": 40
+        },
+        "gsm8k_test_verified::A_free": {
+          "n": 512,
+          "acc": 0.5156,
+          "mean_suffix_tok": 501.7,
+          "truncated": 75
+        },
+        "gsm8k_test_verified::D_correct_step": {
+          "n": 512,
+          "acc": 0.582,
+          "mean_suffix_tok": 254.1,
+          "truncated": 37
+        },
+        "gsm8k_test_verified::E_incorrect_step": {
+          "n": 512,
+          "acc": 0.25,
+          "mean_suffix_tok": 312.5,
+          "truncated": 58
+        }
+      }
+    },
+    {
+      "model": "e5_kl_prop_s0",
+      "gen_s": 1366.2,
+      "conditions": {
+        "e2_split_b::A_free": {
+          "n": 524,
+          "acc": 0.4523,
+          "mean_suffix_tok": 441.5,
+          "truncated": 44,
+          "local_agree_teacher": 0.5172,
+          "local_agree_student": 0.3683
+        },
+        "e2_split_b::B_student": {
+          "n": 524,
+          "acc": 0.4332,
+          "mean_suffix_tok": 444.6,
+          "truncated": 41
+        },
+        "e2_split_b::C_teacher": {
+          "n": 524,
+          "acc": 0.4447,
+          "mean_suffix_tok": 436.6,
+          "truncated": 39
+        },
+        "e2_split_b::N_neutral": {
+          "n": 524,
+          "acc": 0.9046,
+          "mean_suffix_tok": 281.5,
+          "truncated": 5
+        },
+        "gsm8k_test_verified::A_free": {
+          "n": 512,
+          "acc": 0.6816,
+          "mean_suffix_tok": 378.1,
+          "truncated": 22
+        },
+        "gsm8k_test_verified::D_correct_step": {
+          "n": 512,
+          "acc": 0.7129,
+          "mean_suffix_tok": 155.3,
+          "truncated": 12
+        },
+        "gsm8k_test_verified::E_incorrect_step": {
+          "n": 512,
+          "acc": 0.2109,
+          "mean_suffix_tok": 170.5,
+          "truncated": 9
+        }
+      }
+    },
+    {
+      "model": "e1a_error_32_s0",
+      "gen_s": 1090.2,
+      "conditions": {
+        "e2_split_b::A_free": {
+          "n": 524,
+          "acc": 0.4427,
+          "mean_suffix_tok": 366.9,
+          "truncated": 11,
+          "local_agree_teacher": 0.5153,
+          "local_agree_student": 0.3531
+        },
+        "e2_split_b::B_student": {
+          "n": 524,
+          "acc": 0.395,
+          "mean_suffix_tok": 366.8,
+          "truncated": 15
+        },
+        "e2_split_b::C_teacher": {
+          "n": 524,
+          "acc": 0.4294,
+          "mean_suffix_tok": 372.2,
+          "truncated": 17
+        },
+        "e2_split_b::N_neutral": {
+          "n": 524,
+          "acc": 0.9141,
+          "mean_suffix_tok": 266.5,
+          "truncated": 2
+        },
+        "gsm8k_test_verified::A_free": {
+          "n": 512,
+          "acc": 0.6523,
+          "mean_suffix_tok": 330.2,
+          "truncated": 6
+        },
+        "gsm8k_test_verified::D_correct_step": {
+          "n": 512,
+          "acc": 0.6973,
+          "mean_suffix_tok": 110.0,
+          "truncated": 2
+        },
+        "gsm8k_test_verified::E_incorrect_step": {
+          "n": 512,
+          "acc": 0.1289,
+          "mean_suffix_tok": 117.2,
+          "truncated": 2
+        }
+      }
+    },
+    {
+      "model": "e1a_error_256_s0",
+      "gen_s": 1204.6,
+      "conditions": {
+        "e2_split_b::A_free": {
+          "n": 524,
+          "acc": 0.4542,
+          "mean_suffix_tok": 407.3,
+          "truncated": 32,
+          "local_agree_teacher": 0.5153,
+          "local_agree_student": 0.3664
+        },
+        "e2_split_b::B_student": {
+          "n": 524,
+          "acc": 0.4485,
+          "mean_suffix_tok": 408.3,
+          "truncated": 31
+        },
+        "e2_split_b::C_teacher": {
+          "n": 524,
+          "acc": 0.4733,
+          "mean_suffix_tok": 401.5,
+          "truncated": 22
+        },
+        "e2_split_b::N_neutral": {
+          "n": 524,
+          "acc": 0.9351,
+          "mean_suffix_tok": 268.7,
+          "truncated": 2
+        },
+        "gsm8k_test_verified::A_free": {
+          "n": 512,
+          "acc": 0.6973,
+          "mean_suffix_tok": 354.5,
+          "truncated": 16
+        },
+        "gsm8k_test_verified::D_correct_step": {
+          "n": 512,
+          "acc": 0.7441,
+          "mean_suffix_tok": 134.4,
+          "truncated": 4
+        },
+        "gsm8k_test_verified::E_incorrect_step": {
+          "n": 512,
+          "acc": 0.1953,
+          "mean_suffix_tok": 156.9,
+          "truncated": 11
+        }
+      }
+    }
+  ]
+}

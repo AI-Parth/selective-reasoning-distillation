@@ -1,0 +1,18 @@
+{
+  "model": "e11_max_divergence_w32_s0",
+  "gen_s": 804.8,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.7043,
+      "mean_tokens": 388.7,
+      "truncated": 63
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.6849,
+      "mean_tokens": 531.9,
+      "truncated": 46
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "name": "wave59_swap_s0",
+  "arm": "swap",
+  "model": "Qwen/Qwen3-1.7B",
+  "seed": 0,
+  "n_train_items": 1073,
+  "shortages": 0,
+  "mask_sha256": "7bded05afe07a619af3726b5bb000f4f3ed85821005be34078bac1aca777bb03",
+  "n_supervised_tokens": 68672,
+  "steps": 155,
+  "train_s": 1099.4
+}

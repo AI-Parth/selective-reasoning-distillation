@@ -1,0 +1,12 @@
+{
+  "name": "wave59_retain_s1",
+  "arm": "retain",
+  "model": "Qwen/Qwen3-1.7B",
+  "seed": 1,
+  "n_train_items": 1073,
+  "shortages": 0,
+  "mask_sha256": "009bbc95496d08bd06e415734ca7a08e6a954aec01eaa520928f44b4a383ac6d",
+  "n_supervised_tokens": 68672,
+  "steps": 155,
+  "train_s": 966.6
+}

@@ -1,0 +1,31 @@
+\section{What Does the Student Preserve?}
+\label{sec:mech}
+\subsection{Continuing from the same calculation}
+A student might retain answers because it can still generate a useful first step, or because it can continue from that step. We test the second possibility by supplying identical intermediate text to both adapters. We use 587 multi-step GSM8K problems and the two replication seeds of \spanpol{} and \glob{}. Each prompt ends with a correct calculation, the same calculation with an incorrect result, or the preceding context with that calculation omitted. We also rewrite a correct result $n$ as $(n-1)+1$.
+
+\begin{table}[t]
+\centering
+\caption{Final accuracy (\%) given the same prefix. The last column is the paired difference in points. Each model sees all four versions of each question.}
+\label{tab:states}
+\small
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Last calculation & \spanpol & \glob & Difference\\
+\midrule
+Correct &73.59&60.56&13.03\\
+Incorrect &20.61&25.38&$-4.77$\\
+Omitted &71.04&55.11&15.93\\
+Equivalent expression &47.87&46.34&1.53\\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The span advantage persists when we provide a correct step (Table~\ref{tab:states}). But interpreting the 17.80-point difference between the correct and incorrect contrasts as better use of correct evidence would be misleading. Relative to omission, a correct step helps \spanpol{} by 2.55 points and \glob{} by 5.45. The interaction is $-2.90$ [$-6.98$, 1.11]. The larger difference appears under corruption, where \spanpol{} loses 50.43 points relative to omission and \glob{} loses 29.73. Both models also struggle with an equivalent expression. These results suggest sensitivity to the representation and reliability of supplied computations. They do not distinguish copying from recomputation.
+
+\subsection{Do conflicting gradients explain the losses?}
+We measure how a correction update would affect a preservation loss locally. Let $g_c$ be the gradient on high-surprise positions of failed solutions and $g_p$ the gradient on aligned positions of successful solutions, targeting the frozen parent. For a small step of size $\eta$ along $-g_c$, the first-order change in preservation loss is $-\eta g_p^\top g_c$. A negative inner product predicts an increase for this hypothetical step. The actual optimizer also uses momentum, preconditioning and multiple objectives.
+
+At the final checkpoint the mean cosine is $-0.564$ with zero reserved positions and $-0.408$ with 32. Both are negative in every layer across all three seeds. However, using aligned positions on failed solutions instead yields $-0.668$ and $-0.681$. The apparent relief depends on which behavior the probe measures.
+
+To test whether removing the opposing component helps, we apply a one-sided variant of gradient projection \citep{pcgrad} to the 32-slot policy. The intervention activates on 162 of 167 updates in each of two runs. It changes GSM8K accuracy by $-0.61$ [$-2.16$, 0.99] and nearly doubles training time. Thus the geometry of the probes motivates a diagnostic, but the intervention supplies no clear reason to prefer projection. Appendices~\ref{app:geometry}--\ref{app:chains} give trajectories, timing and controls.
+

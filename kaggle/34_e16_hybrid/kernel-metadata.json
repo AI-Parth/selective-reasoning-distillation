@@ -1,0 +1,18 @@
+{
+  "id": "parthasati/small-model-e16-hybrid",
+  "title": "small-model-e16-hybrid",
+  "code_file": "e16_hybrid.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "parthasati/small-model-rollouts",
+    "parthasati/small-model-students"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

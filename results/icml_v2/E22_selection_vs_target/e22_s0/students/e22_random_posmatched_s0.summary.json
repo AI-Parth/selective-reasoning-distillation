@@ -1,0 +1,18 @@
+{
+  "model": "e22_random_posmatched_s0",
+  "gen_s": 772.7,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.7377,
+      "mean_tokens": 381.4,
+      "truncated": 71
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.6597,
+      "mean_tokens": 547.9,
+      "truncated": 49
+    }
+  }
+}

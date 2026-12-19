@@ -1,0 +1,32 @@
+{
+  "campaign": "ICML_v6_C051_C056",
+  "created_ist": "2026-12-18T20:06:00+05:30",
+  "updated_ist": "2026-12-19T13:58:00+05:30",
+  "summary_totals": {
+    "estimated_session_h": 24.2,
+    "measured_session_h": 41.44,
+    "measured_t4_h": 82.93,
+    "total_prediction_jsonl_files": 90,
+    "paid_compute_usd": 0.0
+  },
+  "live_quota_snapshot_2026_12_19_1009_ist": {
+    "next_reset_utc": "2026-12-26T00:00:00Z",
+    "parthasati": {"gpu_left_h": 21.0, "isPayToScaleEnabled": true},
+    "pd0706": {"gpu_left_h": 6.0, "isPayToScaleEnabled": false},
+    "parthasati12": {"gpu_left_h": 6.0, "isPayToScaleEnabled": false},
+    "aryad07": {"gpu_left_h": 6.0, "isPayToScaleEnabled": false},
+    "riyaas06": {"gpu_left_h": 5.59, "isPayToScaleEnabled": false}
+  },
+  "measured_runs": [
+    {"exp_id": "C051_s012_core", "kernel": "aryad07/small-model-c051-deconfound-s012", "version": 1, "status": "VERIFIED", "wall_s": 13286.9, "session_h": 3.69, "t4_h": 7.38, "n_models": 12},
+    {"exp_id": "C051_s34_span_ext", "kernel": "aryad07/small-model-c051-deconfound-s34-span", "version": 1, "status": "VERIFIED", "wall_s": 11706.6, "session_h": 3.25, "t4_h": 6.50, "n_models": 11},
+    {"exp_id": "C052_arch1", "kernel": "aryad07/small-model-c052-archive1-s101", "version": 1, "status": "VERIFIED", "wall_s": 8836.5, "session_h": 2.45, "t4_h": 4.91, "n_models": 6},
+    {"exp_id": "C052_arch2", "kernel": "riyaas06/small-model-c052-archive2-s202", "version": 1, "status": "VERIFIED", "wall_s": 8537.3, "session_h": 2.37, "t4_h": 4.74, "n_models": 6},
+    {"exp_id": "C052_arch3", "kernel": "riyaas06/small-model-c052-archive3-s303", "version": 1, "status": "VERIFIED", "wall_s": 9160.6, "session_h": 2.54, "t4_h": 5.09, "n_models": 6},
+    {"exp_id": "C052_rand_lora_ctrl", "kernel": "riyaas06/small-model-c052-rand-lora-ctrl", "version": 1, "status": "VERIFIED", "wall_s": 1480.6, "session_h": 0.41, "t4_h": 0.82, "n_models": 3},
+    {"exp_id": "C054_two_round_3s", "kernel": "aryad07/small-model-c054-two-round", "version": 1, "status": "VERIFIED", "wall_s": 34031.0, "session_h": 9.45, "t4_h": 18.91, "n_models": 12},
+    {"exp_id": "C055_thinking_pilot", "kernel": "riyaas06/small-model-c055-thinking-mode", "version": 1, "status": "VERIFIED_1SEED_PILOT_12H_WALL", "wall_s": 40081.5, "session_h": 11.13, "t4_h": 22.27, "n_models": 3},
+    {"exp_id": "C056_external_v1_base", "kernel": "riyaas06/small-model-c056-external-eval", "version": 1, "status": "SUPERSEDED_BY_V2", "wall_s": 1089.6, "session_h": 0.30, "t4_h": 0.61, "n_models": 1},
+    {"exp_id": "C056_external_v2_31m", "kernel": "riyaas06/small-model-c056-external-eval", "version": 2, "status": "VERIFIED", "wall_s": 21065.3, "session_h": 5.85, "t4_h": 11.70, "n_models": 31}
+  ]
+}

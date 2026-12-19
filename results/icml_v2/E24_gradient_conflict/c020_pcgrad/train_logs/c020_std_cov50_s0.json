@@ -1,0 +1,11 @@
+{
+  "name": "c020_std_cov50_s0",
+  "mode": "std_cov50",
+  "seed": 0,
+  "mask_sha256": "35aa8b8e135be609",
+  "steps": 167,
+  "train_s": 916.3,
+  "n_conflicts_projected": 0,
+  "conflict_rate": null,
+  "mean_train_batch_cos": null
+}

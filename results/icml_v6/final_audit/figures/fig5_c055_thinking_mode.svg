@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="380" viewBox="0 0 960 380">
+  <title>C055 Thinking Mode Generalization</title>
+  <style>
+    text { font-family: "Segoe UI", Arial, Helvetica, sans-serif; fill: #0F172A; }
+    .title { font-size: 16px; font-weight: 700; }
+    .sub { font-size: 12px; fill: #64748B; }
+    .panel { font-size: 13px; font-weight: 700; }
+    .axis { font-size: 11px; fill: #475569; }
+    .val { font-size: 10.5px; font-weight: 600; }
+    .ann { font-size: 10px; }
+  </style>
+  <rect width="960" height="380" fill="#FFFFFF"/>
+  <text x="24" y="28" class="title">C055: Single-Axis Generalization to Qwen3-0.6B → 8B Thinking Mode (enable_thinking=True, 3 Seeds)</text>
+  <text x="24" y="46" class="sub">GSM8K Strong8 − Random8 = -4.47 pp [-6.82, -2.05] (p=0.00037), D = +5.48 pp. Max eval cap = 2,048 tokens.</text>
+  <text x="70" y="70" class="panel">(a) Thinking-Mode GSM8K Accuracy (n=1,319)</text>
+  <rect x="115" y="115.9" width="70" height="189.1" fill="#475569" rx="3"/>
+  <text x="150" y="109.9" text-anchor="middle" class="val">65.58%</text>
+  <text x="150" y="321" text-anchor="middle" class="axis">Think Base</text>
+  <rect x="230" y="269.1" width="70" height="35.9" fill="#1B365D" rx="3"/>
+  <text x="265" y="263.1" text-anchor="middle" class="val">31.39%</text>
+  <text x="265" y="321" text-anchor="middle" class="axis">Strong8 (3s)</text>
+  <rect x="345" y="249.1" width="70" height="55.9" fill="#D97706" rx="3"/>
+  <text x="380" y="243.1" text-anchor="middle" class="val">35.86%</text>
+  <text x="380" y="321" text-anchor="middle" class="axis">Random8 (3s)</text>
+  <line x1="70" y1="305" x2="460" y2="305" stroke="#0F172A" stroke-width="1.2"/>
+  <text x="530" y="70" class="panel">(b) Thinking-Mode MATH L1–3 Accuracy (n=238)</text>
+  <rect x="575" y="117.9" width="70" height="187.1" fill="#475569" rx="3"/>
+  <text x="610" y="111.9" text-anchor="middle" class="val">50.84%</text>
+  <text x="610" y="321" text-anchor="middle" class="axis">Think Base</text>
+  <rect x="690" y="267.1" width="70" height="37.9" fill="#1B365D" rx="3"/>
+  <text x="725" y="261.1" text-anchor="middle" class="val">19.33%</text>
+  <text x="725" y="321" text-anchor="middle" class="axis">Strong8 (3s)</text>
+  <rect x="805" y="259.2" width="70" height="45.8" fill="#D97706" rx="3"/>
+  <text x="840" y="253.2" text-anchor="middle" class="val">21.01%</text>
+  <text x="840" y="321" text-anchor="middle" class="axis">Random8 (3s)</text>
+  <line x1="530" y1="305" x2="920" y2="305" stroke="#0F172A" stroke-width="1.2"/>
+</svg>

@@ -1,0 +1,18 @@
+{
+  "model": "e15_highnll_isolated_s0",
+  "gen_s": 729.6,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.743,
+      "mean_tokens": 367.5,
+      "truncated": 56
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.6807,
+      "mean_tokens": 539.9,
+      "truncated": 53
+    }
+  }
+}

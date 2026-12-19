@@ -1,0 +1,30 @@
+{
+  "model": "base_qwen3_06b",
+  "gen_s": 667.1,
+  "by_ds": {
+    "aimo_amc": {
+      "n": 43,
+      "acc": 0.1628,
+      "mean_tokens": 852.4,
+      "truncated": 22
+    },
+    "aqua_num_500": {
+      "n": 500,
+      "acc": 0.42,
+      "mean_tokens": 414.3,
+      "truncated": 34
+    },
+    "gsm_plus_600": {
+      "n": 600,
+      "acc": 0.4983,
+      "mean_tokens": 304.8,
+      "truncated": 5
+    },
+    "orca_math_500": {
+      "n": 500,
+      "acc": 0.508,
+      "mean_tokens": 270.0,
+      "truncated": 7
+    }
+  }
+}

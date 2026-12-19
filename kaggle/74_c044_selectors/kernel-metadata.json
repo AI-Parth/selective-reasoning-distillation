@@ -1,0 +1,18 @@
+{
+  "id": "pd0706/small-model-c044-selectors-s0",
+  "title": "small-model-c044-selectors-s0",
+  "code_file": "c044_selectors.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "pd0706/small-model-rollouts"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

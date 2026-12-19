@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="410" viewBox="0 0 800 410">
+  <style>
+    .title { font: 700 17px "Segoe UI", Arial, sans-serif; fill: #182026; }
+    .sub { font: 400 12px "Segoe UI", Arial, sans-serif; fill: #5f6c7b; }
+    .axis { stroke: #334155; stroke-width: 1.3; }
+    .grid { stroke: #e2e8f0; stroke-width: 1; stroke-dasharray: 3,3; }
+    .lbl { font: 500 11.5px "Segoe UI", Arial, sans-serif; fill: #182026; }
+    .tick { font: 400 10.5px "Segoe UI", Arial, sans-serif; fill: #475569; }
+    .val { font: 600 11px "Segoe UI", Arial, sans-serif; fill: #182026; }
+  </style>
+  <rect width="800" height="410" fill="#ffffff"/>
+  <text x="24" y="30" class="title">Fig 5. Cross-Family Replication on Llama-3.2-1B -> 3B (C043, 3 Seeds, 15 Models)</text>
+  <text x="24" y="49" class="sub">Corrective gain (s8-s0, s8-r8) & D=dR-dK replicate on Llama-3.2-1B; notch-retain is an honest null (-0.30 pp)</text>
+  <line x1="72" y1="324.0" x2="772" y2="324.0" class="grid"/>
+  <text x="64" y="328.0" text-anchor="end" class="tick">-3.0</text>
+  <line x1="72" y1="274.0" x2="772" y2="274.0" class="grid"/>
+  <text x="64" y="278.0" text-anchor="end" class="tick">-0.2</text>
+  <line x1="72" y1="224.0" x2="772" y2="224.0" class="grid"/>
+  <text x="64" y="228.0" text-anchor="end" class="tick">2.6</text>
+  <line x1="72" y1="174.0" x2="772" y2="174.0" class="grid"/>
+  <text x="64" y="178.0" text-anchor="end" class="tick">5.4</text>
+  <line x1="72" y1="124.0" x2="772" y2="124.0" class="grid"/>
+  <text x="64" y="128.0" text-anchor="end" class="tick">8.2</text>
+  <line x1="72" y1="74.0" x2="772" y2="74.0" class="grid"/>
+  <text x="64" y="78.0" text-anchor="end" class="tick">11.0</text>
+  <line x1="72" y1="270.4" x2="772" y2="270.4" stroke="#0f172a" stroke-width="1.4"/>
+  <line x1="72" y1="74" x2="72" y2="324" class="axis"/>
+  <line x1="72" y1="324" x2="772" y2="324" class="axis"/>
+  <text x="18" y="199.0" transform="rotate(-90 18 199.0)" text-anchor="middle" class="lbl">3-Seed Effect (percentage points)</text>
+  <rect x="115.0" y="228.5" width="54.0" height="42.0" rx="3" fill="#1b8a7a" opacity="0.9"/>
+  <line x1="142.0" y1="259.2" x2="142.0" y2="197.4" stroke="#0f172a" stroke-width="1.6"/>
+  <line x1="136.0" y1="259.2" x2="148.0" y2="259.2" stroke="#0f172a" stroke-width="1.6"/>
+  <line x1="136.0" y1="197.4" x2="148.0" y2="197.4" stroke="#0f172a" stroke-width="1.6"/>
+  <text x="142.0" y="220.5" text-anchor="middle" class="val">+2.35</text>
+  <text x="142.0" y="344" text-anchor="middle" class="tick">GSM s8-s0</text>
+  <rect x="255.0" y="221.3" width="54.0" height="49.1" rx="3" fill="#1b8a7a" opacity="0.9"/>
+  <line x1="282.0" y1="249.7" x2="282.0" y2="191.9" stroke="#0f172a" stroke-width="1.6"/>
+  <line x1="276.0" y1="249.7" x2="288.0" y2="249.7" stroke="#0f172a" stroke-width="1.6"/>
+  <line x1="276.0" y1="191.9" x2="288.0" y2="191.9" stroke="#0f172a" stroke-width="1.6"/>
+  <text x="282.0" y="213.3" text-anchor="middle" class="val">+2.75</text>
+  <text x="282.0" y="344" text-anchor="middle" class="tick">GSM s8-r8</text>
+  <rect x="395.0" y="168.1" width="54.0" height="102.3" rx="3" fill="#d96b27" opacity="0.9"/>
+  <line x1="422.0" y1="231.5" x2="422.0" y2="105.6" stroke="#0f172a" stroke-width="1.6"/>
+  <line x1="416.0" y1="231.5" x2="428.0" y2="231.5" stroke="#0f172a" stroke-width="1.6"/>
+  <line x1="416.0" y1="105.6" x2="428.0" y2="105.6" stroke="#0f172a" stroke-width="1.6"/>
+  <text x="422.0" y="160.1" text-anchor="middle" class="val">+5.73</text>
+  <text x="422.0" y="344" text-anchor="middle" class="tick">GSM D(R-K)</text>
+  <rect x="535.0" y="211.0" width="54.0" height="59.5" rx="3" fill="#1f5a96" opacity="0.9"/>
+  <line x1="562.0" y1="268.5" x2="562.0" y2="153.3" stroke="#0f172a" stroke-width="1.6"/>
+  <line x1="556.0" y1="268.5" x2="568.0" y2="268.5" stroke="#0f172a" stroke-width="1.6"/>
+  <line x1="556.0" y1="153.3" x2="568.0" y2="153.3" stroke="#0f172a" stroke-width="1.6"/>
+  <text x="562.0" y="203.0" text-anchor="middle" class="val">+3.33</text>
+  <text x="562.0" y="344" text-anchor="middle" class="tick">SVAMP s8-s0</text>
+  <rect x="675.0" y="270.4" width="54.0" height="5.4" rx="3" fill="#5f6c7b" opacity="0.9"/>
+  <line x1="702.0" y1="300.2" x2="702.0" y2="250.1" stroke="#0f172a" stroke-width="1.6"/>
+  <line x1="696.0" y1="300.2" x2="708.0" y2="300.2" stroke="#0f172a" stroke-width="1.6"/>
+  <line x1="696.0" y1="250.1" x2="708.0" y2="250.1" stroke="#0f172a" stroke-width="1.6"/>
+  <text x="702.0" y="289.8" text-anchor="middle" class="val">-0.30</text>
+  <text x="702.0" y="344" text-anchor="middle" class="tick">GSM notch-ret</text>
+</svg>

@@ -1,0 +1,18 @@
+{
+  "model": "c026_strong_4_s1",
+  "gen_s": 704.3,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.7202,
+      "mean_tokens": 353.1,
+      "truncated": 42
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.6975,
+      "mean_tokens": 513.8,
+      "truncated": 42
+    }
+  }
+}

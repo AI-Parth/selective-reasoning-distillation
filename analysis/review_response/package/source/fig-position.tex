@@ -1,0 +1,15 @@
+\begin{tikzpicture}[x=1pt,y=1pt,font=\footnotesize,text=ink]
+\foreach \v in {-8,-6,-4,-2,0,2,4}{
+\draw[grid] ({139+12*\v},12)--({139+12*\v},42) ({139+12*\v},58)--({139+12*\v},94);
+\node at ({139+12*\v},3){$\v$};}
+\draw[ink,thin] (139,12)--(139,42) (139,58)--(139,94);
+\foreach \a/\b/\c/\h/\col/\task in {1.21/2.78/4.35/82/sea/GSM8K,-7.56/-4.06/-0.56/65/rust/MATH,0.08/1.26/2.48/32/sea/GSM8K,-3.64/-0.70/2.10/15/rust/MATH}{
+\draw[\col,line width=1.2pt] ({139+12*\a},\h)--({139+12*\c},\h);
+\fill[\col] ({139+12*\b},\h) circle(2.6pt);
+\node[anchor=west] at (0,\h){\task};
+\node[anchor=east,\col] at (232,\h){$\b$};}
+\node[anchor=west,fill=white,font=\footnotesize\bfseries] at (0,101){Latest minus earliest strong positions};
+\node[anchor=west,fill=white,font=\footnotesize\bfseries] at (0,50){Soft minus hard targets};
+\node at (115,-11){Change in accuracy (pp)};
+\end{tikzpicture}
+

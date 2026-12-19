@@ -1,0 +1,25 @@
+{
+  "mode": "full",
+  "status": {
+    "c0mix_r32_e3": {
+      "returncode": 0,
+      "wall_s": 689.2
+    }
+  },
+  "results": {
+    "c0mix_r32_e3": {
+      "gsm8k": {
+        "n": 1319,
+        "acc": 0.7597,
+        "mean_tokens": 333.7,
+        "truncated": 31
+      },
+      "math500_l1-3": {
+        "n": 238,
+        "acc": 0.7563,
+        "mean_tokens": 514.5,
+        "truncated": 35
+      }
+    }
+  }
+}

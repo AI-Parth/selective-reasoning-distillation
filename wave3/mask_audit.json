@@ -1,0 +1,119 @@
+{
+  "results/scoring/rollouts/spread": {
+    "gap": 12.77893691008445,
+    "distance": 1.5762271795827123,
+    "nll": 2.1253260674072596,
+    "strong": 19.626924987580725,
+    "moderate": 19.706408345752607,
+    "aligned": 24.666666666666668,
+    "sha": "4370fe7cdfb1a43b2622cc2e0c941cb6c8beda5e7894705768ee93b241c2964e"
+  },
+  "results/scoring/rollouts/cluster": {
+    "gap": 28.6949826130154,
+    "distance": 2.8176598205414805,
+    "nll": 2.1253659529005393,
+    "strong": 19.626924987580725,
+    "moderate": 19.706408345752607,
+    "aligned": 24.666666666666668,
+    "sha": "8b73ef952e3edb08aed4da8bda1d4a54f5276b8e3de2ef526c89d4ee58c1a302"
+  },
+  "results/scoring/rollouts/random": {
+    "gap": 21.702930948832588,
+    "distance": 2.1565216716343767,
+    "nll": 2.1253716997789303,
+    "strong": 19.626924987580725,
+    "moderate": 19.706408345752607,
+    "aligned": 24.666666666666668,
+    "sha": "8d3942ea988963056d4c681cf0ff2a88432334810dbf5c54e355afcb601047d9"
+  },
+  "results/scoring/rollouts/retain": {
+    "gap": 7.610531544957775,
+    "distance": 1.350922131147541,
+    "nll": 1.930345371710687,
+    "strong": 19.379036264282167,
+    "moderate": 11.151018380526578,
+    "aligned": 33.46994535519126,
+    "sha": "b15361b2bccc2facd2851599bb4e5a2b6753df9ec9f7b5745619ae9a8b90a49f"
+  },
+  "results/scoring/rollouts/swap": {
+    "gap": 7.608544461003477,
+    "distance": 1.3455954266020864,
+    "nll": 1.843097746820072,
+    "strong": 19.379036264282167,
+    "moderate": 7.526080476900149,
+    "aligned": 37.09488325881769,
+    "sha": "95c96da385f2cdd73b20f10a127a6afc61dd4e42d30d677df19ba3e8bd5be35a"
+  },
+  "results/scoring/rollouts/notch": {
+    "gap": 7.016393442622951,
+    "distance": 1.1799630526577247,
+    "nll": 1.6691310370208625,
+    "strong": 19.626924987580725,
+    "moderate": 0.0,
+    "aligned": 44.37307501241928,
+    "sha": "5fe2239fcc5c6451f6519dda5fe0debd87769f9e97b5e7af6d60e6bfe37df168"
+  },
+  "results/scoring/rollouts/zero": {
+    "gap": 30.7625434674615,
+    "distance": 3.114544523099851,
+    "nll": 2.2164431609911035,
+    "strong": 19.626924987580725,
+    "moderate": 22.66467958271237,
+    "aligned": 21.708395429706904,
+    "sha": "6bccda8b1577efb2cc075c4728dbf70412f302806022b2fea47f1970f571e836"
+  },
+  "results/scoring/rollouts/half": {
+    "gap": 7.610531544957775,
+    "distance": 1.350922131147541,
+    "nll": 1.930345371710687,
+    "strong": 19.379036264282167,
+    "moderate": 11.151018380526578,
+    "aligned": 33.46994535519126,
+    "sha": "b15361b2bccc2facd2851599bb4e5a2b6753df9ec9f7b5745619ae9a8b90a49f"
+  },
+  "results/scoring/rollouts/uniform16": {
+    "gap": 13.577744659711874,
+    "distance": 1.8626214760307997,
+    "nll": 2.127354589388537,
+    "strong": 19.626924987580725,
+    "moderate": 19.706408345752607,
+    "aligned": 24.666666666666668,
+    "sha": "f40bb00868396fba2914ffed837d73d42ee631c5ad91259537ad074be36d2436"
+  },
+  "results/scoring/rollouts/adaptive": {
+    "gap": 6.661698956780924,
+    "distance": 1.215796541231992,
+    "nll": 2.0757940814687403,
+    "strong": 19.626924987580725,
+    "moderate": 19.706408345752607,
+    "aligned": 24.666666666666668,
+    "sha": "184a6f5c0748230453315aee39acfa6b84d7bbc07c84a9b53a6f3f544a4a8d25"
+  },
+  "results/scoring/rollouts/carry": {
+    "gap": 7.596621957277695,
+    "distance": 1.2745106029557873,
+    "nll": 2.072796056317272,
+    "strong": 19.626924987580725,
+    "moderate": 19.706408345752607,
+    "aligned": 24.666666666666668,
+    "sha": "d41236c7920d22ec01b561316d3b7513fa905ca8609070d42343a9f2ed9b7db0"
+  },
+  "kaggle/e4b_ds/pkg/q17b_retain": {
+    "gap": 7.24044734389562,
+    "distance": 1.3666159424510718,
+    "nll": 1.2028548511739852,
+    "strong": 10.84995340167754,
+    "moderate": 16.72972972972973,
+    "aligned": 36.42031686859273,
+    "sha": "009bbc95496d08bd06e415734ca7a08e6a954aec01eaa520928f44b4a383ac6d"
+  },
+  "kaggle/e4b_ds/pkg/q17b_swap": {
+    "gap": 7.234855545200372,
+    "distance": 1.360394338303821,
+    "nll": 1.1189514035489219,
+    "strong": 10.84995340167754,
+    "moderate": 12.7381174277726,
+    "aligned": 40.41192917054986,
+    "sha": "7bded05afe07a619af3726b5bb000f4f3ed85821005be34078bac1aca777bb03"
+  }
+}

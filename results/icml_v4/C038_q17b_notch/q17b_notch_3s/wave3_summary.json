@@ -1,0 +1,99 @@
+{
+  "experiment_id": "c038-70-q17b-notch-3seed",
+  "model": "Qwen/Qwen3-1.7B",
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "wall_s": 6528.8,
+  "runs": [
+    {
+      "name": "wave59_notch_s0",
+      "arm": "notch",
+      "seed": 0,
+      "eval_s": 1380.9,
+      "train_s": 1028.5,
+      "tokens": 68672,
+      "mask_sha256": "a2d75073451476b1ca5d8dabfe140e19950ba3f5fb6860a35f6ba7ba69018175",
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.8552,
+          "mean_tokens": 327.3,
+          "truncated": 8
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.8193,
+          "mean_tokens": 505.2,
+          "truncated": 30
+        },
+        "svamp": {
+          "n": 300,
+          "acc": 0.8933,
+          "mean_tokens": 256.8,
+          "truncated": 7
+        }
+      }
+    },
+    {
+      "name": "wave59_notch_s1",
+      "arm": "notch",
+      "seed": 1,
+      "eval_s": 1325.0,
+      "train_s": 1038.6,
+      "tokens": 68672,
+      "mask_sha256": "a2d75073451476b1ca5d8dabfe140e19950ba3f5fb6860a35f6ba7ba69018175",
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.8688,
+          "mean_tokens": 331.8,
+          "truncated": 12
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.8319,
+          "mean_tokens": 485.0,
+          "truncated": 26
+        },
+        "svamp": {
+          "n": 300,
+          "acc": 0.9333,
+          "mean_tokens": 243.6,
+          "truncated": 2
+        }
+      }
+    },
+    {
+      "name": "wave59_notch_s2",
+      "arm": "notch",
+      "seed": 2,
+      "eval_s": 1386.8,
+      "train_s": 1047.8,
+      "tokens": 68672,
+      "mask_sha256": "a2d75073451476b1ca5d8dabfe140e19950ba3f5fb6860a35f6ba7ba69018175",
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.8567,
+          "mean_tokens": 339.1,
+          "truncated": 15
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.8151,
+          "mean_tokens": 498.1,
+          "truncated": 28
+        },
+        "svamp": {
+          "n": 300,
+          "acc": 0.9067,
+          "mean_tokens": 255.7,
+          "truncated": 6
+        }
+      }
+    }
+  ]
+}

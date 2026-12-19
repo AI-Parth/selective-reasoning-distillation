@@ -1,0 +1,16 @@
+{
+  "experiment_id": "E1A_learning_horizon",
+  "run_id": "e1a_error_256_s2",
+  "completed_at_utc": "2026-12-14T08:00:25Z",
+  "files": [
+    "adapter.pt",
+    "compute.json",
+    "config.json",
+    "environment.json",
+    "metrics.json",
+    "predictions.jsonl",
+    "stderr.log",
+    "stdout.log",
+    "training_log.jsonl"
+  ]
+}

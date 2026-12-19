@@ -1,0 +1,161 @@
+{
+  "length_proxy_64": {
+    "train": 400,
+    "test": 400,
+    "positives": 96,
+    "problems": 316,
+    "auc": 0.5099,
+    "ci95": [
+      0.5032,
+      0.5181
+    ]
+  },
+  "length_proxy_128": {
+    "train": 400,
+    "test": 400,
+    "positives": 96,
+    "problems": 316,
+    "auc": 0.5118,
+    "ci95": [
+      0.4734,
+      0.5514
+    ]
+  },
+  "length_proxy_256": {
+    "train": 400,
+    "test": 400,
+    "positives": 96,
+    "problems": 316,
+    "auc": 0.506,
+    "ci95": [
+      0.4461,
+      0.5654
+    ]
+  },
+  "gsm8k": {
+    "n": 1319,
+    "interaction_pp": 7.127,
+    "ci95": [
+      4.018,
+      10.462
+    ]
+  },
+  "math500_l1-3": {
+    "n": 238,
+    "interaction_pp": 4.202,
+    "ci95": [
+      -3.372,
+      11.765
+    ]
+  },
+  "available_0": {
+    "train": 7089,
+    "test": 2347,
+    "positives": 570,
+    "problems": 588,
+    "auc": 0.51,
+    "ci95": [
+      0.4977,
+      0.5225
+    ]
+  },
+  "common_0": {
+    "train": 6991,
+    "test": 2311,
+    "positives": 565,
+    "problems": 588,
+    "auc": 0.5098,
+    "ci95": [
+      0.4976,
+      0.5222
+    ]
+  },
+  "available_4": {
+    "train": 7071,
+    "test": 2342,
+    "positives": 568,
+    "problems": 588,
+    "auc": 0.5255,
+    "ci95": [
+      0.4993,
+      0.553
+    ]
+  },
+  "common_4": {
+    "train": 6991,
+    "test": 2311,
+    "positives": 565,
+    "problems": 588,
+    "auc": 0.527,
+    "ci95": [
+      0.5004,
+      0.5548
+    ]
+  },
+  "available_8": {
+    "train": 7065,
+    "test": 2341,
+    "positives": 568,
+    "problems": 588,
+    "auc": 0.5618,
+    "ci95": [
+      0.5338,
+      0.5927
+    ]
+  },
+  "common_8": {
+    "train": 6991,
+    "test": 2311,
+    "positives": 565,
+    "problems": 588,
+    "auc": 0.563,
+    "ci95": [
+      0.5342,
+      0.5942
+    ]
+  },
+  "available_16": {
+    "train": 7048,
+    "test": 2337,
+    "positives": 568,
+    "problems": 588,
+    "auc": 0.5703,
+    "ci95": [
+      0.5421,
+      0.5995
+    ]
+  },
+  "common_16": {
+    "train": 6991,
+    "test": 2311,
+    "positives": 565,
+    "problems": 588,
+    "auc": 0.5692,
+    "ci95": [
+      0.541,
+      0.5982
+    ]
+  },
+  "available_32": {
+    "train": 6991,
+    "test": 2311,
+    "positives": 565,
+    "problems": 588,
+    "auc": 0.5843,
+    "ci95": [
+      0.5566,
+      0.6136
+    ]
+  },
+  "common_32": {
+    "train": 6991,
+    "test": 2311,
+    "positives": 565,
+    "problems": 588,
+    "auc": 0.5843,
+    "ci95": [
+      0.5566,
+      0.6136
+    ]
+  }
+}

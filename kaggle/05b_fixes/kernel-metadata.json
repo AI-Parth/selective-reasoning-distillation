@@ -1,0 +1,15 @@
+{
+  "id": "parthasati/small-model-fixes",
+  "title": "small-model-fixes",
+  "code_file": "fixes.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [],
+  "competition_sources": [],
+  "kernel_sources": ["parthasati/small-model-branching", "parthasati/small-model-probes"],
+  "model_sources": []
+}

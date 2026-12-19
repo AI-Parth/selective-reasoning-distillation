@@ -1,0 +1,30 @@
+\section{Earlier Investigations of Inference Cost}\label{app:old}
+The original experiments considered three decision points. One can branch while generating a solution, cut off a new solution when it resembles an existing one, or wait until a complete response has contributed a vote. Their costs differ. We summarize the earlier experiments separately because branching changes the candidates and the prefix approximation does not use exact tokenizer offsets.
+
+\paragraph{Where to branch.}
+A greedy response supplies the baseline answer and a sequence of possible branching points. The entropy gate takes the first position crossing a calibration threshold for the upper five percent of scores. A random comparison uses a five percent chance at each position. At a trigger, four sampled continuations share the greedy prefix up to that position. The vote includes the original greedy answer and the four continuations. The recorded extra cost counts tokens after the fork across the four continuations. To make the reference explicit, the table subtracts the mean greedy length from the full cost of independent sampling as well.
+
+\wide{Historical branch comparisons. Accuracy in percent and mean additional output tokens relative to greedy. The two checkpoints use their own greedy baselines. Scoring overhead is excluded.}{
+\begin{tabular*}{.92\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}\toprule
+&&\multicolumn{2}{c}{GSM8K}&\multicolumn{2}{c}{MATH levels 1--3}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+Checkpoint&Policy&Accuracy&Extra tokens&Accuracy&Extra tokens\\\midrule
+Base&Independent 4&67.55&800&73.95&1,193\\
+&Entropy fork&69.90&965&76.89&1,450\\
+&Random fork&69.60&998&76.47&1,526\\
+&Independent 8&70.51&1,868&77.31&2,807\\\midrule
+GSM8K adapter&Independent 4&79.53&1,033&76.47&1,622\\
+&Entropy fork&79.53&1,209&73.53&1,972\\
+&Random fork&79.98&1,301&76.05&2,013\\
+&Independent 8&81.73&2,390&80.25&3,746\\\bottomrule\end{tabular*}}
+
+On the base model, sharing the prefix approaches the accuracy of eight independent samples with fewer additional tokens. On the GSM8K adapter, the entropy fork gives the same GSM8K accuracy as four independent samples and costs about 17\% more in additional tokens. Similar results for the random trigger weaken an explanation based on locating a uniquely informative high-entropy position. The comparisons do not hold candidate identity or the number of votes fixed.
+
+\paragraph{Can similar prefixes replace complete solutions?}
+A separate replay of the mixed checkpoint extracts the sequence of numbers seen by an approximate 256-token horizon. If a later generation matches a kept prefix signature, it copies that earlier answer and is charged for only the prefix. Character counts estimate token boundaries from each response's mean characters per token. At eight samples this changes GSM8K from 81.80\% at 2,708 tokens to 81.65\% at 2,689. MATH stays at 81.51\% while mean cost falls from 4,200 to 4,006. These small savings and the approximation motivate the focus on whole-solution stopping.
+
+\paragraph{Larger margins.}
+Under the original parser and cap sixteen, a lead of four votes gives 83.02\% at 2,596 tokens on GSM8K and 81.93\% at 4,692 on MATH. A lead of five gives 83.09\% at 3,009 tokens and 81.93\% at 5,161, respectively. The observed MATH accuracy need not increase as more evidence is requested. These exploratory settings were already visible when the two-vote result was selected for closer study.
+
+\paragraph{Evidence boundary.}
+The branch, prefix and large-margin numbers come from stored summaries. The main experiments in Sections 4--7 instead use the ordered candidate records. Margins four and five can also be checked by applying Equation~\ref{eq:stop} to those records. Changing where a solution branches would require a different candidate collection.

@@ -1,0 +1,7 @@
+{
+  "n_rollouts": 14946,
+  "gen_tokens": 3832431,
+  "gen_s": 3263.8,
+  "acc_greedy": 0.6839,
+  "acc_sample": 0.6695
+}

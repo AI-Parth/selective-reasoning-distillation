@@ -1,0 +1,17 @@
+{
+  "id": "parthasati/small-model-e4-qwen17b",
+  "title": "small-model-e4-qwen17b",
+  "code_file": "e4_qwen17b.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "parthasati/small-model-students"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

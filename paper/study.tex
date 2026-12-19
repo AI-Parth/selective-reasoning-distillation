@@ -1,0 +1,151 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=0.96in]{geometry}
+\usepackage{amsmath,amssymb,graphicx,booktabs,xcolor}
+\usepackage[numbers]{natbib}
+\usepackage[colorlinks=true,allcolors=teal]{hyperref}
+\definecolor{ink}{HTML}{173F71}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{5pt}
+\newcommand{\head}[1]{\textbf{\color{ink}#1}\enspace}
+\newcommand{\pagehead}[1]{\noindent{\small\color{ink}\textsc{Reasoning and distillation}\hfill #1}\par\hrule}
+\raggedbottom
+\begin{document}
+\pagehead{Research manuscript}
+{\LARGE\bfseries\color{ink} When Does a Token Correction Help?\\[4pt]
+Choosing and Learning from Reasoning Forks\par}
+{\small Anonymous authors}
+\section*{Abstract}
+A teacher can identify thousands of tokens it would change in a small model's reasoning. Which changes actually repair an answer?
+We substitute the top choice of Qwen3-8B at 9,442 positions in failed Qwen3-0.6B solutions.
+Among 556 held-out problems with four eligible substitutions each, choosing uniformly repairs 24.9\% of failures. Comparing the numbers in the two continuations eight tokens after substitution raises this to 28.8\%. An oracle could repair 50.2\%. The same distinction between token agreement and final accuracy appears during training. Distilling only verified corrections recovers 43.2\% of those teacher choices on held-out prefixes, close to dense distillation's 45.4\%, yet improves GSM8K accuracy by just 0.5 percentage points versus 10.8 for dense training. The accuracy advantage of targeting errors over sampling random windows changes sign between two training schedules. These results motivate separate measurements of branch selection and learning from corrections.
+
+\begin{figure}[h]
+\centering\includegraphics[width=.98\linewidth]{figs/selection.pdf}
+\caption{Two ways to spend a token budget. Left, change in conditional repair over a uniform choice on the same failed problems. Right, change in greedy accuracy over random-window training at each width. Bars show pointwise 95\% problem-bootstrap intervals. The two panels use different populations and interventions.}
+\end{figure}
+\section{Three distinct questions}
+A disagreement identifies a place to intervene. A successful replacement shows that a particular continuation can recover. A training update must also preserve useful behavior on other prefixes. Treating these as interchangeable leads to a concrete mistake in our experiments. Choosing the 32-token training strategy by local repair would select the worse of two models on GSM8K by 4.1 points.
+
+We therefore measure \emph{detection} across tokens, \emph{selection} among alternatives for the same problem, and \emph{transfer} after changing the student's weights. The second comparison removes variation in problem difficulty and makes the number of alternatives explicit. It also reveals how much of the apparent benefit of looking ahead survives a simple first-candidate baseline.
+\newpage
+\pagehead{Counterfactual evaluation}
+\section{Choosing one intervention per failed solution}
+\head{Constructing a fork.}
+We split the 7,473 GSM8K training problems by hash into A and B, keeping both rollouts of a problem together. The student generates a greedy and a sampled solution per problem. The teacher scores the student's tokens on their original prefixes. At 5.7\% of 3.83 million positions its probability for the observed token is below 0.1. In each failed greedy solution, we take up to the first four such positions. For each position separately, we substitute the teacher's most likely token, then decode greedily with the student using vLLM. The continuation budget is $\max(16,768-t)$ for zero-based position $t$. Math-Verify supplies the binary repair label. Of 2,349 substitutions on split B, 570 repair the solution.
+
+\head{Detection is sensitive to the denominator.}
+An entropy and position classifier obtains AUROC 0.929 when locating observed repairs among all evaluated tokens in failed solutions. This compares tested positions to many untested ones treated as negatives. It also uses relative position estimated from completed rollouts. Within tested candidates, entropy alone scores 0.500 and the learned repair probe scores 0.515. The all-token score measures retrieval under this labeling protocol and gives no estimate of the success of a live router.
+
+\head{Matched decision.}
+We regenerate short swapped continuations with Transformers in fp16. We keep problems with four pairs of 33 tokens each, including the fork, after checking original token alignment and excluding explicit answer markers in either text. This leaves 1,699 training and 556 held-out problems. Using a fixed cohort prevents turnover as the preview grows but selects on future length. At each offset $k$, let $A$ and $B$ be the sets of signed decimal strings in the original and substituted prefixes through $k$. We standardize
+\[
+  \left(|B\setminus A|,\ |A\setminus B|,\ |A\cap B|/\max(1,|A\cup B|)\right)
+\]
+on the training split and fit a separate class-balanced logistic regression ($C=0.1$). This comparison requires the original trace. No hidden state, gold answer or outcome enters the feature vector.
+
+\head{Estimand.}
+Let $y_{ij}$ be the observed repair outcome of candidate $j$ on problem $i$, and $\pi_{ij}$ the probability of choosing it, uniform over tied maxima. The paired gain over a random choice is
+\[
+ \widehat\Delta(\pi)=\frac1N\sum_i\sum_{j=1}^4(\pi_{ij}-1/4)y_{ij}.
+\]
+When all four outcomes agree, the contribution vanishes because the weights sum to zero. Thus only 249 of 556 problems can distinguish selectors. We keep all 556 in the denominator for repair and average within-problem AUROC over the 249 mixed cases. An oracle that knows the outcomes succeeds whenever any branch repairs the solution.
+\newpage
+\pagehead{Selection results}
+\section{A short preview carries useful information}
+\begin{center}
+\begin{tabular}{lrrrc}
+\toprule
+Selection rule & Repair (\%) & Gain (pp) & 95\% interval (pp) & Within AUROC\\
+\midrule
+Uniform & 24.87 & 0.00 & --- & 0.500\\
+Earliest candidate & 25.36 & 0.49 & --- & ---\\
+Highest entropy & 23.74 & $-1.12$ & $[-3.51,1.26]$ & 0.495\\
+\midrule
+Substitution only & 25.63 & 0.76 & $[-0.41,1.98]$ & 0.508\\
+4 tokens & 25.28 & 0.42 & $[-1.65,2.43]$ & 0.526\\
+8 tokens & 28.82 & 3.96 & $[1.75,6.21]$ & 0.588\\
+16 tokens & 28.31 & 3.45 & $[1.09,5.83]$ & 0.575\\
+32 tokens & 28.21 & 3.34 & $[0.96,5.74]$ & 0.582\\
+\midrule
+Oracle & 50.18 & 25.31 & --- & 1.000\\
+\bottomrule
+\end{tabular}
+\end{center}
+\head{How much is selectable?}
+Eight tokens recover about 16\% of the gap between uniform choice and the oracle. Relative to highest entropy, the gain is 5.08 points $[1.83,8.27]$. Relative to always choosing the first candidate, the gain is 3.46 points $[-0.03,6.98]$. The latter comparison leaves substantial uncertainty about the benefit of paying for a preview. Eight versus 32 tokens differs by 0.61 points $[-2.44,3.61]$. We cannot identify an optimal offset from these observations.
+
+\head{Uncertainty.}
+We resample whole problems 5,000 times with fixed fitted models. For a separate test of the five offsets, we shuffle the four outcomes within each held-out problem 20,000 times, sharing each permutation across offsets. The fraction of permuted maximum gains at least as large as the observed eight-token gain, with a plus-one correction, is 0.00090. This test assumes exchangeability across candidate positions under the null. It covers the five offsets only. The analysis is exploratory and these intervals omit model-training variability.
+
+\head{Why longer previews looked stronger.}
+In an earlier analysis of 800 forks, lexical AUROC reached 0.80 at 256 tokens. That classifier compared numbers against the \emph{entire} original suffix and used boxed-answer presence and agreement. It could exploit information unavailable in two unfinished prefixes. The earlier experiment therefore measures retrospective agreement. It cannot establish a 256-token threshold for online decisions.
+
+\head{Cost.}
+Previewing four alternatives for eight steps consumes 32 generated continuation tokens. With perfect cache reuse, 24 belong to discarded alternatives. The original failed rollout, teacher scoring, and selected completion are additional costs. The experiment assumes access to failed solutions and teacher proposals. Its repair rates cannot be added directly to benchmark accuracy.
+\newpage
+\pagehead{Training results}
+\section{Local repair can reverse the model ranking}
+We fit rank-8 LoRA adapters \citep{hu2022lora} on split A with the teacher's renormalized top-five probabilities as soft targets. Training uses fixed student rollouts, AdamW, learning rate $0.0002$ and LoRA scale parameter 16. Local repair measures how often the trained student's top choice agrees with the teacher at the 570 held-out successful substitutions. Greedy evaluation uses new solutions in non-thinking mode, a 1,024-token cap, and Math-Verify on GSM8K test ($n=1,319$) and MATH-500 levels 1--3 ($n=238$).
+\begin{center}\small
+\begin{tabular}{lrrrrr}
+\toprule
+Training targets & Positions/epoch & Epochs & Local (\%) & GSM8K (\%) & MATH (\%)\\
+\midrule
+Base & --- & --- & 1.6 & 64.2 & 69.3\\
+Verified repairs & 1,805 & 20 & 43.2 & 64.7 & 67.2\\
+Tested non-repairs & 1,806 & 20 & 40.2 & 62.2 & 68.5\\
+Error, 32 & 116,332 & 3 & 42.8 & 68.4 & 68.1\\
+Random, 32 & 116,352 & 3 & 37.2 & 72.5 & 71.4\\
+Error, 256 & 832,575 & 2 & 42.1 & 74.9 & 69.3\\
+Random, 256 & 832,768 & 2 & 37.4 & 71.9 & 68.5\\
+Dense & 2,873,048 & 1 & 45.4 & 75.1 & 73.5\\
+\bottomrule
+\end{tabular}
+\end{center}
+\head{A local success can disrupt other decisions.}
+The verified-repair adapter changes 5.3\% of previously teacher-aligned tokens away from the teacher, versus 2.1\% for dense training. Its GSM8K gain over the base is 0.53 points $[-2.20,3.26]$. The gain over training on tested non-repairs is 2.50 points $[-0.38,5.23]$. Local agreement alone gives little guidance about which update improves complete solutions.
+
+\head{The reversal.}
+Error windows start at the first strong disagreement on incorrect rollouts. Random windows draw with replacement from any sufficiently long rollout. The error-minus-random accuracy difference on GSM8K changes from $-4.09$ points at width 32 to $+3.03$ at 256. We compute the difference of those differences for each problem before resampling. The resulting contrast is $+7.13$ points $[3.87,10.39]$ on GSM8K and $+4.20$ $[-3.36,11.76]$ on MATH. These are single-seed comparisons of training recipes. Rollout eligibility, supervision count and epochs vary across recipes, so width alone cannot explain the contrast.
+
+\head{Accounting for repeated supervision.}
+The long error window uses 29.0\% as many positions per epoch as dense training and 58.0\% as many over the full schedule. It processes full input sequences. Its GSM8K gap to dense training is $-0.15$ points $[-2.12,1.82]$. The interval permits a practically meaningful loss, and target counts alone do not establish a runtime saving.
+\newpage
+\pagehead{Interpretation and scope}
+\section{What transfers to a stronger student?}
+A separate rank-32 adapter trained on both GSM8K and MATH rollouts permits a check of answer-level self-training. We sample four completions per training problem and favor short correct, untruncated solutions, retaining up to two when correct solutions are scarce. We train one more epoch with a half-sample of the original distillation data as an anchor. We compare greedy decoding and 16-sample self-consistency \citep{wang2023sc} on the same test sets.
+\begin{center}\small
+\begin{tabular}{llrrrr}
+\toprule
+& & \multicolumn{2}{c}{GSM8K} & \multicolumn{2}{c}{MATH L1--3}\\
+\cmidrule(lr){3-4}\cmidrule(lr){5-6}
+Decoder & Training & Accuracy & Tokens & Accuracy & Tokens\\
+\midrule
+Greedy & Mixed distillation & 75.97\% & 334 & 75.63\% & 515\\
+ & + self-training & 75.44\% & 323 & 75.21\% & 502\\
+16 votes & Mixed distillation & 83.17\% & 5,436 & 81.93\% & 8,382\\
+ & + self-training & 82.49\% & 5,214 & 84.03\% & 8,157\\
+\bottomrule
+\end{tabular}
+\end{center}
+The largest change, $+2.10$ points on MATH with voting, represents five net additional correct answers. Under the shared test ordering, ten outcomes improve and five regress (two-sided exact McNemar $p=0.302$). This pairing relies on the evaluation scripts restoring dataset order because the exported summary lacks item IDs. The small reductions in mean generated tokens exclude training cost. These results give no consistent accuracy gain across tasks or decoders.
+
+\section{Relation to prior work and limitations}
+Critical-token analysis studies how interventions change reasoning \citep{lin2024criticaltokens}. On-policy distillation trains on student-generated trajectories \citep{agarwal2024gkd}. ADWIN adapts prefix length using delayed checks of update alignment \citep{liang2026adwin}. Our question is whether local measurements predict which branch will succeed and which training recipe improves accuracy. We have no direct performance comparison to ADWIN.
+
+The evidence covers one student--teacher pair in arithmetic reasoning. Our second task tests transfer of trained adapters, not replication of the fork experiment. Short prefixes are regenerated with a different runtime from the one producing labels, and text retokenization can shift a boundary. Answer-marker filtering cannot exclude every implicit answer. A single greedy continuation gives one outcome per intervention. Stochastic recovery probabilities may differ.
+
+\head{Conclusion.}
+An inexpensive numerical comparison identifies some useful substitutions within a failed trace. The strongest practical test remains the simplest one. A selector must justify its preview cost against choosing the first candidate, and training on its corrections must improve fresh solutions. Our experiments leave both requirements open.
+\newpage
+\pagehead{References and replication}
+\bibliographystyle{plainnat}
+\bibliography{study}
+\section*{Replication notes}
+The accompanying archive contains de-identified numerical features for four candidates per problem, binary outcome matrices for eight student variants, aggregate results and analysis code. The feature replay refits the selectors and repeats the paired bootstrap and permutation analyses. The accuracy replay uses a common sorted problem order across all students. The raw prompts, checkpoints and generated solutions are excluded.
+
+\head{Prospective test of supervision span.}
+A separate, unexecuted training protocol restricts all conditions to the same 2,013 failed training rollouts from 1,420 problems with at least 256 tokens available from the first disagreement. Each mask selects 32 positions spaced uniformly across a span of 32 or 256 tokens. A random anchor on the same rollout provides the control. This holds the count at 64,416 targets per epoch and two epochs for every arm. The contrast tests the reach of sparse supervision at a fixed number of targets. It does not reproduce contiguous 256-token training.
+
+The primary statistic is the change in the error-minus-random difference between spans on GSM8K. Replication across seeds, shorter-trace sensitivity, intermediate spans and a second student family are necessary before inferring how the useful span varies with model capacity. All quantitative results in the body precede this proposed test.
+\end{document}

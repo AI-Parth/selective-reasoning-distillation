@@ -1,0 +1,90 @@
+{
+  "wall_h": 1.02,
+  "dev_selected_winner": "c004_error_focused_s0",
+  "arms": {
+    "uniform_cont": {
+      "dev_gsm8k": 0.8385,
+      "dev_math": 0.7656,
+      "test_gsm8k": 0.7574,
+      "test_math": 0.7059,
+      "gsm_repairs_I_to_C": 76,
+      "gsm_regressions_C_to_I": 79,
+      "gsm_net": -3,
+      "mcnemar_p_vs_parent": 0.87244,
+      "gsm_truncated": 35,
+      "mask_audit": {
+        "arm": "uniform_cont",
+        "n_items": 1024,
+        "total_labels": 65536,
+        "teacher_labels": 65536,
+        "parent_labels": 0,
+        "shortages": 0,
+        "mask_sha256": "1803808dadd21eab"
+      },
+      "steps": 147
+    },
+    "error_focused": {
+      "dev_gsm8k": 0.8542,
+      "dev_math": 0.7656,
+      "test_gsm8k": 0.7551,
+      "test_math": 0.7479,
+      "gsm_repairs_I_to_C": 73,
+      "gsm_regressions_C_to_I": 79,
+      "gsm_net": -6,
+      "mcnemar_p_vs_parent": 0.68521,
+      "gsm_truncated": 40,
+      "mask_audit": {
+        "arm": "error_focused",
+        "n_items": 1024,
+        "total_labels": 65536,
+        "teacher_labels": 65536,
+        "parent_labels": 0,
+        "shortages": 0,
+        "mask_sha256": "c35b11ffc7360ec1"
+      },
+      "steps": 147
+    },
+    "paired_corr_pres": {
+      "dev_gsm8k": 0.8542,
+      "dev_math": 0.7344,
+      "test_gsm8k": 0.7619,
+      "test_math": 0.7479,
+      "gsm_repairs_I_to_C": 63,
+      "gsm_regressions_C_to_I": 60,
+      "gsm_net": 3,
+      "mcnemar_p_vs_parent": 0.85698,
+      "gsm_truncated": 38,
+      "mask_audit": {
+        "arm": "paired_corr_pres",
+        "n_items": 1024,
+        "total_labels": 65536,
+        "teacher_labels": 10944,
+        "parent_labels": 54592,
+        "shortages": 0,
+        "mask_sha256": "fd39829a35e47d30"
+      },
+      "steps": 147
+    },
+    "paired_teacher_only": {
+      "dev_gsm8k": 0.8385,
+      "dev_math": 0.8125,
+      "test_gsm8k": 0.7498,
+      "test_math": 0.7143,
+      "gsm_repairs_I_to_C": 75,
+      "gsm_regressions_C_to_I": 88,
+      "gsm_net": -13,
+      "mcnemar_p_vs_parent": 0.34729,
+      "gsm_truncated": 31,
+      "mask_audit": {
+        "arm": "paired_teacher_only",
+        "n_items": 1024,
+        "total_labels": 65536,
+        "teacher_labels": 65536,
+        "parent_labels": 0,
+        "shortages": 0,
+        "mask_sha256": "b1eaecf12049753c"
+      },
+      "steps": 147
+    }
+  }
+}

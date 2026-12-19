@@ -1,0 +1,115 @@
+\topic{When does local imitation track accuracy?}{local}
+The local diagnostic compares the student's highest-probability token with the teacher's under an archived prefix. It does not ask the adapted student to reach that prefix. Conditioning on whether the teacher substitution worked separates two reasons a model may imitate the teacher more often. It could selectively change decisions at valuable positions, or it could simply become more willing to change a broad range of decisions.
+
+\auditTable{Local top-choice agreement (\%) averaged over three seeds. Successful and unsuccessful refer to the 570 and 1,779 substitution sites. Keep restricts attention to previously agreeing choices. Overall pools token choices in the local evaluation. The last column evaluates independently generated answers.}{\Local}
+
+\subsection{A specificity check}
+Relative to \spanpol{}, \glob{} increases imitation by 4.97 points at successful sites and by 4.21 points at unsuccessful sites. Taking the difference gives only 0.76 points of additional separation between the two types. This descriptive check is useful because the selected positions have similar teacher disagreement by construction, although they can differ in many other ways. We lack an independent success probability for each fork. A substitution that failed once might succeed under another continuation.
+
+\subsection{Two policies with the same rounded token accuracy}
+The 56-slot and 64-slot models agree with the teacher on 88.83\% of local decisions after rounding. Between these two policies, the fraction of already agreeing choices kept rises from 97.42\% to 98.67\%. At successful interventions agreement falls by 13.28 points. This change is largely invisible in the overall metric because most positions are outside the intervention subset.
+
+\auditPlot{Agreement at successful substitution sites and GSM8K accuracy. Each point is a three-seed mean. The horizontal range of the reservation sweep is driven by the fully aligned endpoint.}{
+\begin{tikzpicture}[x=1pt,y=1pt,font=\small,text=ink]
+\foreach \y in {55,60,65,70,75}{\draw[grid](22,{5*(\y-54)})--(414,{5*(\y-54)});\node[left] at (22,{5*(\y-54)}){\y};}
+\foreach \x in {26,30,34,38,42,44}{\node at ({28+20*(\x-26)},-9){\x};}
+\foreach \x/\y in {43.33/54.51,39.88/70.58,36.26/70.68,36.78/71.29,37.84/69.80,38.36/71.72}{\fill[rust] ({26+20*(\x-26)},{5*(\y-54)-2}) rectangle ++(4,4);}
+\foreach \x/\y in {41.35/71.01,42.34/72.55,42.92/73.62,42.75/73.49,42.11/73.92,39.36/73.14,26.08/69.04}{\draw[sea,thick] ({28+20*(\x-26)},{5*(\y-54)}) circle(2.2pt);}
+\node[sea,right] at (37,69){64 reserved};\node[rust,left] at (369,11){Global};
+\node[sea,right] at (46,43){Circles: reservation sweep};
+\node[rust,right] at (46,28){Squares: allocation study};
+\node at (225,-24){Agreement at successful substitutions (\%)};\node[rotate=90] at (-7,53){GSM8K (\%)};
+\end{tikzpicture}}
+
+\topic{The reservation curve and its endpoints}{coverage}
+Each arm has the same number of positions. More reserved slots constrain where those labels can go. A policy with zero reserved slots is still free to choose aligned positions by rank. A policy with 64 reserved slots excludes every strong and moderate position. These two endpoints are therefore asymmetric.
+
+\auditTable{Seed-level accuracy from the original reservation sweep. The seed columns are percentages on GSM8K. The final columns average over seeds.}{\CovSeeds}
+\auditTable{Three-seed totals and conditional rates. Dividing net repairs minus losses by $3\times1{,}319$ gives the difference from the base accuracy.}{\CovAll}
+\auditTable{Adjacent changes in percentage points, ordered by the number of reserved labels. Intervals are paired by question and unadjusted. The step size varies across the sweep.}{\Adjacent}
+
+\subsection{How much of each slope comes from retention?}
+From 0 to 16 the three runs add 34 repairs and prevent 69 regressions. Per eligible question these correspond to 2.40 points of repair and 2.72 of retention. The difference in the absolute counts partly reflects the larger set of initial successes. The increase in retention is much less distinctive when measured as a rate.
+
+From 48 to 64, repair falls 12.99 points and retention falls only 0.35. The final eight positions account for 155 of the 184 lost repairs. This concentrates the largest change near the boundary of an all-aligned mask. On MATH the same move from 48 to 64 gives a small positive estimate. A recommendation based solely on the GSM8K endpoint would miss that difference.
+
+\topic{Fragmentation and adaptive reservations}{fragment}
+An isolated token can be informative even if its neighbours have low surprise. A contiguous block supplies several adjacent targets but may leave a long gap elsewhere. The following exploratory controls vary grouping within the same broad regions of a solution.
+
+\subsection{Holding coarse position fixed}
+Divide the 256-token window into four consecutive bins of 64. Each contributes exactly 16 labels. The isolated arms enforce nonadjacency. The contiguous arms select one block of length 16 per bin. Selection within each constraint is either random or favors high teacher surprise. All four arms train on the same 2,013 windows with seed zero.
+
+\auditTable{Grouping by selection criterion. Limit gives the number of GSM8K generations reaching the cap. Counts of repairs and losses use the original student's answers.}{\Fragment}
+
+Under high surprise, isolated positions score 1.59 points above blocks on GSM8K and 2.10 below them on MATH. Under random selection the respective differences are 0.46 and $-3.78$. Thus the poor global result cannot be explained by the mere absence of contiguous supervision. Equalizing the number of labels per region changes the comparison.
+
+\subsection{Combining anchors and continuation}
+The full design uses 16 high-surprise anchors, 32 following tokens and 16 uniform positions. Dropping continuation reallocates the budget to 32 anchors and 32 uniform positions. Dropping the uniform component gives three following tokens per anchor. None of these changes holds the number of all other label types fixed.
+
+\auditTable{Hybrid masks with 64 labels per trace. The three designs give similar point estimates on GSM8K, with greater separation on MATH.}{\Hybrid}
+
+\subsection{Should the number of reserved positions vary by trace?}
+The fixed reference reserves 26 positions. The other policies average 26.011 reservations per window, adjusting the count randomly, according to preservation risk, or according to disagreement density. The remaining slots bring each window to 64.
+
+\auditTable{Adaptive counts in a separate single-seed comparison. Fixed 26 is the reference for this experiment.}{\Adaptive}
+
+The density rule records 102 wins and 75 losses against fixed 26. The exact two-sided paired test gives $p=0.05036$ before adjustment for comparing alternatives. The MATH effect is $-0.42$ points. Selecting the density rule after seeing these results would require a new evaluation.
+
+\topic{The eight-position intervention in counts and rates}{dose}
+For an aligned control and a strong alternative, a question contributes $+1$ if only the strong alternative solves it, $-1$ if only the control solves it and zero otherwise. Summing these contributions separately over initial errors and successes gives net repairs and net retained successes. Both groups use the same frozen answer across training seeds.
+
+\auditTable{Comparison of replacement policies in the 1,950-window cohort. Counts pool three seeds. The up-to-16 arm has 48 fixed anchors. Other rows use 56. Early and late choose by within-window order.}{\Dose}
+
+\subsection{Which result replicates?}
+\auditTable{Strong minus aligned for each training seed. Net kept is the change in the number of previously solved questions that remain correct. The final four columns are in percentage points.}{\BySeed}
+
+The net repair count increases in all six fits. The net retained count decreases in three. In Llama seed 1, 23 additional repairs and 17 fewer retained successes yield only six additional correct answers overall. The accuracy gain is 0.45 points, yet the gap between the two conditional effects is 6.20 points. This is why we report both components alongside the aggregate result.
+
+\subsection{A worked calculation}
+For the Qwen comparison, the initial error group has $3\times472=1{,}416$ outcomes and the initial success group has $3\times847=2{,}541$. The gain in repair and retention in percentage points is
+\[
+100\,\frac{606-482}{1{,}416}=8.76,\qquad
+100\,\frac{266-264}{2{,}541}=0.08.
+\]
+Using the pooled denominator gives $100(124+2)/3{,}957=3.18$. Subtracting the two rounded mean accuracies in the main table may instead give 3.19. We compute differences before rounding throughout.
+
+\subsection{What changes when positions move later?}
+The late policy repairs 52 more initial errors and loses 58 fewer initial successes than the early policy. This is a different mixture of changes from replacing aligned targets. Against the highest-surprise strong positions, late selection adds only one net repair across all three seeds. Its remaining 30 net successes come from fewer regressions. A policy can therefore appear to improve repair or retention depending on the alternative used to define the comparison.
+
+\topic{Ranking, spacing and exclusion of moderate positions}{rank}
+All rankings in the first table have access to the same 256-token window. Reserving 32 aligned slots changes the candidate set for the final 32 positions. Whether this matters depends on how many such positions the unrestricted score already selects.
+
+\auditTable{Matched ranking study. The first three numeric columns show GSM8K percentages. Rankings inspired by TIP and DIAL use the offline scores in Appendix~\ref{app:train}.}{\Selectors}
+
+\subsection{Changing the moderate band}
+The controlled swap exchanges about four moderate positions for nearby aligned positions. The full \mix{} rule changes more of the mask. On the smaller Qwen, mean strong count changes from 19.38 to 19.63, moderate count falls from 11.15 to zero and mean maximum gap falls from 7.61 to 7.02. These changes occur together.
+
+\auditTable{Matched two-band runs and moderate swaps. Swap was evaluated on the two Qwen students. The replayed Reserve32 arm belongs to the same comparison as TwoBand.}{\Bands}
+
+Swap minus Reserve32 gives 0.30 [$-0.76$, 1.37] on Qwen3-0.6B and 0.51 [$-0.35$, 1.34] on Qwen3-1.7B. Removing a small set of moderate positions does not resolve the effect of excluding them all. Against the original 48-slot policy, \mix{} wins 267 question--seed outcomes and loses 253, only 14 net wins.
+
+\subsection{Spacing and composition controls}
+\auditTable{First three rows vary how aligned positions are distributed. Final four rows use 1,424 windows meeting all four composition constraints. Comparisons across the two groups change the cohort.}{\Spacing}
+
+A 15.91-token difference in mean maximum gap between spread and cluster has a 0.23-point GSM8K estimate. This result bounds one manipulation of spacing. It cannot rule out an effect when changing the number of high-surprise positions or moving supervision outside the window.
+
+\topic{Which model should supply the target?}{targets}
+Selecting an aligned site and choosing a teacher distribution for it are separate decisions. The target-source experiment chooses 32 high-surprise core positions first. For the remaining 32, the matched teacher and parent arms choose the same evenly spaced aligned positions. The core always receives the teacher's top five probabilities. The extra positions receive either the teacher's distribution or the frozen student's own top five probabilities. The position-mask digests agree between these two arms.
+
+\auditTable{Varying the source of the 32 additional labels. The third arm chooses extra positions with position matching and uses teacher targets. It can also select aligned positions.}{\Targets}
+
+\subsection{How the pilot changed under replication}
+On MATH the teacher arm exceeds the random control by 7.14 points in seed zero. The next two differences are $-0.84$ and $-2.52$. Aggregating the three changes gives 1.26 points. On GSM8K the teacher trails random in the first two seeds and only slightly exceeds it in the third. The matched parent comparison has a different interpretation because it changes only the target source at the additional positions.
+
+\auditTable{Paired effects in points. The first two rows come from the source experiment. The next two use the full two-band mask and the spacing control, respectively. Each contrast uses its own paired evaluation.}{\TargetCI}
+
+\subsection{Three distinct comparisons}
+\paragraph{Parent versus teacher.}
+The parent distribution can constrain changes where the teacher already gives high probability to the student's token. A small estimated advantage of the parent is compatible with the possibility that preserving the student's distribution suffices there. We set no equivalence margin, and the interval permits both a small disadvantage and a meaningful gain.
+
+\paragraph{Soft versus hard.}
+Under the two-band mask the hard target places unit mass on the teacher's top token. The comparison concerns all selected positions. On GSM8K the three-seed mean changes from 73.01\% with hard targets to 74.27\% with soft targets. On MATH the corresponding figures are 70.03\% and 69.33\%. This cannot tell us whether the alternatives matter at the strong sites alone.
+
+\paragraph{Location versus source.}
+The spacing control changes where aligned labels are placed while holding the strong and moderate selections fixed. It helps separate placement from the type of target. The combination of these experiments motivates a narrower future comparison that varies softness only at aligned positions while fixing every location and every strong target. This comparison was not run.
+

@@ -1,0 +1,18 @@
+{
+  "model": "e22_middle_nll_rank_s0",
+  "gen_s": 758.7,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.7165,
+      "mean_tokens": 373.7,
+      "truncated": 61
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.7269,
+      "mean_tokens": 529.8,
+      "truncated": 43
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "c021_adapt_pres_risk_s0",
+  "arm": "adapt_pres_risk",
+  "seed": 0,
+  "n_train_items": 2013,
+  "n_supervised_tokens": 128832,
+  "steps": 167,
+  "train_s": 1016.8,
+  "final_val_kd": 0.34255,
+  "final_val_agree": 0.90327,
+  "val": [
+    {
+      "step": 0,
+      "kd": 0.38509,
+      "top1_agree": 0.89604
+    },
+    {
+      "step": 100,
+      "kd": 0.34765,
+      "top1_agree": 0.90103
+    },
+    {
+      "step": 167,
+      "kd": 0.34255,
+      "top1_agree": 0.90327
+    }
+  ],
+  "shortages": 0,
+  "pos_mask_sha256": "94abf5715758dc49",
+  "mean_k_ord": 26.011,
+  "realized_aligned_pct": 41.93
+}

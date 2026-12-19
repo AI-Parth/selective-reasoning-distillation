@@ -1,0 +1,140 @@
+0 [70.74, 70.96, 71.34] math [68.07, 65.97, 66.39] repair,loss,trunc [207 197 201] [121 108 107] [90 85 85]
+12_5 [72.86, 72.33, 72.48] math [68.07, 70.17, 70.59] repair,loss,trunc [217 218 213] [103 111 104] [70 79 83]
+25 [73.46, 73.46, 73.92] math [72.69, 67.23, 71.01] repair,loss,trunc [211 214 214] [89 92 86] [68 79 74]
+50 [74.37, 73.24, 72.86] math [70.17, 66.81, 70.59] repair,loss,trunc [213 207 216] [ 79  88 102] [71 75 72]
+75 [74.91, 73.46, 73.39] math [69.75, 71.85, 67.23] repair,loss,trunc [224 203 211] [83 81 90] [50 64 51]
+87_5 [73.46, 72.55, 73.39] math [69.75, 69.33, 70.59] repair,loss,trunc [204 196 209] [82 86 88] [41 42 49]
+100 [68.92, 69.22, 68.99] math [68.91, 71.85, 70.59] repair,loss,trunc [147 157 150] [85 91 87] [37 24 30]
+25-0 [2.73, 2.5, 2.58] [2.603, 1.466, 3.74]
+25-0 M [4.62, 1.26, 4.62] [3.501, 0.84, 6.303]
+conditional pp retained/repaired [2.715, 1.377, 4.014] [2.401, 0.141, 4.661] clean net/total 89 103
+50-0 [3.64, 2.27, 1.52] [2.477, 1.188, 3.765]
+50-0 M [2.1, 0.84, 4.2] [2.381, -0.98, 5.602]
+conditional pp retained/repaired [2.637, 1.141, 4.133] [2.189, -0.353, 4.732] clean net/total 79 98
+75-0 [4.17, 2.5, 2.05] [2.906, 1.491, 4.296]
+75-0 M [1.68, 5.88, 0.84] [2.801, -0.28, 6.022]
+conditional pp retained/repaired [3.227, 1.732, 4.762] [2.331, -0.494, 5.085] clean net/total 92 115
+75-25 [1.44, 0.0, -0.53] [0.303, -0.96, 1.567]
+75-25 M [-2.94, 4.62, -3.78] [-0.7, -3.641, 2.241]
+conditional pp retained/repaired [0.512, -0.748, 1.771] [-0.071, -2.825, 2.542] clean net/total 2 12
+100-75 [-5.99, -4.25, -4.4] [-4.877, -6.596, -3.134]
+100-75 M [-0.84, 0.0, 3.36] [0.84, -3.221, 4.762]
+conditional pp retained/repaired [-0.354, -2.086, 1.377] [-12.994, -16.596, -9.463] clean net/total -196 -193
+100-50 [-5.46, -4.02, -3.87] [-4.448, -6.267, -2.678]
+100-50 M [-1.26, 5.04, 0.0] [1.261, -2.661, 5.182]
+conditional pp retained/repaired [0.236, -1.535, 2.007] [-12.853, -16.384, -9.251] clean net/total -181 -176
+100-0 [-1.82, -1.74, -2.35] [-1.971, -3.765, -0.202]
+100-0 M [0.84, 5.88, 4.2] [3.641, -0.56, 7.843]
+conditional pp retained/repaired [2.873, 0.983, 4.801] [-10.664, -14.266, -7.203] clean net/total -103 -78
+87_5-75 [-1.44, -0.91, 0.0] [-0.783, -2.047, 0.48]
+87_5-75 M [0.0, -2.52, 3.36] [0.28, -2.805, 3.361]
+conditional pp retained/repaired [-0.079, -1.378, 1.22] [-2.048, -4.663, 0.636] clean net/total -48 -31
+100-87_5 [-4.55, -3.34, -4.4] [-4.094, -5.787, -2.426]
+100-87_5 M [-0.84, 2.52, 0.0] [0.56, -3.221, 4.342]
+conditional pp retained/repaired [-0.275, -1.928, 1.417] [-10.946, -14.477, -7.556] clean net/total -147 -162
+q17b 25 gsm8k [-0.68, 0.99, 0.68] [0.329, -0.48, 1.137]
+interaction large-small [-3.41, -1.52, -1.9] [-2.274, -3.715, -0.859] replication only [-1.706, -3.336, -0.038]
+conditional [0.522, -0.215, 1.26] [-0.57, -3.561, 2.279]
+q17b 25 math500_l1-3 [2.94, -2.52, -2.52] [-0.7, -2.661, 1.261]
+q17b 25 svamp [2.33, 1.67, 0.67] [1.556, 0.444, 2.778]
+q17b 50 gsm8k [-2.2, 0.61, 0.83] [-0.253, -1.087, 0.607]
+interaction large-small [-5.84, -1.67, -0.68] [-2.729, -4.372, -1.087] replication only [-1.175, -3.071, 0.72]
+conditional [-0.154, -0.952, 0.584] [-0.712, -3.989, 2.422]
+q17b 50 math500_l1-3 [2.94, 0.42, 0.0] [1.12, -1.401, 3.641]
+q17b 50 svamp [0.0, -0.33, 1.0] [0.222, -1.111, 1.556]
+llama32 25 gsm8k [0.38, -0.45] [-0.038, -1.214, 1.175]
+llama32 25 math500_l1-3 [2.52, 2.94] [2.731, 0.0, 5.462]
+llama32 25 svamp [-0.67, -1.67] [-1.167, -3.333, 1.0]
+llama32 50 gsm8k [2.05, 1.14, 0.0] [1.061, -0.253, 2.351]
+llama32 50 math500_l1-3 [5.88, 5.04] [5.462, 2.311, 8.824]
+llama32 50 svamp [3.0, 0.67, 1.67] [1.778, -0.556, 4.111]
+aligned_parent-aligned_teachergsm8k [0.61, 0.0, 1.29] [0.632, -0.48, 1.693]
+aligned_parent-aligned_teachermath500_l1-3 [-2.94, 2.52, 2.52] [0.7, -1.821, 3.221]
+aligned_teacher-random_posmatchedgsm8k [-1.14, -0.38, 0.15] [-0.455, -1.516, 0.581]
+aligned_teacher-random_posmatchedmath500_l1-3 [7.14, -0.84, -2.52] [1.261, -1.12, 3.782]
+projection gsm8k [-1.29, 0.08] [-0.607, -2.161, 0.986]
+adapt_disagree_densitygsm8k [2.05] [2.047, 0.076, 4.094]
+adapt_pres_riskgsm8k [-0.68] [-0.682, -2.654, 1.365]
+random_var_matchedgsm8k [0.08] [0.076, -1.895, 1.895]
+targeted_discordant_pairedgsm8k [0.83] [0.834, -0.91, 2.504]
+uniform_contgsm8k [-0.3] [-0.303, -2.123, 1.516]
+same_mask_teacher_onlygsm8k [0.15] [0.152, -1.668, 1.895]
+error_focusedgsm8k [0.53] [0.531, -1.367, 2.502]
+same mask gsm8k [0.68] [0.682, -0.91, 2.35]
+projection math500_l1-3 [0.0, 2.52] [1.261, -2.521, 5.252]
+adapt_disagree_densitymath500_l1-3 [-0.42] [-0.42, -5.882, 4.622]
+adapt_pres_riskmath500_l1-3 [-1.68] [-1.681, -6.723, 3.361]
+random_var_matchedmath500_l1-3 [0.84] [0.84, -4.202, 5.882]
+targeted_discordant_pairedmath500_l1-3 [-3.36] [-3.361, -7.983, 1.261]
+uniform_contmath500_l1-3 [-3.78] [-3.782, -8.403, 1.261]
+same_mask_teacher_onlymath500_l1-3 [-1.26] [-1.261, -6.303, 3.782]
+error_focusedmath500_l1-3 [-3.78] [-3.782, -8.824, 1.261]
+same mask math500_l1-3 [-2.1] [-2.101, -5.882, 1.681]
+E23 dev splits Counter({'A': 189, 'B': 67})
+files 62
+100 0 MATH minus GSM8K [5.613, 1.171, 10.137] retention minus repair [13.537, 9.635, 17.674]
+net repairs, retention -151 73
+100 75 MATH minus GSM8K [5.718, 1.513, 10.092] retention minus repair [12.64, 8.748, 16.521]
+net repairs, retention -184 -9
+100 87_5 MATH minus GSM8K [4.654, 0.675, 8.725] retention minus repair [10.671, 6.914, 14.534]
+net repairs, retention -155 -7
+75 0 MATH minus GSM8K [-0.105, -3.633, 3.358] retention minus repair [0.897, -2.253, 3.981]
+net repairs, retention 33 82
+25 0 MATH minus GSM8K [0.898, -2.091, 3.849] retention minus repair [0.314, -2.443, 2.85]
+net repairs, retention 34 69
+25 0 seeds unanimous positive,negative 6 0
+50 0 seeds unanimous positive,negative 15 4
+75 0 seeds unanimous positive,negative 16 6
+100 75 seeds unanimous positive,negative 10 42
+dev targeted_discordant_paired [('A', 189, 171), ('B', 67, 53)]
+dev uniform_cont [('A', 189, 173), ('B', 67, 56)]
+dev same_mask_teacher_only [('A', 189, 170), ('B', 67, 52)]
+dev error_focused [('A', 189, 165), ('B', 67, 52)]
+q17b [82.35, 81.51] [82.77, 81.51]
+llama32 [37.82, 39.08] [43.7, 44.12]
+LL MATH base [39.92]
+acc 0 71.013 66.807 worst seed 70.735
+acc 12_5 72.555 69.608 worst seed 72.328
+acc 25 73.616 70.308 worst seed 73.465
+acc 50 73.49 69.188 worst seed 72.858
+acc 75 73.92 69.608 worst seed 73.389
+acc 87_5 73.136 69.888 worst seed 72.555
+acc 100 69.042 70.448 worst seed 68.916
+MATH 100 75 net 6 clean -18 trunc 103 146
+both normal gsm8k [-4.953, -6.596, -3.361]
+both normal math500_l1-3 [-2.521, -5.462, 0.42]
+MATH 100 0 net 26 clean 5 trunc 103 149
+both normal gsm8k [-2.603, -4.271, -0.935]
+both normal math500_l1-3 [0.7, -2.801, 4.065]
+MATH 25 0 net 25 clean 16 trunc 143 149
+both normal gsm8k [2.249, 1.137, 3.361]
+both normal math500_l1-3 [2.241, 0.28, 4.342]
+llama vs base gsm8k [9.515, 7.013, 11.941] [8.946, 6.558, 11.297]
+llama vs base math500_l1-3 [3.992, -1.681, 9.874] [-1.471, -7.563, 4.417]
+llama vs base svamp [7.333, 3.0, 11.667] [6.167, 2.167, 10.333]
+0 0 negative of 28 [(0, 28), (10, 28), (50, 28), (150, 28), (167, 28)] last 1.0
+0 1 negative of 28 [(0, 28), (10, 28), (50, 28), (150, 28), (167, 28)] last 1.0
+0 2 negative of 28 [(0, 28), (10, 28), (50, 28), (150, 28), (167, 28)] last 1.0
+avg 0 [-0.66769    -0.61871667 -0.56384333  0.704091  ]
+50 0 negative of 28 [(0, 28), (10, 28), (50, 27), (150, 28), (167, 28)] last 0.9883
+50 1 negative of 28 [(0, 28), (10, 28), (50, 28), (150, 28), (167, 28)] last 0.9844
+50 2 negative of 28 [(0, 28), (10, 28), (50, 28), (150, 28), (167, 28)] last 0.9805
+avg 50 [-0.68051    -0.52965333 -0.40835333  0.57294167]
+archive files 63
+sparse_topkl repairs, losses [138 153 140] [291 257 267]
+16 slots minus sparse_topkl [20.85, 17.13, 19.33] [19.105, 17.21, 21.026]
+kl_prop repairs, losses [209 195 180] [ 84  99 104]
+16 slots minus kl_prop [-0.23, 1.97, 3.94] [1.895, 0.48, 3.311]
+fixed_64 repairs, losses [173 186 184] [99 96 96]
+16 slots minus fixed_64 [3.64, 2.43, 3.03] [3.033, 1.491, 4.625]
+random_alloc repairs, losses [187 187 180] [ 99 101  98]
+16 slots minus random_alloc [2.58, 2.73, 3.49] [2.932, 1.566, 4.296]
+E5 recovery [17.21, 15.112, 19.308] retention/repair [20.779, 18.221, 23.298] [10.805, 7.274, 14.407]
+E5 correct negative loss components 528 153
+75 fix,keep,all [0.42105263 0.96869385 0.88681263]
+87_5 fix,keep,all [0.39356725 0.97422046 0.88829803]
+100 fix,keep,all [0.26081871 0.98674443 0.88825182]
+E23 mining pool Counter({'A': 1503, 'B': 497})
+E23 unique text crossovers 0
+E23 mine vs test 0
+files total 75

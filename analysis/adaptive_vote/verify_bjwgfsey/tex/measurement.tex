@@ -1,0 +1,31 @@
+\section{What Counts as Agreement?}\label{sec:checks}
+An answer parser acts before the stopping decision. Two outputs can agree under one extraction rule and disagree under another. On long reasoning traces this changes the number of solutions the policy reads, even when the underlying text and the grade assigned to every solution remain fixed.
+
+\begin{table}[t]
+\caption{MATH sensitivity to grouping and eligibility. Each row recomputes both policies with the indicated rule. Costs are output tokens per question. A dash in the first column repeats the stream above. Excluding length-1,024 votes still charges for every response.}
+\label{tab:parser}
+\centering\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+\toprule
+&&\multicolumn{2}{c}{\M{}}&\multicolumn{2}{c}{\Lk{8}}\\
+\cmidrule(lr){3-4}\cmidrule(l){5-6}
+&Eligible keys &Acc.&Cost&Acc.&Cost\\\midrule
+A&Original&81.51&3,189&81.51&3,059\\
+--&Box or number&80.67&2,633&80.25&2,967\\
+--&Box only&82.77&3,072&82.77&2,979\\
+--&Original, $<1024$&83.61&3,058&82.77&2,982\\
+B&Box or number&81.09&2,694&81.51&2,974\\
+--&Same, $<1024$&84.03&3,310&84.03&3,010\\
+\bottomrule
+\end{tabular*}
+\end{table}
+
+\paragraph{Changing only the answer groups.}
+Regrouping stream A with B's parser moves GSM8K accuracy from 81.88\% to 81.73\% and MATH from 81.51\% to 80.67\%. On MATH, 22 questions stop earlier, saving 160,148 tokens. Fifteen stop later, adding 27,905. The other 201 retain the same stopping time. Mean cost drops by 556 tokens, enough to move the comparison with \Lk{8} from a 4.2\% cost increase to an 11.3\% saving. Requiring a complete box removes much of that change (Table~\ref{tab:parser}). Appendix~\ref{app:parser} documents a case where two unfinished derivations produce an apparent consensus.
+
+\paragraph{Abstaining at the length limit.}
+A response that hits the limit can still contain the right answer. We therefore treat removal of its vote as a sensitivity test. In A, 21 winning MATH representatives have length 1,024 and one is graded correct. In B, three of 33 are graded correct. Excluding all such votes recovers six answers and loses one in A ($p=0.125$), then recovers ten and loses three in B ($p=0.092$). Seven and eleven questions, respectively, have no eligible answer in sixteen draws and count as wrong.
+
+The resulting 83.61\% and 84.03\% are exploratory. On B, excluding these votes adds 616 tokens per question and yields the same number correct as \Lk{8} with the same exclusion. An apparent improvement in accuracy can coexist with less efficient inference. For GSM8K, the advantage over exact exit stays between 21\% and 24\% under every grouping and eligibility check in Appendix~\ref{app:parser}.
+
+\section{Robustness and Practical Limits}

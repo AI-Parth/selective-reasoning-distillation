@@ -1,0 +1,16 @@
+{
+  "mode": "main",
+  "e2_split_b_total_eligible": 588,
+  "e2_split_b_selected": 524,
+  "e2_split_b_zero_split_a_overlap_verified": true,
+  "gsm8k_test_total_eligible": 1163,
+  "gsm8k_test_selected": 512,
+  "gsm8k_test_exclusions": {
+    "val_not_found_in_clean_line": 21,
+    "non_positive_int_intermediate": 31,
+    "intermediate_equals_gold": 21,
+    "fewer_than_2_verified_steps": 83
+  },
+  "e2_problem_ids_sha256": "fa60984873e3bd531b89cbf9696c9d53e8083a905dc6545a8f3feca8b666bb4c",
+  "gsm_problem_ids_sha256": "f9aa2dee6f889f4dc5601646380c7dfda2670ae4bb310a3428bfc9190a440842"
+}

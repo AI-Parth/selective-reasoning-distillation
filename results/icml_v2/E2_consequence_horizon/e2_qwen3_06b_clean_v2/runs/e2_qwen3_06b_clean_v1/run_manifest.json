@@ -1,0 +1,18 @@
+{
+  "experiment_id": "E2_consequence_horizon",
+  "run_id": "e2_qwen3_06b_clean_v1",
+  "completed_at_utc": "2026-12-13T07:35:51Z",
+  "files": [
+    "compute.json",
+    "config.json",
+    "counterfactual_pairs.jsonl",
+    "environment.json",
+    "hidden_features.npz",
+    "metrics.json",
+    "predictions.jsonl",
+    "stderr.log",
+    "stdout.log",
+    "token_features.npz",
+    "training_log.jsonl"
+  ]
+}

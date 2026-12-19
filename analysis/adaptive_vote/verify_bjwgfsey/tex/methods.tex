@@ -1,0 +1,47 @@
+\section{Experimental Design}
+\subsection{Checkpoints and questions}
+The main model is Qwen3-0.6B \citep{qwen} with a merged rank-32 low-rank adapter \citep{hu2022lora}. The training set contains a greedy and a sampled response to each of 5,604 GSM8K and 2,665 MATH training questions. Qwen3-8B scores the student prefixes. At every generated position we minimize cross-entropy against the teacher's renormalized top-five probabilities. The resulting 16,538 trajectories contain 5,041,397 supervised positions before epoch repetition. We also evaluate the unadapted student and a GSM8K-only adapter. Appendix~\ref{app:training} details the training records.
+
+We use all 1,319 GSM8K test questions \citep{gsm} and the 238 MATH-500 problems labeled levels 1--3 \citep{math,lightman}. We use MATH below for this subset. The other 262 problems have no part in the reported percentages. We keep the tasks separate because their difficulty and response lengths differ. A secondary check uses the 300-question test split of SVAMP \citep{svamp} available in the second stream.
+
+\subsection{Ordered solution streams}
+For each question, stream A contains 16 solutions sampled with vLLM \citep{vllm} at temperature 0.7, nucleus probability 0.95 and a limit of 1,024 generated tokens per solution. The user prompt asks for a step-by-step solution and a boxed answer. Greedy evaluations use temperature zero. Stream B is a later collection using the same mixed checkpoint and nominal sampling settings. The sampling requests use seeds 3 and 3001, respectively. Separate streams reuse test questions and trained weights. They cannot estimate training-seed variability.
+
+Stream A groups solutions by the string returned from the last element of the Math-Verify parse \citep{verify}. Stream B uses the final boxed expression with a numeric fallback. We retain each candidate's archived automatic grade in both. No grade enters the voting policy. To separate grouping effects from changes in the generations, we also apply B's grouping function to A's raw texts. Section~\ref{sec:checks} reports how much that changes cost.
+
+\subsection{A common decision protocol}
+Write $a_{ij}$ for the answer key of solution $j$ to question $i$, $\ell_{ij}$ for its generated length and $y_{ij}$ for its binary grade. Each nonempty key gets one vote. A missing key consumes its full token count and casts no vote. The winning key has largest count, with ties resolved by the earliest occurrence in the prefix. We score the first occurrence of that key, even if a later occurrence has a different grade. A prefix with no valid answer at the cap scores zero.
+
+Let $u_t$ and $v_t$ be the largest and second-largest counts after draw $t$, padding absent counts with zero. For margin $m$ and cap $H$ we stop at
+\begin{equation}
+ \tau_{m,H}=\min\big(\{t\leq H:u_t-v_t\geq m\}\cup\{H\}\big).
+ \label{eq:stop}
+\end{equation}
+\M{} denotes $(m,H)=(2,16)$ and \T{} denotes $(3,16)$. \V{$H$} always votes over the first $H$ positions. All rules see the same candidate order for each question and stream. We charge
+\begin{equation}
+ C_i(\tau)=\sum_{j=1}^{\tau_i}\ell_{ij},
+ \qquad S(P,Q)=1-\frac{\sum_i C_i(P)}{\sum_i C_i(Q)}.
+ \label{eq:cost}
+\end{equation}
+This includes the first solution, losing votes and responses that reach the length limit. It excludes prompts, training, loading and serving overhead. All 16 candidates were generated in the historical runs. Savings estimate the output tokens an incremental implementation would avoid.
+
+\subsection{An exact early exit for the fixed vote}
+Let $w$ lead at time $t$ under the tie rule, $c_a$ be a key's count and $f_a$ its first position. With $r=H-t$ remaining slots, define the strongest rival score
+\begin{equation}
+ b_t=\max\big(\{0\}\cup
+ \{c_a+\mathbf{1}[f_a<f_w]:a\ne w\}\big).
+\end{equation}
+Only observed keys enter the inner set. The zero accounts for an unseen rival. Our implementation, \Lk{$H$}, stops when a valid leader exists and
+\begin{equation}
+                   c_w\ \geq\ b_t+r.
+ \label{eq:lock}
+\end{equation}
+It otherwise reads through the cap.
+
+\paragraph{Why this is exact.}
+A rival can gain at most $r$ votes. An earlier rival wins a tie, hence its extra unit in $b_t$. A later or unseen rival must strictly exceed $c_w$. Equation~\ref{eq:lock} prevents both events. When it fails, giving all remaining votes to a maximizing rival can overturn the leader. The first occurrence of a winning key cannot move, so its representative grade also stays fixed. The argument uses immutable answer keys, unit votes and fixed order.
+
+A useful special case follows. At cap four, the two-vote rule can stop after two draws only on two identical valid answers. A rival can at best tie and will lose by first appearance. At three draws a two-vote lead survives the final draw. Thus the rule with cap four always reproduces \V{4}. It can still read more samples than \Lk{4}. Appendix~\ref{app:examples} gives concrete examples.
+
+\subsection{Uncertainty and checks}
+We compare policies within questions. We resample whole questions 10,000 times per task and report percentile 95\% intervals for accuracy differences and token ratios. We also give two-sided exact McNemar tests for selected paired comparisons. These are exploratory, unadjusted analyses of repeatedly examined benchmarks. Intervals condition on the fitted model, grading procedure and available streams. A separate order experiment permutes each question's 16 candidates without replacement. Neither procedure supplies independent training runs.

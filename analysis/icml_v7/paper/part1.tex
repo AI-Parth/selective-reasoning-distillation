@@ -1,0 +1,102 @@
+\input{tables}\captionsetup{hypcap=false}
+\newcommand{\auditTable}[2]{\par\medskip\noindent\begin{minipage}{\linewidth}\centering\captionof{table}{#1}\small #2\end{minipage}\par\medskip}
+\newcommand{\auditPlot}[2]{\par\medskip\noindent\begin{minipage}{\linewidth}\centering#2\captionof{figure}{#1}\end{minipage}\par\medskip}
+\newcommand{\topic}[2]{\clearpage\pdfbookmark[1]{#1}{sec#2}\section{#1}\label{app:#2}}
+\topic{How far should a fixed set of labels extend?}{horizon}
+The first intervention changes the distance between the first and last supervised tokens. It keeps the number of supervised positions at 32. This matters because a longer fully labelled window would also purchase more teacher targets. We use this smaller budget only for the horizon studies and explicitly identified controls.
+
+\subsection{Separating the starting position from the span}
+For a start $u$ and span $w$, the selected indices are $u+\mathrm{round}(j(w-1)/31)$ for $j=0,\ldots,31$. At $w=32$ they are consecutive. At $w=256$ they sample roughly every eighth token. Each trace supplies either the first strong position or a random start with room for 256 tokens. For a given trace and seed the random start is the same across spans. All four arms use 2,013 failed traces, giving 64,416 labels per epoch.
+
+\auditTable{Original window study. The three seed columns give GSM8K accuracy in percent. The last two columns give three-seed means.}{\Horizon}
+
+\auditTable{Long minus short span in percentage points. The first two rows use the original archive. The final two rows use only the common problem and sampling indices described below.}{\LongShort}
+
+The longer span improves GSM8K for both kinds of starting position. With a first-strong start, the improvement is 2.98 points. The random-start improvement is 2.43. The difference of these two estimates is only 0.55 points. The same fixed labels may be valuable because they reach later parts of the trajectory, even if the start is chosen without consulting the teacher. Spacing and the amount of context covered vary together here.
+
+\subsection{Common problem and sampling indices}
+We identify 640 eligible problem and sampling-index pairs shared by Qwen3-0.6B and Qwen3-1.7B on 457 problems. Each model uses its own generated tokens and teacher scores. This gives 20,480 supervised positions per epoch in each arm. The matching removes one source of variation in training content but cannot equalize the solutions that the students generate.
+
+\auditTable{Matched-index experiment. Each start and span is trained on the same problem indices within both model sizes. GSM8K and MATH are graded separately.}{\Matched}
+
+The smaller model's first-strong gain falls from 2.98 to 1.49 points on the restricted cohort. The larger model gains 0.28. Both matched intervals include zero. Selecting problems on which both models produce eligible failures changes the distribution of examples. This comparison gives little basis for predicting a student's preferred span from its parameter count alone.
+
+\topic{Predicting the consequence of a substitution}{prediction}
+A long window can make the outcome of a substitution easier to predict. Does that mean we can use the predicted time to resolution to allocate more distant labels? We separate prediction on observed continuations from training on a group of traces chosen in advance.
+
+\subsection{Two different substitution protocols}
+The local-imitation diagnostic in Section~\ref{sec:global} starts from failed archived solutions. It records 570 successful teacher substitutions among 2,349 sites on 588 diagnostic questions. A separate paired experiment generates both an original-token and a substituted-token continuation. The paired experiment has 2,398 training pairs from 600 questions and 2,349 diagnostic pairs from 588 questions. On the diagnostic split the original branch ends correctly 36 times and the substituted branch 558 times. The paired repair label requires an incorrect original and correct substituted branch. The distinction matters because generating the original branch again can change its outcome.
+
+\auditPlot{Predicting whether a substitution repairs the solution as more continuation tokens become visible. Points are taken from the archived classifier evaluation. Horizontal spacing marks successive preview lengths.}{
+\begin{tikzpicture}[x=1pt,y=1pt,font=\small,text=ink]
+\foreach \v in {50,60,70,80}{\draw[grid](33,{3.5*(\v-50)})--(419,{3.5*(\v-50)});\node[left] at (30,{3.5*(\v-50)}){0.\v};}
+\foreach \i/\k in {0/0,1/4,2/8,3/16,4/32,5/64,6/128,7/256}{\node at ({43+52*\i},-11){\k};}
+\draw[sea,very thick] plot[mark=*] coordinates {(43,16.2)(95,25.3)(147,26.6)(199,26.7)(251,39.7)(303,51.7)(355,72.6)(407,103.7)};
+\draw[rust,thick,dashed] plot[mark=square*] coordinates {(43,12.2)(95,16.0)(147,20.8)(199,28.9)(251,35.3)(303,42.9)(355,67.3)(407,94.7)};
+\node[sea,right] at (46,92){Diagnostic split};
+\node[rust,right] at (46,76){Training split, out of fold};
+\node at (222,-26){Continuation tokens observed};
+\node[rotate=90] at (-7,55){AUROC};
+\end{tikzpicture}}
+
+A logistic classifier applied to archived features at each preview length attains diagnostic AUROC 0.546 at the fork and 0.796 by 256 tokens. By then it can observe much of a solution. A prospective policy would have to pay for that information or estimate it earlier. Using features available through eight tokens, the rank correlation with the earliest stable prediction time is only 0.147. Predicting the integrated uncertainty of the trajectory is easier (0.806), but this is a different target.
+
+\subsection{Does a predicted long horizon identify a larger benefit?}
+The retrospective groups contain 285 rollouts each. Prospective groups use 458 each from a disjoint pool. Every rollout supplies 32 labels. We fit one adapter per group and span with seed zero. The two groups of analyses differ in which information was available at assignment.
+
+\auditTable{GSM8K accuracy at span 32 and 256, their paired difference with interval, and the corresponding change on MATH. Each interval conditions on one pair of fitted models.}{\Predict}
+
+The prospective ordering goes against the proposed targeting rule. The long-span benefit is 1.82 points in the low group and 0.61 in the high group. Every interval crosses zero. Observing additional context improves discrimination of past substitutions, but the predicted grouping has yet to identify where longer supervision pays off.
+
+\topic{Position, direction and an auxiliary preservation loss}{offsets}
+A random starting position can fall later than the first disagreement. It can also select a different type of operation, even at the same absolute index. These seed-zero controls vary which part of a failed trace receives the 32 labels. Each block is a separate experiment. We compare arms within blocks because the eligibility rules and available starting positions can change.
+
+\subsection{Matching position}
+The matched random control draws from the empirical distribution of first-strong locations. The maximum-divergence control starts at a low-probability observed token with sufficient room to continue. The uniform arm spreads labels across the rollout. A value of 32 or 256 in the table gives the nominal span of the study. Limit counts responses terminated at the generation limit on GSM8K. Repairs and losses are relative to the frozen 0.6B base throughout.
+
+\auditTable{Starting position controls. Accuracy is in percent. Counts are over 1,319 GSM8K questions in one run.}{\Offsets}
+
+At span 32, matching the marginal position distribution gives 68.84\%, versus 67.02\% at the first strong token. The comparison leaves the mathematical role of each position uncontrolled. Matching a histogram of positions is insufficient to match the prefixes that precede the labels.
+
+\subsection{Which side of the disagreement?}
+The directional comparison uses short windows before, after or around the disagreement. A separate random window provides a reference. With a single seed, the main use of this comparison is to identify where the interpretation is sensitive to a control.
+
+\auditTable{Direction of a 32-position window. The post-disagreement advantage over random is 0.22 points.}{\Direction}
+
+\subsection{Adding an explicit penalty}
+A different approach adds a loss on aligned tokens to a 32-position targeted objective, $\mathcal L_{\rm targeted}+\lambda\mathcal L_{\rm preserve}$. The targeted count remains 64,416 per epoch, but positive $\lambda$ provides an additional signal. It would be misleading to compare this directly with the fixed 64-position study as though the labelled sets were identical.
+
+\auditTable{Preservation regularization on the same 2,013 failed traces. Zero removes the penalty.}{\Reg}
+
+
+
+\topic{Separating allocation across traces from token ranking}{allocation}
+The allocation study spends 128,832 labels per epoch in every arm. The global rule ranks positions from the full eligible continuations. The remaining five policies select a contiguous prefix of the first-strong window. Their difference is the length assigned to each trace.
+
+\subsection{Alternative trace scores}
+Fixed 64 assigns the same length to each trace. Random allocation varies length without a content-based priority. The persistence score uses the fraction of strong positions in the first 32 tokens ($e$) and in the remaining 224 ($l$), together with the first-strong index $u$. Its priority before ranking is
+\[
+ 0.5\,\frac{l}{e+0.05}+3l+\frac{0.2}{1+u/64}.
+\]
+The learned rule scores traces using estimates from the training-side substitution study. The mean-surprise rule is \spanpol{}. These alternatives check whether accounting for the likelihood of a downstream correction offers a clear improvement over a simple baseline.
+
+\auditTable{Allocation results by seed. The middle three columns are GSM8K percentages. Final columns average the same fitted seeds for each benchmark.}{\Alloc}
+
+\auditTable{Answer transitions across the three seeds. Repairs and losses are totals over 1,416 initial errors and 2,541 initial successes. Rates and accuracies are percentages.}{\AllocTrans}
+
+\subsection{How much can we attribute to varying the length?}
+Across seeds, fixed spans recover 112 more previously missed answers than global selection and lose 524 fewer prior successes. Moving from fixed to variable surprise-weighted spans adds 41 more repairs and prevents four further losses. The incremental change thus has a different composition from the initial recovery. The confidence interval for this incremental gain includes zero.
+
+\auditPlot{Accounting for the net difference in GSM8K question--seed outcomes. Each bar is partitioned by the base answer. The second bar uses the same horizontal scale.}{
+\begin{tikzpicture}[x=.45pt,y=1pt,font=\small,text=ink]
+\node[left] at (0,46){Fixed minus global};
+\node[left] at (0,20){Span minus fixed};
+\fill[sea] (0,38) rectangle (112,54);\fill[rust] (112,38) rectangle (636,54);
+\fill[sea] (0,12) rectangle (41,28);\fill[rust] (41,12) rectangle (45,28);
+\node[white] at (56,46){112};\node[white] at (374,46){524};
+\node[right] at (54,20){41 repairs and 4 retained};
+\node[sea,right] at (0,-3){Additional repairs};\node[rust,right] at (254,-3){Fewer regressions};
+\end{tikzpicture}}
+
+
+

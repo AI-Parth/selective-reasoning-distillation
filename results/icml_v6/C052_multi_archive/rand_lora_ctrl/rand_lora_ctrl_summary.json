@@ -1,0 +1,64 @@
+{
+  "experiment_id": "c052-88-rand-lora-perturbation-ctrl",
+  "ref_adapter": "c052_arch1_Strong8_s11",
+  "wall_s": 1480.6,
+  "runs": [
+    {
+      "model": "rand_lora_normmatched_s101",
+      "seed": 101,
+      "n_layers_matched": 196,
+      "max_layer_norm_err": 2e-06,
+      "eval_s": 558.2,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.6406,
+          "truncated": 11
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.6723,
+          "truncated": 18
+        }
+      }
+    },
+    {
+      "model": "rand_lora_normmatched_s202",
+      "seed": 202,
+      "n_layers_matched": 196,
+      "max_layer_norm_err": 2e-06,
+      "eval_s": 566.7,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.6406,
+          "truncated": 7
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.6681,
+          "truncated": 18
+        }
+      }
+    },
+    {
+      "model": "rand_lora_normmatched_s303",
+      "seed": 303,
+      "n_layers_matched": 196,
+      "max_layer_norm_err": 2e-06,
+      "eval_s": 496.0,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.6437,
+          "truncated": 9
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.6849,
+          "truncated": 19
+        }
+      }
+    }
+  ]
+}

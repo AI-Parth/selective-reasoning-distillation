@@ -1,0 +1,23 @@
+{
+  "model": "qwen3-1.7b-nf4",
+  "hf_id": "Qwen/Qwen3-1.7B",
+  "quant": "bnb-nf4 (local RTX 5070, HF transformers)",
+  "mode": "full",
+  "weights_gpu_gb": 1.26,
+  "load_s": 8.7,
+  "gen_s": 6188.2,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.7604,
+      "mean_tokens": 305.5,
+      "truncated": 16
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.7815,
+      "mean_tokens": 476.7,
+      "truncated": 28
+    }
+  }
+}

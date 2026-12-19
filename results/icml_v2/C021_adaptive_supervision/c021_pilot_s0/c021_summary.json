@@ -1,0 +1,108 @@
+{
+  "experiment_id": "C021_adaptive_supervision_pilot",
+  "seed": 0,
+  "wall_s": 4131.6,
+  "val_selected_winner": "random_var_matched",
+  "runs": [
+    {
+      "name": "c021_adapt_disagree_density_s0",
+      "arm": "adapt_disagree_density",
+      "total_s": 1885.1,
+      "tokens": 128832,
+      "mean_k_ord": 26.011,
+      "realized_aligned_pct": 43.64,
+      "pos_mask_sha256": "185400bcf4af0dca",
+      "final_val_kd": 0.34153,
+      "final_val_agree": 0.90379,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.746,
+          "mean_tokens": 383.8,
+          "truncated": 69
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.6975,
+          "mean_tokens": 557.4,
+          "truncated": 51
+        }
+      }
+    },
+    {
+      "name": "c021_adapt_pres_risk_s0",
+      "arm": "adapt_pres_risk",
+      "total_s": 1902.8,
+      "tokens": 128832,
+      "mean_k_ord": 26.011,
+      "realized_aligned_pct": 41.93,
+      "pos_mask_sha256": "94abf5715758dc49",
+      "final_val_kd": 0.34255,
+      "final_val_agree": 0.90327,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7187,
+          "mean_tokens": 387.9,
+          "truncated": 77
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.6849,
+          "mean_tokens": 553.3,
+          "truncated": 52
+        }
+      }
+    },
+    {
+      "name": "c021_random_var_matched_s0",
+      "arm": "random_var_matched",
+      "total_s": 1832.2,
+      "tokens": 128832,
+      "mean_k_ord": 26.011,
+      "realized_aligned_pct": 50.31,
+      "pos_mask_sha256": "3675526e9c31bde6",
+      "final_val_kd": 0.33728,
+      "final_val_agree": 0.90534,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7263,
+          "mean_tokens": 377.2,
+          "truncated": 66
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.7101,
+          "mean_tokens": 534.9,
+          "truncated": 47
+        }
+      }
+    },
+    {
+      "name": "c021_fixed_26_matched_s0",
+      "arm": "fixed_26_matched",
+      "total_s": 1916.2,
+      "tokens": 128832,
+      "mean_k_ord": 26.0,
+      "realized_aligned_pct": 45.88,
+      "pos_mask_sha256": "059f5fa01f7c668e",
+      "final_val_kd": 0.34028,
+      "final_val_agree": 0.90432,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7255,
+          "mean_tokens": 386.2,
+          "truncated": 70
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.7017,
+          "mean_tokens": 546.0,
+          "truncated": 48
+        }
+      }
+    }
+  ]
+}

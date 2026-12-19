@@ -1,0 +1,22 @@
+{
+  "id": "parthasati/small-model-e14-pilot",
+  "title": "small-model-e14-pilot",
+  "code_file": "e14_pilot.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "parthasati/small-model-rollouts",
+    "parthasati/small-model-students"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "parthasati/small-model-e2-consequence",
+    "parthasati/small-model-e5-cgd",
+    "parthasati/small-model-matched-spans"
+  ],
+  "model_sources": []
+}

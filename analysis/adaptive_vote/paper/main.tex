@@ -1,0 +1,81 @@
+\documentclass{article}
+\usepackage{microtype}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\newcommand{\theHalgorithm}{\arabic{algorithm}}
+\usepackage{icml2027}
+\usepackage{amsmath,amssymb}
+\newcommand{\M}{\textsc{Lead-2}}
+\newcommand{\T}{\textsc{Lead-3}}
+\newcommand{\V}[1]{\textsc{Vote-#1}}
+\newcommand{\Lk}[1]{\textsc{Exact-#1}}
+\newcommand{\R}{\textsc{Repeat}}
+\newcommand{\CI}[2]{$[#1,\,#2]$}
+\icmltitlerunning{When Can a Small Reasoning Model Stop Sampling?}
+\begin{document}
+\twocolumn[
+\icmltitle{When Can a Small Reasoning Model Stop Sampling?\texorpdfstring{\\}{ }Accounting for the Cost of Adaptive Self-Consistency}
+\begin{icmlauthorlist}
+\icmlauthor{Anonymous}{anon}
+\end{icmlauthorlist}
+\icmlaffiliation{anon}{Anonymous Institution}
+\icmlcorrespondingauthor{Anonymous}{anonymous@example.org}
+\icmlkeywords{Adaptive self-consistency, mathematical reasoning, test-time computation, knowledge distillation}
+\vskip 0.3in
+]
+\printAffiliationsAndNotice{}
+\begin{abstract}
+How much computation does adaptive voting save once the fixed vote can also stop early? We replay ordered solutions from a distilled Qwen3-0.6B model. Stopping at a two-vote lead, with a cap of 16, raises accuracy over greedy decoding from 75.97\% to 81.88\% on GSM8K and from 75.63\% to 81.51\% on the 238 level 1--3 items of MATH-500. Relative to generating eight solutions, it saves 49\% and 24\% of output tokens. An exact implementation of the eight-vote baseline can skip every suffix that cannot change the winner. Against that implementation, savings fall to 23\% on GSM8K and reverse to a 4\% cost increase on the MATH subset. There, 38 questions consume 63\% of adaptive tokens. Allowing draws nine through sixteen fixes two answers and loses one. A second stream preserves the GSM8K savings and leaves the MATH cost comparison uncertain. These results separate the benefits of changing the voting rule from those of executing an existing vote efficiently.
+\end{abstract}
+
+\section{Introduction}
+Suppose a small language model produces the same answer to a mathematics problem four times. An eight-vote system that breaks ties by first appearance already knows its decision. Even if all four remaining answers favor a single rival, that rival loses the tie. A system that commits after just two identical answers leaves six opportunities for a reversal. Both systems save samples on easy questions. Only one risks changing the eight-vote answer.
+
+Self-consistency aggregates answers across sampled reasoning paths \citep{wang2023sc}. Several adaptive variants use the observed vote to decide when to stop \citep{aggarwal2023adaptive,esc,f2r}. A common reference point is the cost of generating a fixed number of complete solutions. This comparison combines two kinds of savings. One comes from reading fewer solutions while preserving the vote. The other comes from accepting a different decision rule. Only the latter requires a judgment about how much accuracy to risk.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{savings.pdf}
+\caption{Changing the baseline changes the savings. Both baselines return the same eight-vote answer on every question. The second stops when no possible suffix can overturn that answer. A and B are separate sample streams on the same questions. Bars show paired 95\% bootstrap intervals. MATH denotes levels 1--3 throughout.}
+\label{fig:headline}
+\end{figure}
+
+We study this distinction on a 0.6B-parameter student trained on its own mathematical solutions with teacher supervision. In our main rule, \M{}, the most frequent answer must lead its nearest competitor by two votes. The model generates ordinary step-by-step responses with its thinking mode disabled. Adaptation takes place \emph{between complete solutions}. The rule has no access to a teacher, verifier, gold answer or hidden state at inference.
+
+Our first finding is that the answer depends on the benchmark even when the accuracy comparison looks identical. On the original stream, \M{} gets one more GSM8K question right than an eight-vote baseline and the same number right on MATH. Yet a comparison against exact early exit gives very different costs (Figure~\ref{fig:headline}). A second stream reproduces the direction and size of the GSM8K saving. On MATH even its sign depends on the stream.
+
+Our second finding concerns the price of disagreement. At a fixed distribution of sample counts, the adaptive policy spends more tokens than a random assignment of those counts. Questions that receive many samples also tend to elicit long solutions. We measure this association by reassigning budgets in expectation and then compare accuracy with a separate fixed policy matched on mean tokens. The two controls answer different questions.
+
+Finally, we locate the decisions behind the result. With a four-sample cap, the two-vote rule returns exactly the four-vote winner. Increasing the cap to eight improves accuracy on both streams of both tasks. The additional value of increasing it to sixteen is much less consistent. We provide the ordered vote groups, lengths and correctness labels needed to check these comparisons without generating new solutions.
+
+\section{Prior Work and Scope}
+\paragraph{Sampling for mathematical reasoning.}
+Chain-of-thought prompting elicits intermediate computations \citep{wei}. Sampling several paths and aggregating their answers can improve reliability even when individual paths contain mistakes \citep{wang2023sc,minerva}. Learned verifiers offer another way to select among solutions \citep{gsm,lightman}. Our primary comparison fixes the generated paths and uses only the identities and order of their final answers. A correct answer in the set is an opportunity for a selector.
+
+\paragraph{Adaptive stopping.}
+Adaptive-Consistency estimates how strongly the observed counts favor the leader \citep{aggarwal2023adaptive}. Early-Stopping Self-Consistency monitors agreement within windows \citep{esc}. First-to-Repeat stops when any answer appears twice \citep{f2r}. The last rule and \M{} agree on the prefix $A,A$. On $A,B,A$, the first repeat has arrived but the leader is only one vote ahead. We compare these choices on common prefixes. A constant lead is a simple heuristic in this established family. The contribution here is the controlled comparison of its costs and decisions.
+
+\paragraph{What a stopping guarantee means.}
+Sequential methods can give probabilistic guarantees under assumptions on the evidence process \citep{sequential}. We ask a finite question. Could any completion of the remaining slots change the vote? The resulting certificate holds for arbitrary suffixes, even if draws are dependent. It guarantees agreement with a chosen finite vote. That vote may be wrong.
+
+\paragraph{Where to spend computation.}
+The return on inference computation varies with problem difficulty \citep{snell}. Recent work learns the marginal benefit of another answer relative to a forecast of its cost \citep{alloc}. Confidence can also guide filtering during or after generation \citep{fu2025deepconf}. Here a stopping time induces a distribution of budgets without fitting an allocator. A replay can measure the cost of that assignment separately from the cost of the budget distribution itself. It also lets us change the answer parser, an important source of variation in reasoning evaluation \citep{extract}.
+
+\paragraph{The student.}
+Knowledge distillation transfers information from teacher distributions \citep{hinton}. Training on student-generated prefixes exposes a teacher to the states the student visits \citep{agarwal2024gkd}. We use an existing frozen collection of such trajectories. Comparing three checkpoints places the voting results in context. It does not isolate the effect of dataset composition from training duration. Appendix~\ref{app:old} traces the earlier experiments with branching and prefix pruning.
+
+\input{methods}
+\input{results}
+\section*{Impact Statement}
+Reducing unnecessary generations can lower the output volume of a reasoning service. The effect on energy, latency and user cost depends on implementation. Repeated wrong answers can agree, and automated final-answer checks say little about the quality of a mathematical explanation. An educational system should evaluate the steps it shows students separately and provide a way to challenge confident errors. Resource comparisons should specify which questions, model modes and stopping implementations they cover.
+
+\section*{AI Disclosure Statement}
+Gemini assisted with prior experiment implementation, execution and summaries. OpenAI Codex inspected archived records and code, implemented the replay, alternative policies and statistical analyses, reviewed related literature, and drafted and typeset this manuscript and its figures. Checks included comparing saved texts and lengths with cached records, direct and vectorized replay of the voting decisions, and verifying exact early exits against the corresponding fixed winners. The reanalysis uses archived automatic grades. It does not include independent human grading or new model training.
+\bibliography{references,related}
+\bibliographystyle{icml2027}
+\clearpage
+\appendix
+\onecolumn
+\input{appendix}
+\end{document}

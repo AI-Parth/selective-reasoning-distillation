@@ -1,0 +1,43 @@
+{
+  "name": "c004_uniform_cont_s0",
+  "arm": "uniform_cont",
+  "seed": 0,
+  "steps": 147,
+  "train_s": 799.7,
+  "eval_s": 715.6,
+  "mask_audit": {
+    "arm": "uniform_cont",
+    "n_items": 1024,
+    "total_labels": 65536,
+    "teacher_labels": 65536,
+    "parent_labels": 0,
+    "shortages": 0,
+    "mask_sha256": "1803808dadd21eab"
+  },
+  "by_bucket": {
+    "dev::gsm8k": {
+      "n": 192,
+      "acc": 0.8385,
+      "mean_tokens": 316.1,
+      "truncated": 2
+    },
+    "dev::math": {
+      "n": 64,
+      "acc": 0.7656,
+      "mean_tokens": 487.9,
+      "truncated": 8
+    },
+    "test::gsm8k": {
+      "n": 1319,
+      "acc": 0.7574,
+      "mean_tokens": 335.9,
+      "truncated": 35
+    },
+    "test::math500_l1-3": {
+      "n": 238,
+      "acc": 0.7059,
+      "mean_tokens": 533.3,
+      "truncated": 43
+    }
+  }
+}

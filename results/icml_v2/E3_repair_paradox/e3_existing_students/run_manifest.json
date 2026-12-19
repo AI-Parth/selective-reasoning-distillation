@@ -1,0 +1,17 @@
+{
+  "experiment_id": "E3_repair_paradox",
+  "run_id": "e3_existing_students",
+  "completed_at_utc": "2026-12-13T06:48:32Z",
+  "files": [
+    "compute.json",
+    "config.json",
+    "environment.json",
+    "metrics.json",
+    "paired_tests.json",
+    "predictions.jsonl",
+    "stderr.log",
+    "stdout.log",
+    "training_log.jsonl",
+    "transitions.jsonl"
+  ]
+}

@@ -1,0 +1,71 @@
+{
+  "experiment_id": "C012_E25_llama32_1b_coverage",
+  "student": "unsloth/Llama-3.2-1B-Instruct",
+  "teacher": "unsloth/Llama-3.2-3B-Instruct",
+  "wall_s": 1671.4,
+  "base": {
+    "model": "llama32_1b_base",
+    "by_ds": {
+      "gsm8k": {
+        "n": 1319,
+        "acc": 0.3821,
+        "mean_tokens": 201.2,
+        "truncated": 19
+      },
+      "svamp": {
+        "n": 300,
+        "acc": 0.57,
+        "mean_tokens": 126.5,
+        "truncated": 6
+      }
+    }
+  },
+  "runs": [
+    {
+      "name": "e25_llama32_cov_0pct_s0",
+      "arm": "cov_0pct",
+      "total_s": 554.1,
+      "n_train_items": 346,
+      "shortages": 0,
+      "tokens": 22144,
+      "mask_sha256": "0f2f591706520ea2",
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.4647,
+          "mean_tokens": 220.1,
+          "truncated": 30
+        },
+        "svamp": {
+          "n": 300,
+          "acc": 0.6467,
+          "mean_tokens": 152.3,
+          "truncated": 8
+        }
+      }
+    },
+    {
+      "name": "e25_llama32_cov_50pct_s0",
+      "arm": "cov_50pct",
+      "total_s": 559.8,
+      "n_train_items": 346,
+      "shortages": 0,
+      "tokens": 22144,
+      "mask_sha256": "2b84640e8b4269ef",
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.4852,
+          "mean_tokens": 218.3,
+          "truncated": 24
+        },
+        "svamp": {
+          "n": 300,
+          "acc": 0.6767,
+          "mean_tokens": 163.3,
+          "truncated": 12
+        }
+      }
+    }
+  ]
+}

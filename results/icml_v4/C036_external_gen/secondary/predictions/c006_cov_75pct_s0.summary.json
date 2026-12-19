@@ -1,0 +1,30 @@
+{
+  "model": "c006_cov_75pct_s0",
+  "gen_s": 1099.2,
+  "by_ds": {
+    "aimo_amc": {
+      "n": 43,
+      "acc": 0.0698,
+      "mean_tokens": 948.1,
+      "truncated": 33
+    },
+    "aqua_num_500": {
+      "n": 500,
+      "acc": 0.46,
+      "mean_tokens": 595.8,
+      "truncated": 114
+    },
+    "gsm_plus_600": {
+      "n": 600,
+      "acc": 0.62,
+      "mean_tokens": 455.8,
+      "truncated": 48
+    },
+    "orca_math_500": {
+      "n": 500,
+      "acc": 0.564,
+      "mean_tokens": 408.2,
+      "truncated": 36
+    }
+  }
+}

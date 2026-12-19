@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="400" viewBox="0 0 760 400">
+  <style>
+    .title { font: 700 17px "Segoe UI", Arial, sans-serif; fill: #182026; }
+    .sub { font: 400 12px "Segoe UI", Arial, sans-serif; fill: #5f6c7b; }
+    .axis { stroke: #334155; stroke-width: 1.3; }
+    .grid { stroke: #e2e8f0; stroke-width: 1; stroke-dasharray: 3,3; }
+    .lbl { font: 500 11.5px "Segoe UI", Arial, sans-serif; fill: #182026; }
+    .tick { font: 400 10.5px "Segoe UI", Arial, sans-serif; fill: #475569; }
+    .val { font: 600 11px "Segoe UI", Arial, sans-serif; fill: #182026; }
+  </style>
+  <rect width="760" height="400" fill="#ffffff"/>
+  <text x="24" y="30" class="title">Fig 7. Controlled 2x2 Factorial Inside the High-Coverage Plateau (C045, 3 Seeds)</text>
+  <text x="24" y="49" class="sub">Flat interior plateau across S in {4,10} x A in {42,52} (1,424 traces): ME_S=-0.16 pp, ME_A=-0.32 pp, SxA=+0.08 pp</text>
+  <line x1="72" y1="314.0" x2="732" y2="314.0" class="grid"/>
+  <text x="64" y="318.0" text-anchor="end" class="tick">68.0</text>
+  <line x1="72" y1="266.0" x2="732" y2="266.0" class="grid"/>
+  <text x="64" y="270.0" text-anchor="end" class="tick">69.6</text>
+  <line x1="72" y1="218.0" x2="732" y2="218.0" class="grid"/>
+  <text x="64" y="222.0" text-anchor="end" class="tick">71.2</text>
+  <line x1="72" y1="170.0" x2="732" y2="170.0" class="grid"/>
+  <text x="64" y="174.0" text-anchor="end" class="tick">72.8</text>
+  <line x1="72" y1="122.0" x2="732" y2="122.0" class="grid"/>
+  <text x="64" y="126.0" text-anchor="end" class="tick">74.4</text>
+  <line x1="72" y1="74.0" x2="732" y2="74.0" class="grid"/>
+  <text x="64" y="78.0" text-anchor="end" class="tick">76.0</text>
+  <line x1="72" y1="74" x2="72" y2="314" class="axis"/>
+  <line x1="72" y1="314" x2="732" y2="314" class="axis"/>
+  <text x="18" y="194.0" transform="rotate(-90 18 194.0)" text-anchor="middle" class="lbl">GSM8K 3-Seed Accuracy (%)</text>
+  <rect x="127.5" y="161.3" width="54.0" height="152.7" rx="3" fill="#1f5a96" opacity="0.9"/>
+  <text x="154.5" y="153.3" text-anchor="middle" class="val">73.09%</text>
+  <text x="154.5" y="334" text-anchor="middle" class="tick">F1 (4S/42A/18M)</text>
+  <rect x="292.5" y="172.1" width="54.0" height="141.9" rx="3" fill="#1b8a7a" opacity="0.9"/>
+  <text x="319.5" y="164.1" text-anchor="middle" class="val">72.73%</text>
+  <text x="319.5" y="334" text-anchor="middle" class="tick">F2 (4S/52A/8M)</text>
+  <rect x="457.5" y="167.6" width="54.0" height="146.4" rx="3" fill="#d96b27" opacity="0.9"/>
+  <text x="484.5" y="159.6" text-anchor="middle" class="val">72.88%</text>
+  <text x="484.5" y="334" text-anchor="middle" class="tick">F3 (10S/42A/12M)</text>
+  <rect x="622.5" y="175.7" width="54.0" height="138.3" rx="3" fill="#6c4f9c" opacity="0.9"/>
+  <text x="649.5" y="167.7" text-anchor="middle" class="val">72.61%</text>
+  <text x="649.5" y="334" text-anchor="middle" class="tick">F4 (10S/52A/2M)</text>
+</svg>

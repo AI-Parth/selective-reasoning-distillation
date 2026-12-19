@@ -1,0 +1,70 @@
+{
+  "gsm8k": {
+    "n_problems": 1319,
+    "accuracy": {
+      "pass@16": 0.9348,
+      "majority_vote": 0.8317,
+      "best_mean_lp": 0.7945,
+      "best_self_conf": 0.7945,
+      "best_logreg_verifier": 0.7854,
+      "best_mlp_verifier": 0.7801,
+      "logreg_weighted_vote": 0.8332,
+      "mlp_weighted_vote": 0.8355
+    },
+    "gap_closed_vs_pass16": {
+      "best_mean_lp": -0.3607,
+      "best_self_conf": -0.3607,
+      "best_logreg_verifier": -0.449,
+      "best_mlp_verifier": -0.5004,
+      "logreg_weighted_vote": 0.0146,
+      "mlp_weighted_vote": 0.0369
+    },
+    "within_problem_auroc": {
+      "mean_lp": 0.6351,
+      "mean_cf": 0.67,
+      "logreg": 0.6204,
+      "mlp": 0.6056
+    },
+    "calibration": {
+      "logreg_brier": 0.1488,
+      "logreg_ece": 0.1118,
+      "mlp_brier": 0.1569,
+      "mlp_ece": 0.1195
+    },
+    "verifier_inference_ms": 6.0
+  },
+  "math500_l1-3": {
+    "n_problems": 238,
+    "accuracy": {
+      "pass@16": 0.9412,
+      "majority_vote": 0.8193,
+      "best_mean_lp": 0.7563,
+      "best_self_conf": 0.7605,
+      "best_logreg_verifier": 0.8151,
+      "best_mlp_verifier": 0.8109,
+      "logreg_weighted_vote": 0.8445,
+      "mlp_weighted_vote": 0.8487
+    },
+    "gap_closed_vs_pass16": {
+      "best_mean_lp": -0.5173,
+      "best_self_conf": -0.4828,
+      "best_logreg_verifier": -0.0347,
+      "best_mlp_verifier": -0.0692,
+      "logreg_weighted_vote": 0.2066,
+      "mlp_weighted_vote": 0.2411
+    },
+    "within_problem_auroc": {
+      "mean_lp": 0.6206,
+      "mean_cf": 0.6597,
+      "logreg": 0.7124,
+      "mlp": 0.6965
+    },
+    "calibration": {
+      "logreg_brier": 0.2505,
+      "logreg_ece": 0.2993,
+      "mlp_brier": 0.2799,
+      "mlp_ece": 0.3229
+    },
+    "verifier_inference_ms": 1.0
+  }
+}

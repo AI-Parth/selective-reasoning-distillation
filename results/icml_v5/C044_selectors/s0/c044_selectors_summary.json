@@ -1,0 +1,279 @@
+{
+  "experiment_id": "c044-74-selectors-s0",
+  "seed": 0,
+  "wall_s": 7859.2,
+  "runs": [
+    {
+      "name": "c044_uniform_rand_s0",
+      "arm": "uniform_rand",
+      "seed": 0,
+      "n_train_items": 2013,
+      "pos_mask_sha256": "d3115eb9b21fb213",
+      "mask_stats": {
+        "n_traces": 2013,
+        "mean_nll": 0.5692,
+        "mean_ent": 0.3632,
+        "strong": 4.84,
+        "moderate": 5.9,
+        "aligned": 53.27,
+        "realized_aligned_pct": 83.23
+      },
+      "n_supervised_tokens": 128832,
+      "steps": 167,
+      "train_s": 952.9,
+      "total_s": 1756.2,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7195,
+          "mean_tokens": 350.5,
+          "truncated": 35
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.7395,
+          "mean_tokens": 514.3,
+          "truncated": 40
+        }
+      }
+    },
+    {
+      "name": "c044_student_entropy_s0",
+      "arm": "student_entropy",
+      "seed": 0,
+      "n_train_items": 2013,
+      "pos_mask_sha256": "3bb235b29e703ec4",
+      "mask_stats": {
+        "n_traces": 2013,
+        "mean_nll": 1.765,
+        "mean_ent": 1.113,
+        "strong": 15.72,
+        "moderate": 17.24,
+        "aligned": 31.05,
+        "realized_aligned_pct": 48.51
+      },
+      "n_supervised_tokens": 128832,
+      "steps": 167,
+      "train_s": 933.9,
+      "total_s": 1715.5,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7278,
+          "mean_tokens": 343.3,
+          "truncated": 34
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.6555,
+          "mean_tokens": 505.0,
+          "truncated": 45
+        }
+      }
+    },
+    {
+      "name": "c044_teacher_margin_s0",
+      "arm": "teacher_margin",
+      "seed": 0,
+      "n_train_items": 2013,
+      "pos_mask_sha256": "6791fe6395d5054d",
+      "mask_stats": {
+        "n_traces": 2013,
+        "mean_nll": 2.0792,
+        "mean_ent": 0.7515,
+        "strong": 19.62,
+        "moderate": 19.15,
+        "aligned": 25.23,
+        "realized_aligned_pct": 39.42
+      },
+      "n_supervised_tokens": 128832,
+      "steps": 167,
+      "train_s": 958.1,
+      "total_s": 2005.5,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7028,
+          "mean_tokens": 435.7,
+          "truncated": 127
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.6513,
+          "mean_tokens": 594.5,
+          "truncated": 57
+        }
+      }
+    },
+    {
+      "name": "c044_dial_opd_s0",
+      "arm": "dial_opd",
+      "seed": 0,
+      "n_train_items": 2013,
+      "pos_mask_sha256": "27a593daa629a210",
+      "mask_stats": {
+        "n_traces": 2013,
+        "mean_nll": 2.09,
+        "mean_ent": 0.9366,
+        "strong": 19.19,
+        "moderate": 18.26,
+        "aligned": 26.55,
+        "realized_aligned_pct": 41.49
+      },
+      "n_supervised_tokens": 128832,
+      "steps": 167,
+      "train_s": 930.0,
+      "total_s": 1830.1,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7233,
+          "mean_tokens": 394.4,
+          "truncated": 82
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.6807,
+          "mean_tokens": 553.6,
+          "truncated": 48
+        }
+      }
+    },
+    {
+      "name": "c044_tip_soft_or_s0",
+      "arm": "tip_soft_or",
+      "seed": 0,
+      "n_train_items": 2013,
+      "pos_mask_sha256": "13cfea92d0092805",
+      "mask_stats": {
+        "n_traces": 2013,
+        "mean_nll": 2.1624,
+        "mean_ent": 1.0673,
+        "strong": 19.52,
+        "moderate": 20.39,
+        "aligned": 24.09,
+        "realized_aligned_pct": 37.64
+      },
+      "n_supervised_tokens": 128832,
+      "steps": 167,
+      "train_s": 959.4,
+      "total_s": 1849.4,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7195,
+          "mean_tokens": 385.1,
+          "truncated": 75
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.6597,
+          "mean_tokens": 544.2,
+          "truncated": 49
+        }
+      }
+    },
+    {
+      "name": "c044_entropy_cov32_s0",
+      "arm": "entropy_cov32",
+      "seed": 0,
+      "n_train_items": 2013,
+      "pos_mask_sha256": "b331c7615973d669",
+      "mask_stats": {
+        "n_traces": 2013,
+        "mean_nll": 1.2039,
+        "mean_ent": 0.8221,
+        "strong": 10.92,
+        "moderate": 10.49,
+        "aligned": 42.58,
+        "realized_aligned_pct": 66.54
+      },
+      "n_supervised_tokens": 128832,
+      "steps": 167,
+      "train_s": 923.5,
+      "total_s": 1656.5,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7127,
+          "mean_tokens": 335.5,
+          "truncated": 35
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.6975,
+          "mean_tokens": 498.3,
+          "truncated": 40
+        }
+      }
+    },
+    {
+      "name": "c044_dial_opd_cov32_s0",
+      "arm": "dial_opd_cov32",
+      "seed": 0,
+      "n_train_items": 2013,
+      "pos_mask_sha256": "c3e8eabee6f41db1",
+      "mask_stats": {
+        "n_traces": 2013,
+        "mean_nll": 1.794,
+        "mean_ent": 0.6047,
+        "strong": 17.5,
+        "moderate": 10.03,
+        "aligned": 36.47,
+        "realized_aligned_pct": 56.98
+      },
+      "n_supervised_tokens": 128832,
+      "steps": 167,
+      "train_s": 959.9,
+      "total_s": 1876.2,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7278,
+          "mean_tokens": 395.1,
+          "truncated": 72
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.6723,
+          "mean_tokens": 565.7,
+          "truncated": 54
+        }
+      }
+    },
+    {
+      "name": "c044_tip_cov32_s0",
+      "arm": "tip_cov32",
+      "seed": 0,
+      "n_train_items": 2013,
+      "pos_mask_sha256": "f4e82bfe81c25893",
+      "mask_stats": {
+        "n_traces": 2013,
+        "mean_nll": 1.7861,
+        "mean_ent": 0.771,
+        "strong": 17.02,
+        "moderate": 10.3,
+        "aligned": 36.68,
+        "realized_aligned_pct": 57.31
+      },
+      "n_supervised_tokens": 128832,
+      "steps": 167,
+      "train_s": 923.8,
+      "total_s": 1717.5,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7255,
+          "mean_tokens": 358.7,
+          "truncated": 50
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.7101,
+          "mean_tokens": 528.7,
+          "truncated": 39
+        }
+      }
+    }
+  ]
+}

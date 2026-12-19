@@ -1,0 +1,42 @@
+{
+  "model": "c0mix_r32_e3",
+  "gen_s": 1089.7,
+  "by_ds": {
+    "asdiv": {
+      "n": 2245,
+      "acc": 0.8379,
+      "mean_tokens": 230.4,
+      "truncated": 35
+    },
+    "gsm_numperturb": {
+      "n": 200,
+      "acc": 0.98,
+      "mean_tokens": 183.8,
+      "truncated": 0
+    },
+    "math500_full": {
+      "n": 500,
+      "acc": 0.544,
+      "mean_tokens": 668.2,
+      "truncated": 163
+    },
+    "math500_L1_3": {
+      "n": 238,
+      "acc": 0.7563,
+      "mean_tokens": 508.8,
+      "truncated": 32
+    },
+    "math500_L4_5": {
+      "n": 262,
+      "acc": 0.3511,
+      "mean_tokens": 813.0,
+      "truncated": 131
+    },
+    "svamp": {
+      "n": 300,
+      "acc": 0.8333,
+      "mean_tokens": 243.0,
+      "truncated": 7
+    }
+  }
+}

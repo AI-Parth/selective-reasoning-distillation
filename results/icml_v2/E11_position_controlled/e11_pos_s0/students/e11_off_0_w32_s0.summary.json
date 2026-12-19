@@ -1,0 +1,18 @@
+{
+  "model": "e11_off_0_w32_s0",
+  "gen_s": 667.4,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.6702,
+      "mean_tokens": 336.0,
+      "truncated": 25
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.6849,
+      "mean_tokens": 484.0,
+      "truncated": 33
+    }
+  }
+}

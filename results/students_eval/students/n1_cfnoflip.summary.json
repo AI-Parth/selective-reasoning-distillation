@@ -1,0 +1,20 @@
+{
+  "model": "n1_cfnoflip",
+  "path": "/kaggle/tmp/merged/n1_cfnoflip",
+  "mode": "full",
+  "gen_s": 830.8,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.6224,
+      "mean_tokens": 401.6,
+      "truncated": 51
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.6849,
+      "mean_tokens": 542.0,
+      "truncated": 43
+    }
+  }
+}

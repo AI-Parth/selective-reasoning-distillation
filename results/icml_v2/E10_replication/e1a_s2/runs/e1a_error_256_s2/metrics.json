@@ -1,0 +1,34 @@
+{
+  "experiment_id": "E1A_learning_horizon",
+  "run_id": "e1a_error_256_s2",
+  "n_train_items": 2013,
+  "n_supervised_tokens_per_epoch": 64416,
+  "n_supervised_tokens_total": 128832,
+  "final_val": {
+    "step": 167,
+    "kd": 0.35380707393089933,
+    "top1_agree": 0.9024672597646713
+  },
+  "eval_by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.718,
+      "mean_tokens": 363.4,
+      "truncated": 55
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.6807,
+      "mean_tokens": 517.9,
+      "truncated": 43
+    }
+  },
+  "fork_eval": {
+    "fix_flip": 0.38421052631578945,
+    "n_flip": 570,
+    "fix_noflip": 0.38055087127599774,
+    "n_noflip": 1779,
+    "keep_agree": 0.9741544623008128,
+    "agree_all": 0.887357277957676
+  }
+}

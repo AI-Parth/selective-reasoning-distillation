@@ -1,0 +1,20 @@
+{
+  "id": "parthasati/small-model-e8-robustness",
+  "title": "small-model-e8-robustness",
+  "code_file": "e8_robustness.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "parthasati/small-model-students"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "parthasati/small-model-e5-cgd",
+    "parthasati/small-model-matched-spans"
+  ],
+  "model_sources": []
+}

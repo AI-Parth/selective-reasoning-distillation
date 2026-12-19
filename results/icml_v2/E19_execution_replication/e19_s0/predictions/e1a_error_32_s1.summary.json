@@ -1,0 +1,30 @@
+{
+  "model": "e1a_error_32_s1",
+  "gen_s": 461.7,
+  "conditions": {
+    "gsm8k_fresh_576plus::A_free": {
+      "n": 587,
+      "acc": 0.6763,
+      "mean_suffix_tok": 337.3,
+      "truncated": 15
+    },
+    "gsm8k_fresh_576plus::D_correct_step": {
+      "n": 587,
+      "acc": 0.6865,
+      "mean_suffix_tok": 118.2,
+      "truncated": 5
+    },
+    "gsm8k_fresh_576plus::E_incorrect_step": {
+      "n": 587,
+      "acc": 0.1312,
+      "mean_suffix_tok": 130.3,
+      "truncated": 6
+    },
+    "split_b_distinct_neutral::N_neutral_distinct": {
+      "n": 256,
+      "acc": 0.8789,
+      "mean_suffix_tok": 261.3,
+      "truncated": 1
+    }
+  }
+}

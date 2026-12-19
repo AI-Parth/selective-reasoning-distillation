@@ -1,0 +1,18 @@
+{
+  "model": "/kaggle/temp/merged_smol/random_256",
+  "gen_s": 318.3,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.0864,
+      "mean_tokens": 312.9,
+      "truncated": 168
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.0336,
+      "mean_tokens": 496.6,
+      "truncated": 110
+    }
+  }
+}

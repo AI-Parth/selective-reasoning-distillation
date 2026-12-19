@@ -1,0 +1,42 @@
+{
+  "model": "e1a_error_256_s0",
+  "gen_s": 1187.6,
+  "by_ds": {
+    "asdiv": {
+      "n": 2245,
+      "acc": 0.8374,
+      "mean_tokens": 256.7,
+      "truncated": 55
+    },
+    "gsm_numperturb": {
+      "n": 200,
+      "acc": 0.965,
+      "mean_tokens": 192.4,
+      "truncated": 0
+    },
+    "math500_full": {
+      "n": 500,
+      "acc": 0.512,
+      "mean_tokens": 667.1,
+      "truncated": 164
+    },
+    "math500_L1_3": {
+      "n": 238,
+      "acc": 0.6933,
+      "mean_tokens": 507.3,
+      "truncated": 38
+    },
+    "math500_L4_5": {
+      "n": 262,
+      "acc": 0.3473,
+      "mean_tokens": 812.2,
+      "truncated": 126
+    },
+    "svamp": {
+      "n": 300,
+      "acc": 0.82,
+      "mean_tokens": 270.6,
+      "truncated": 9
+    }
+  }
+}

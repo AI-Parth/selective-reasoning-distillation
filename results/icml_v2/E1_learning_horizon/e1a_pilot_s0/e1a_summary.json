@@ -1,0 +1,50 @@
+{
+  "experiment_id": "E1A_learning_horizon",
+  "total_wall_seconds": 4109.5,
+  "runs": [
+    {
+      "name": "error_32_s0",
+      "arm": "error",
+      "span": 32,
+      "seed": 0,
+      "total_s": 1685.2,
+      "tokens": 64416,
+      "rows": 2013
+    },
+    {
+      "name": "random_32_s0",
+      "arm": "random",
+      "span": 32,
+      "seed": 0,
+      "total_s": 1779.0,
+      "tokens": 64416,
+      "rows": 2013
+    },
+    {
+      "name": "error_256_s0",
+      "arm": "error",
+      "span": 256,
+      "seed": 0,
+      "total_s": 1754.2,
+      "tokens": 64416,
+      "rows": 2013
+    },
+    {
+      "name": "random_256_s0",
+      "arm": "random",
+      "span": 256,
+      "seed": 0,
+      "total_s": 1742.8,
+      "tokens": 64416,
+      "rows": 2013
+    }
+  ],
+  "fork_eval_base": {
+    "fix_flip": 0.007017543859649123,
+    "n_flip": 570,
+    "fix_noflip": 0.0016863406408094434,
+    "n_noflip": 1779,
+    "keep_agree": 1.0,
+    "agree_all": 0.8753007932028163
+  }
+}

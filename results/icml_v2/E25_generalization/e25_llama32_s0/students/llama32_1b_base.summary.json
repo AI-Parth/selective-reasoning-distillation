@@ -1,0 +1,17 @@
+{
+  "model": "llama32_1b_base",
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.3821,
+      "mean_tokens": 201.2,
+      "truncated": 19
+    },
+    "svamp": {
+      "n": 300,
+      "acc": 0.57,
+      "mean_tokens": 126.5,
+      "truncated": 6
+    }
+  }
+}

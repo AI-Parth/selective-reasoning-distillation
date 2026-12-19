@@ -1,0 +1,18 @@
+{
+  "model": "e5_heuristic_disagreement_persistence_s0",
+  "gen_s": 751.2,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.7202,
+      "mean_tokens": 370.1,
+      "truncated": 61
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.7017,
+      "mean_tokens": 518.1,
+      "truncated": 44
+    }
+  }
+}

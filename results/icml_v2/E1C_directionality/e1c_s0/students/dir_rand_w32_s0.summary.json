@@ -1,0 +1,18 @@
+{
+  "model": "dir_rand_w32_s0",
+  "gen_s": 685.5,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.7165,
+      "mean_tokens": 348.4,
+      "truncated": 32
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.6975,
+      "mean_tokens": 520.1,
+      "truncated": 42
+    }
+  }
+}

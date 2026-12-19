@@ -1,0 +1,86 @@
+{
+  "experiment_id": "E12_preservation_regularization",
+  "wall_s": 5579.6,
+  "runs": [
+    {
+      "name": "e12_err32_lam0p0_s0",
+      "lambda": 0.0,
+      "total_s": 1663.3,
+      "tokens": 64416,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.6854,
+          "mean_tokens": 329.9,
+          "truncated": 17
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.7017,
+          "mean_tokens": 479.9,
+          "truncated": 33
+        }
+      }
+    },
+    {
+      "name": "e12_err32_lam0p1_s0",
+      "lambda": 0.1,
+      "total_s": 2472.7,
+      "tokens": 64416,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.6967,
+          "mean_tokens": 325.6,
+          "truncated": 24
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.7143,
+          "mean_tokens": 484.1,
+          "truncated": 36
+        }
+      }
+    },
+    {
+      "name": "e12_err32_lam0p3_s0",
+      "lambda": 0.3,
+      "total_s": 2556.0,
+      "tokens": 64416,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.6983,
+          "mean_tokens": 328.6,
+          "truncated": 29
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.7185,
+          "mean_tokens": 484.2,
+          "truncated": 29
+        }
+      }
+    },
+    {
+      "name": "e12_err32_lam1p0_s0",
+      "lambda": 1.0,
+      "total_s": 2487.2,
+      "tokens": 64416,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.6975,
+          "mean_tokens": 324.3,
+          "truncated": 30
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.7143,
+          "mean_tokens": 499.4,
+          "truncated": 38
+        }
+      }
+    }
+  ]
+}

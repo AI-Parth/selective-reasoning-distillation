@@ -1,0 +1,43 @@
+{
+  "name": "c004_paired_teacher_only_s0",
+  "arm": "paired_teacher_only",
+  "seed": 0,
+  "steps": 147,
+  "train_s": 799.7,
+  "eval_s": 686.3,
+  "mask_audit": {
+    "arm": "paired_teacher_only",
+    "n_items": 1024,
+    "total_labels": 65536,
+    "teacher_labels": 65536,
+    "parent_labels": 0,
+    "shortages": 0,
+    "mask_sha256": "b1eaecf12049753c"
+  },
+  "by_bucket": {
+    "dev::gsm8k": {
+      "n": 192,
+      "acc": 0.8385,
+      "mean_tokens": 314.9,
+      "truncated": 2
+    },
+    "dev::math": {
+      "n": 64,
+      "acc": 0.8125,
+      "mean_tokens": 481.6,
+      "truncated": 5
+    },
+    "test::gsm8k": {
+      "n": 1319,
+      "acc": 0.7498,
+      "mean_tokens": 333.9,
+      "truncated": 31
+    },
+    "test::math500_l1-3": {
+      "n": 238,
+      "acc": 0.7143,
+      "mean_tokens": 526.8,
+      "truncated": 44
+    }
+  }
+}

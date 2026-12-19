@@ -1,0 +1,30 @@
+{
+  "model": "c026_strong_8_s1",
+  "gen_s": 1077.4,
+  "by_ds": {
+    "aimo_amc": {
+      "n": 43,
+      "acc": 0.093,
+      "mean_tokens": 960.0,
+      "truncated": 32
+    },
+    "aqua_num_500": {
+      "n": 500,
+      "acc": 0.464,
+      "mean_tokens": 586.6,
+      "truncated": 109
+    },
+    "gsm_plus_600": {
+      "n": 600,
+      "acc": 0.6267,
+      "mean_tokens": 427.8,
+      "truncated": 48
+    },
+    "orca_math_500": {
+      "n": 500,
+      "acc": 0.602,
+      "mean_tokens": 405.4,
+      "truncated": 38
+    }
+  }
+}

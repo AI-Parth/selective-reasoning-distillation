@@ -1,0 +1,17 @@
+{
+  "id": "aryad07/icml-c057-rebuild-2",
+  "title": "icml-c057-rebuild-2",
+  "code_file": "C057_rebuild_2.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "aryad07/small-model-rollouts"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": []
+}

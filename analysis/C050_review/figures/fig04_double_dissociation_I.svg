@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="432" viewBox="0 0 980 432"><rect width="100%" height="100%" fill="white"/><g font-family="Arial,sans-serif" fill="#162b44"><text x="20" y="32" font-size="23" font-weight="bold">Difference in repair versus retention effects</text><text x="20" y="58" font-size="15">Eight strong labels vs zero, minus proportional spans vs global surprise. Percentage points with 95% intervals.</text>
+<path d="M300.0 75 V377" stroke="#37556d"/><text x="300.0" y="397" text-anchor="middle" font-size="14">0</text>
+<path d="M347.77777777777777 75 V377" stroke="#d5e0e6"/><text x="347.77777777777777" y="397" text-anchor="middle" font-size="14">5</text>
+<path d="M395.55555555555554 75 V377" stroke="#d5e0e6"/><text x="395.55555555555554" y="397" text-anchor="middle" font-size="14">10</text>
+<path d="M443.33333333333337 75 V377" stroke="#d5e0e6"/><text x="443.33333333333337" y="397" text-anchor="middle" font-size="14">15</text>
+<path d="M491.1111111111111 75 V377" stroke="#d5e0e6"/><text x="491.1111111111111" y="397" text-anchor="middle" font-size="14">20</text>
+<path d="M538.8888888888889 75 V377" stroke="#d5e0e6"/><text x="538.8888888888889" y="397" text-anchor="middle" font-size="14">25</text>
+<path d="M586.6666666666667 75 V377" stroke="#d5e0e6"/><text x="586.6666666666667" y="397" text-anchor="middle" font-size="14">30</text>
+<path d="M634.4444444444445 75 V377" stroke="#d5e0e6"/><text x="634.4444444444445" y="397" text-anchor="middle" font-size="14">35</text>
+<path d="M682.2222222222222 75 V377" stroke="#d5e0e6"/><text x="682.2222222222222" y="397" text-anchor="middle" font-size="14">40</text>
+<path d="M730.0 75 V377" stroke="#d5e0e6"/><text x="730.0" y="397" text-anchor="middle" font-size="14">45</text>
+<text x="20" y="103" font-size="16">GSM8K</text><path d="M425.75111111111113 98 H530.3844444444444" stroke="#08786d" stroke-width="3"/><circle cx="478.2111111111111" cy="98" r="6" fill="#08786d"/><text x="766" y="103" font-size="16">+18.65 [13.16, 24.11]</text>
+<text x="20" y="151" font-size="16">MATH levels 1–3</text><path d="M329.24 146 H569.0844444444444" stroke="#08786d" stroke-width="3"/><circle cx="449.5444444444445" cy="146" r="6" fill="#08786d"/><text x="766" y="151" font-size="16">+15.65 [3.06, 28.16]</text>
+<text x="20" y="199" font-size="16">C036 non-GSM, pooled</text><path d="M389.8222222222222 194 H488.2444444444444" stroke="#08786d" stroke-width="3"/><circle cx="438.0777777777778" cy="194" r="6" fill="#08786d"/><text x="766" y="199" font-size="16">+14.45 [9.40, 19.70]</text>
+<text x="20" y="247" font-size="16">C036 GSM-Plus</text><path d="M385.52222222222224 242 H539.8444444444444" stroke="#08786d" stroke-width="3"/><circle cx="463.30444444444447" cy="242" r="6" fill="#08786d"/><text x="766" y="247" font-size="16">+17.09 [8.95, 25.10]</text>
+<text x="20" y="295" font-size="16">C046 non-GSM, 757 rows</text><path d="M345.3888888888889 290 H479.16666666666663" stroke="#08786d" stroke-width="3"/><circle cx="412.56444444444446" cy="290" r="6" fill="#08786d"/><text x="766" y="295" font-size="16">+11.78 [4.75, 18.75]</text>
+<text x="20" y="343" font-size="16">C046 GSM-Hard, 309 rows</text><path d="M489.58222222222224 338 H696.1733333333333" stroke="#08786d" stroke-width="3"/><circle cx="591.7311111111111" cy="338" r="6" fill="#08786d"/><text x="766" y="343" font-size="16">+30.53 [19.84, 41.46]</text>
+<text x="20" y="422" font-size="13">C036 uses archived intervals. C046 excludes identified exact repeats. Intervals condition on the three training seeds.</text></g></svg>

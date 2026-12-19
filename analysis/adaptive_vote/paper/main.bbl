@@ -1,0 +1,144 @@
+\begin{thebibliography}{21}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Agarwal et~al.(2024)Agarwal, Vieillard, Zhou, Stanczyk, Ramos, Geist,
+  and Bachem]{agarwal2024gkd}
+Agarwal, R., Vieillard, N., Zhou, Y., Stanczyk, P., Ramos, S., Geist, M., and
+  Bachem, O.
+\newblock On-policy distillation of language models: Learning from
+  self-generated mistakes.
+\newblock In \emph{International Conference on Learning Representations}, 2024.
+\newblock arXiv:2306.13649.
+
+\bibitem[Aggarwal et~al.(2023)Aggarwal, Madaan, Yang, and
+  Mausam]{aggarwal2023adaptive}
+Aggarwal, P., Madaan, A., Yang, Y., and Mausam.
+\newblock Let's sample step by step: Adaptive-consistency for efficient
+  reasoning and coding with {LLMs}.
+\newblock In \emph{Proceedings of the 2023 Conference on Empirical Methods in
+  Natural Language Processing}, 2023.
+
+\bibitem[Alon et~al.(2026)Alon, Alon, and Wolf]{f2r}
+Alon, B., Alon, D., and Wolf, L.
+\newblock First-to-repeat sampling ({F2R}): Adaptive majority voting at a
+  fraction of the cost.
+\newblock \emph{arXiv preprint arXiv:2612.08857}, 2026.
+
+\bibitem[Cobbe et~al.(2021)Cobbe, Kosaraju, Bavarian, et~al.]{gsm}
+Cobbe, K., Kosaraju, V., Bavarian, M., et~al.
+\newblock {Training Verifiers to Solve Math Word Problems}.
+\newblock \emph{arXiv preprint arXiv:2110.14168}, 2021.
+
+\bibitem[Fu et~al.(2025)Fu, Wang, Tian, and Zhao]{fu2025deepconf}
+Fu, Y., Wang, X., Tian, Y., and Zhao, J.
+\newblock Deep think with confidence.
+\newblock \emph{arXiv preprint arXiv:2508.15260}, 2025.
+
+\bibitem[Hendrycks et~al.(2021)Hendrycks, Burns, Kadavath, Arora, Basart, Tang,
+  Song, and Steinhardt]{math}
+Hendrycks, D., Burns, C., Kadavath, S., Arora, A., Basart, S., Tang, E., Song,
+  D., and Steinhardt, J.
+\newblock {Measuring Mathematical Problem Solving With the MATH Dataset}.
+\newblock In \emph{Advances in Neural Information Processing Systems, Datasets
+  and Benchmarks}, 2021.
+
+\bibitem[Hinton et~al.(2015)Hinton, Vinyals, and Dean]{hinton}
+Hinton, G., Vinyals, O., and Dean, J.
+\newblock {Distilling the Knowledge in a Neural Network}.
+\newblock \emph{arXiv preprint arXiv:1503.02531}, 2015.
+
+\bibitem[Hu et~al.(2022)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and
+  Chen]{hu2022lora}
+Hu, E.~J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L., and
+  Chen, W.
+\newblock {LoRA}: Low-rank adaptation of large language models.
+\newblock In \emph{International Conference on Learning Representations}, 2022.
+\newblock arXiv:2106.09685.
+
+\bibitem[Huang et~al.(2026)Huang, Zhang, Ma, Zhou, and Zhou]{sequential}
+Huang, J., Zhang, Y., Ma, W., Zhou, W., and Zhou, Z.
+\newblock Adaptive self-consistency: From black-box sampling to
+  distribution-valued feedback.
+\newblock \emph{arXiv preprint arXiv:2609.38931}, 2026.
+
+\bibitem[{Hugging Face}(2025)]{verify}
+{Hugging Face}.
+\newblock {Math-Verify}: Math verification library.
+\newblock \url{https://github.com/huggingface/Math-Verify}, 2025.
+
+\bibitem[Jo et~al.(2025)Jo, Lee, Lee, Lee, Park, and Yoo]{extract}
+Jo, H., Lee, J., Lee, J., Lee, S.-W., Park, J., and Yoo, K.~M.
+\newblock Finding answers in thought matters: Revisiting evaluation on large
+  language models with reasoning.
+\newblock \emph{arXiv preprint arXiv:2510.14773}, 2025.
+
+\bibitem[Kwon et~al.(2023)Kwon, Li, Zhuang, Sheng, Zheng, Yu, Gonzalez, Zhang,
+  and Stoica]{vllm}
+Kwon, W., Li, Z., Zhuang, S., Sheng, Y., Zheng, L., Yu, C.~H., Gonzalez, J.,
+  Zhang, H., and Stoica, I.
+\newblock Efficient memory management for large language model serving with
+  {PagedAttention}.
+\newblock In \emph{Proceedings of the ACM Symposium on Operating Systems
+  Principles}, 2023.
+
+\bibitem[Lewkowycz et~al.(2022)Lewkowycz, Andreassen, Dohan, et~al.]{minerva}
+Lewkowycz, A., Andreassen, A., Dohan, D., et~al.
+\newblock Solving quantitative reasoning problems with language models.
+\newblock \emph{arXiv preprint arXiv:2206.14858}, 2022.
+
+\bibitem[Li et~al.(2024)Li, Yuan, Feng, Pan, Wang, Sun, Wang, and Li]{esc}
+Li, Y., Yuan, P., Feng, S., Pan, B., Wang, X., Sun, B., Wang, H., and Li, K.
+\newblock Escape sky-high cost: Early-stopping self-consistency for multi-step
+  reasoning.
+\newblock \emph{arXiv preprint arXiv:2401.10480}, 2024.
+
+\bibitem[Lightman et~al.(2024)Lightman, Kosaraju, Burda, Edwards, Baker, Lee,
+  Leike, Schulman, Sutskever, and Cobbe]{lightman}
+Lightman, H., Kosaraju, V., Burda, Y., Edwards, H., Baker, B., Lee, T., Leike,
+  J., Schulman, J., Sutskever, I., and Cobbe, K.
+\newblock {Let's Verify Step by Step}.
+\newblock In \emph{International Conference on Learning Representations}, 2024.
+
+\bibitem[Patel et~al.(2021)Patel, Bhattamishra, and Goyal]{svamp}
+Patel, A., Bhattamishra, S., and Goyal, N.
+\newblock {Are NLP Models Really Able to Solve Simple Math Word Problems?}
+\newblock In \emph{Proceedings of NAACL-HLT}, 2021.
+
+\bibitem[Snell et~al.(2024)Snell, Lee, Xu, and Kumar]{snell}
+Snell, C., Lee, J., Xu, K., and Kumar, A.
+\newblock Scaling {LLM} test-time compute optimally can be more effective than
+  scaling model parameters.
+\newblock \emph{arXiv preprint arXiv:2408.03314}, 2024.
+
+\bibitem[Wang et~al.(2026)Wang, Wang, Wang, Liu, and Zhang]{alloc}
+Wang, S., Wang, Z., Wang, D., Liu, H., and Zhang, R.
+\newblock Where should the next sample go? a marginal-gain policy for budgeted
+  self-consistency.
+\newblock \emph{arXiv preprint arXiv:2612.10487}, 2026.
+
+\bibitem[Wang et~al.(2023)Wang, Wei, Schuurmans, Le, Chi, Narang, Chowdhery,
+  and Zhou]{wang2023sc}
+Wang, X., Wei, J., Schuurmans, D., Le, Q., Chi, E., Narang, S., Chowdhery, A.,
+  and Zhou, D.
+\newblock Self-consistency improves chain of thought reasoning in language
+  models.
+\newblock In \emph{International Conference on Learning Representations}, 2023.
+
+\bibitem[Wei et~al.(2022)Wei, Wang, Schuurmans, Bosma, Xia, Chi, Le, and
+  Zhou]{wei}
+Wei, J., Wang, X., Schuurmans, D., Bosma, M., Xia, F., Chi, E., Le, Q.~V., and
+  Zhou, D.
+\newblock Chain-of-thought prompting elicits reasoning in large language
+  models.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2022.
+
+\bibitem[Yang et~al.(2025)Yang, Li, Yang, et~al.]{qwen}
+Yang, A., Li, A., Yang, B., et~al.
+\newblock {Qwen3 Technical Report}.
+\newblock \emph{arXiv preprint arXiv:2505.09388}, 2025.
+
+\end{thebibliography}

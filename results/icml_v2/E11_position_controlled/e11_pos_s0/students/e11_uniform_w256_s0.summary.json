@@ -1,0 +1,18 @@
+{
+  "model": "e11_uniform_w256_s0",
+  "gen_s": 705.8,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.6861,
+      "mean_tokens": 348.4,
+      "truncated": 39
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.6933,
+      "mean_tokens": 510.7,
+      "truncated": 41
+    }
+  }
+}

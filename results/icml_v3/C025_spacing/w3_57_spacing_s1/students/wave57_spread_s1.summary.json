@@ -1,0 +1,18 @@
+{
+  "model": "wave57_spread_s1",
+  "gen_s": 812.6,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.743,
+      "mean_tokens": 383.4,
+      "truncated": 65
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.6849,
+      "mean_tokens": 553.5,
+      "truncated": 49
+    }
+  }
+}

@@ -1,0 +1,58 @@
+{
+  "model": "wave58_notch_s1",
+  "gen_s": 2744.3,
+  "by_ds_cap": {
+    "gsm8k": {
+      "512": {
+        "n": 1319,
+        "acc": 0.7081,
+        "truncated": 214,
+        "mean_tokens": 343.8
+      },
+      "1024": {
+        "n": 1319,
+        "acc": 0.7415,
+        "truncated": 81,
+        "mean_tokens": 388.4
+      },
+      "2048": {
+        "n": 1319,
+        "acc": 0.7453,
+        "truncated": 55,
+        "mean_tokens": 437.8
+      },
+      "4096": {
+        "n": 1319,
+        "acc": 0.7453,
+        "truncated": 49,
+        "mean_tokens": 518.0
+      }
+    },
+    "math500_l1-3": {
+      "512": {
+        "n": 238,
+        "acc": 0.542,
+        "truncated": 103,
+        "mean_tokens": 399.8
+      },
+      "1024": {
+        "n": 238,
+        "acc": 0.6765,
+        "truncated": 53,
+        "mean_tokens": 551.9
+      },
+      "2048": {
+        "n": 238,
+        "acc": 0.7521,
+        "truncated": 24,
+        "mean_tokens": 702.0
+      },
+      "4096": {
+        "n": 238,
+        "acc": 0.7563,
+        "truncated": 18,
+        "mean_tokens": 874.1
+      }
+    }
+  }
+}

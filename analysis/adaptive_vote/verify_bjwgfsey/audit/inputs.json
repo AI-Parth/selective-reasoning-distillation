@@ -1,0 +1,11 @@
+{
+  "d1mix/d1mix/base_test.json": "9ec594909207cbe0a2b79b71dfa14264987ab9f89a909de1518e60c46680a544",
+  "d1mix/d1mix/sc_samples.json": "e78c424e650c3e032de6ede500aca35feec5ca048fffd29e43f1b3e3be43b4f7",
+  "offline_vote/base_cache.json": "9c9d622deeed55aa2fb3911676fc4595ddbc194cc29d766b45b87a05a4a62188",
+  "offline_vote/c0_r32_e3_cache.json": "7dbf28a64ca79104472a2a2ca3ebf35a7bb9bcf1f4148f5cd35a208b34eec55c",
+  "offline_vote/c0mix_r32_e3_cache.json": "0a99bf3e289230546839702f43178882a05798943ccf7f4d60aa50002ef3e5a2",
+  "baselines/results/qwen3-1.7b.jsonl": "4a54c6f9f23bfc736853517605d162847176a5cca21643b9868618ae90292b52",
+  "baselines/results/qwen3-4b.jsonl": "471281211bb1da439acd95aa0d51561fc605f3eeb44bd3a5a7c7ed2ed76bbfa9",
+  "baselines/results/qwen3-8b.jsonl": "62e9726f4c7abd727f744147dc6b104cef4046ad3967664cd6f5bef8dc673f47",
+  "icml_v2/answer_selection/c005_fresh/test_c0mix16.json": "c1b452a28f585e0f0af954ad22154ecce0eec61386427990e80ab94d42fdd843"
+}

@@ -1,0 +1,199 @@
+Percent correct by seed, mean, MATH mean and (when available) repairs/regressions
+c006_cov_0pct [70.74 70.96 71.34] 71.01 66.81 (array([207., 197., 201.]), array([121., 108., 107.]))
+c006_cov_100pct [68.92 69.22 68.99] 69.04 70.45 (array([147., 157., 150.]), array([85., 91., 87.]))
+c006_cov_12_5pct [72.86 72.33 72.48] 72.55 69.61 (array([217., 218., 213.]), array([103., 111., 104.]))
+c006_cov_25pct [73.46 73.46 73.92] 73.62 70.31 (array([211., 214., 214.]), array([89., 92., 86.]))
+c006_cov_50pct [74.37 73.24 72.86] 73.49 69.19 (array([213., 207., 216.]), array([ 79.,  88., 102.]))
+c006_cov_75pct [74.91 73.46 73.39] 73.92 69.61 (array([224., 203., 211.]), array([83., 81., 90.]))
+c006_cov_87_5pct [73.46 72.55 73.39] 73.14 69.89 (array([204., 196., 209.]), array([82., 86., 88.]))
+c026_mod_8 [71.11 72.25 70.28] 71.22 70.87 (array([169., 180., 174.]), array([78., 74., 94.]))
+c026_rand_8 [70.89 70.74 70.74] 70.79 69.75 (array([180., 169., 176.]), array([92., 83., 90.]))
+c026_strong_0 [69.83 70.89 68.31] 69.67 71.71 (array([166., 169., 147.]), array([92., 81., 93.]))
+c026_strong_16 [74.22 74.3  73.69] 74.07 67.37 (array([217., 211., 210.]), array([85., 78., 85.]))
+c026_strong_4 [72.4  72.02 71.87] 72.1 69.33 (array([198., 194., 184.]), array([90., 91., 83.]))
+c026_strong_8 [73.31 72.25 73.01] 72.86 69.61 (array([204., 199., 203.]), array([84., 93., 87.]))
+c043_llama32_notch [48.14 47.84 49.66] 48.55 45.38 (array([242., 237., 253.]), array([110., 109., 101.]))
+c043_llama32_rand_8 [45.19 45.41 45.34] 45.31 43.0 (array([193., 191., 197.]), array([100.,  95., 102.]))
+c043_llama32_retain [48.67 48.75 49.13] 48.85 44.68 (array([250., 244., 248.]), array([111., 104., 103.]))
+c043_llama32_strong_0 [44.81 46.78 45.56] 45.72 42.86 (array([191., 203., 195.]), array([103.,  89.,  97.]))
+c043_llama32_strong_8 [49.43 47.23 47.54] 48.07 43.7 (array([243., 226., 231.]), array([ 94., 106., 107.]))
+c044_dial_opd_cov32 [72.78 73.69 72.86] 73.11 67.51 (array([210., 219., 213.]), array([97., 94., 99.]))
+c044_dial_opd [72.33 73.69 71.11] 72.38 69.05 (array([207., 214., 205.]), array([100.,  89., 114.]))
+c044_entropy_cov32 [71.27 71.65 71.8 ] 71.57 70.03 (array([179., 195., 183.]), array([86., 97., 83.]))
+c044_student_entropy [72.78 72.48 72.18] 72.48 67.37 (array([197., 193., 190.]), array([84., 84., 85.]))
+c044_teacher_margin [70.28 71.19 67.93] 69.8 65.55 (array([193., 202., 183.]), array([113., 110., 134.]))
+c044_tip_cov32 [72.55 72.86 72.71] 72.71 71.01 (array([197., 201., 194.]), array([87., 87., 82.]))
+c044_tip_soft_or [71.95 72.4  71.04] 71.8 66.53 (array([193., 195., 206.]), array([ 91.,  87., 116.]))
+c044_uniform_rand [71.95 72.48 72.78] 72.4 70.03 (array([192., 198., 191.]), array([90., 89., 78.]))
+c045_F1_s4_a42_m18 [72.4  73.16 73.69] 73.09 69.33 (array([192., 206., 208.]), array([84., 88., 83.]))
+c045_F2_s4_a52_m8 [71.87 72.63 73.69] 72.73 71.15 (array([191., 194., 205.]), array([90., 83., 80.]))
+c045_F3_s10_a42_m12 [71.87 73.39 73.39] 72.88 69.61 (array([186., 208., 210.]), array([85., 87., 89.]))
+c045_F4_s10_a52_m2 [72.4  72.18 73.24] 72.61 70.31 (array([190., 191., 195.]), array([82., 86., 76.]))
+c048_early_strong8 [71.8  71.11 69.67] 70.86 71.99 (array([197., 183., 175.]), array([ 97.,  92., 103.]))
+c048_late_strong8 [74.15 74.53 72.25] 73.64 67.93 (array([210., 203., 194.]), array([79., 67., 88.]))
+c048_notch_onehot [72.55 73.09 73.39] 73.01 70.03 (array([201., 207., 209.]), array([91., 90., 88.]))
+cap1024_c026_strong_0 [69.67 71.04 68.61] 69.78 71.29 
+cap1024_c026_strong_8 [73.16 72.4  72.78] 72.78 70.17 
+cap1024_wave58_notch [74.22 74.15 74.75] 74.37 68.49 
+cap1024_wave58_retain [73.31 72.93 72.1 ] 72.78 68.77 
+cap2048_c026_strong_0 [69.83 71.27 68.92] 70.0 75.07 
+cap2048_c026_strong_8 [73.31 72.78 72.78] 72.96 74.09 
+cap2048_wave58_notch [74.53 74.53 75.13] 74.73 73.67 
+cap2048_wave58_retain [74.22 73.54 72.4 ] 73.39 73.95 
+cap4096_c026_strong_0 [69.83 71.19 68.92] 69.98 75.49 
+cap4096_c026_strong_8 [73.31 72.93 72.93] 73.06 74.37 
+cap4096_wave58_notch [74.53 74.53 75.13] 74.73 74.93 
+cap4096_wave58_retain [74.3  73.69 72.4 ] 73.46 75.63 
+cap512_c026_strong_0 [68.16 70.13 67.7 ] 68.66 60.5 
+cap512_c026_strong_8 [71.42 69.6  70.2 ] 70.41 57.14 
+cap512_wave58_notch [70.89 70.81 71.04] 70.91 54.06 
+cap512_wave58_retain [69.98 69.14 69.07] 69.4 53.36 
+e5_fixed_64 [69.83 71.04 70.89] 70.58 69.89 (array([173., 186., 184.]), array([99., 96., 96.]))
+e5_kl_prop [73.69 71.49 69.98] 71.72 68.77 (array([209., 195., 180.]), array([ 84.,  99., 104.]))
+e5_sparse_topkl [52.62 56.33 54.59] 54.51 59.1 (array([138., 153., 140.]), array([291., 257., 267.]))
+wave57_cluster [72.78 73.92 73.09] 73.26 69.19 (array([214., 218., 211.]), array([101.,  90.,  94.]))
+wave57_random [73.92 73.84 73.01] 73.59 69.61 (array([220., 215., 220.]), array([ 92.,  88., 104.]))
+wave57_spread [72.55 74.3  73.62] 73.49 69.19 (array([210., 222., 212.]), array([100.,  89.,  88.]))
+wave58_notch [74.37 74.15 74.3 ] 74.27 69.33 (array([218., 209., 215.]), array([84., 78., 82.]))
+wave58_retain [73.69 72.63 72.18] 72.83 69.19 (array([213., 202., 204.]), array([88., 91., 99.]))
+wave58_swap [72.93 74.6  71.87] 73.14 70.45 (array([203., 215., 212.]), array([ 88.,  78., 111.]))
+wave59_notch [85.52 86.88 85.67] 86.02 82.21 
+wave59_retain [84.76 85.6  86.5 ] 85.62 81.51 
+wave59_swap [86.13 86.05 86.2 ] 86.13 82.21 
+Changes in percentage points with pointwise bootstrap intervals
+gsm8k
+c026_strong_8 vs c026_strong_0      3.18  [1.67 4.68]
+wave58_notch vs wave58_retain       1.44  [0.3 2.6]
+e5_kl_prop vs e5_sparse_topkl      17.21  [15.16 19.26]
+e5_kl_prop vs e5_fixed_64           1.14  [-0.25  2.53]
+e5_fixed_64 vs e5_sparse_topkl     16.07  [14.08 18.07]
+c048_late_strong8 vs c048_early_strong8    2.78  [1.21 4.35]
+wave58_notch vs c048_notch_onehot    1.26  [0.08 2.45]
+c026_strong_8 vs c026_rand_8        2.07  [0.58 3.59]
+c026_strong_8 vs c026_mod_8         1.64  [0.15 3.13]
+c006_cov_25pct vs c006_cov_0pct     2.60  [1.44 3.77]
+c006_cov_100pct vs c006_cov_75pct   -4.88  [-6.62 -3.13]
+512 c026_strong_8                   1.74  [0.18 3.34]
+512 wave58_notch                    1.52  [0.35 2.68]
+1024 c026_strong_8                  3.01  [1.44 4.55]
+1024 wave58_notch                   1.59  [0.43 2.78]
+2048 c026_strong_8                  2.96  [1.42 4.52]
+2048 wave58_notch                   1.34  [0.18 2.5 ]
+4096 c026_strong_8                  3.08  [1.54 4.62]
+4096 wave58_notch                   1.26  [0.1  2.45]
+strong for moderate                -0.16  [-1.15  0.82]
+aligned for moderate               -0.32  [-1.18  0.54]
+factorial interaction               0.08  [-1.54  1.67]
+Llama vs strong_0                   2.35  [0.63 4.09]
+Llama n wrong/correct 816 503 R K [ 4.534 -1.193]
+D or difference of D                5.73  [2.19 9.29]
+Llama vs rand_8                     2.75  [1.16 4.37]
+Llama n wrong/correct 816 503 R K [ 4.861 -0.663]
+D or difference of D                5.52  [2.27 8.78]
+Eight n wrong/correct 472 847 R K [8.757 0.079]
+D or difference of D                8.68  [ 5.29 12.19]
+Spans n wrong/correct 472 847 R K [10.805 20.779]
+D or difference of D               -9.97  [-14.38  -5.58]
+Interaction n wrong/correct 472 847 R K [ -2.048 -20.701]
+D or difference of D               18.65  [13.34 24.16]
+math500_l1-3
+c026_strong_8 vs c026_strong_0     -2.10  [-5.32  0.98]
+wave58_notch vs wave58_retain       0.14  [-3.08  3.36]
+e5_kl_prop vs e5_sparse_topkl       9.66  [ 5.6  13.73]
+e5_kl_prop vs e5_fixed_64          -1.12  [-4.34  2.24]
+e5_fixed_64 vs e5_sparse_topkl     10.78  [ 6.58 15.13]
+c048_late_strong8 vs c048_early_strong8   -4.06  [-7.56 -0.56]
+wave58_notch vs c048_notch_onehot   -0.70  [-3.5  2.1]
+c026_strong_8 vs c026_rand_8       -0.14  [-3.64  3.36]
+c026_strong_8 vs c026_mod_8        -1.26  [-4.34  1.82]
+c006_cov_25pct vs c006_cov_0pct     3.50  [0.7 6.3]
+c006_cov_100pct vs c006_cov_75pct    0.84  [-3.22  4.76]
+512 c026_strong_8                  -3.36  [-6.58 -0.14]
+512 wave58_notch                    0.70  [-2.24  3.64]
+1024 c026_strong_8                 -1.12  [-4.34  2.1 ]
+1024 wave58_notch                  -0.28  [-3.22  2.66]
+2048 c026_strong_8                 -0.98  [-4.48  2.38]
+2048 wave58_notch                  -0.28  [-3.08  2.66]
+4096 c026_strong_8                 -1.12  [-4.48  2.24]
+4096 wave58_notch                  -0.70  [-3.64  2.24]
+strong for moderate                -0.28  [-2.38  1.89]
+aligned for moderate                1.26  [-1.05  3.57]
+factorial interaction              -1.12  [-4.9   2.66]
+Llama vs strong_0                   0.84  [-3.36  4.9 ]
+Llama vs rand_8                     0.70  [-3.36  4.76]
+Eight n wrong/correct 73 165 R K [ 3.653 -4.646]
+D or difference of D                8.30  [ 0.84 16.16]
+Spans n wrong/correct 73 165 R K [ 4.566 11.919]
+D or difference of D               -7.35  [-16.78   1.87]
+Interaction n wrong/correct 73 165 R K [ -0.913 -16.566]
+D or difference of D               15.65  [ 2.77 28.71]
+['orca_math_500', 'aqua_num_500', 'aimo_amc'] exact match exclusions False
+('c026_strong_8', 'c026_strong_0') [500, 500, 43] [3.27 1.27 0.  ]
+macro                               1.51  [-1.2   4.25]
+pooled                              2.17  [0.58 3.77]
+('wave58_notch', 'wave58_retain') [500, 500, 43] [0.27 2.6  2.33]
+macro                               1.73  [-0.49  3.98]
+pooled                              1.47  [0.16 2.75]
+('e5_kl_prop', 'e5_sparse_topkl') [500, 500, 43] [ 6.87 11.93  2.33]
+macro                               7.04  [4.62 9.41]
+pooled                              9.11  [ 7.19 11.09]
+['aqua_rat_test_num', 'theoremqa_test_num', 'aime_24_25_test'] exact match exclusions False
+('c026_strong_8', 'c026_strong_0') [169, 585, 30] [-0.59 -0.68 -1.11]
+macro                              -0.80  [-2.43  0.81]
+pooled                             -0.68  [-2.08  0.68]
+('wave58_notch', 'wave58_retain') [169, 585, 30] [ 0.59  0.68 -2.22]
+macro                              -0.32  [-1.97  1.23]
+pooled                              0.55  [-0.77  1.91]
+('e5_kl_prop', 'e5_sparse_topkl') [169, 585, 30] [12.23  1.88  2.22]
+macro                               5.44  [3.29 7.91]
+pooled                              4.12  [2.38 5.91]
+['aqua_rat_test_num', 'theoremqa_test_num', 'aime_24_25_test'] exact match exclusions True
+('c026_strong_8', 'c026_strong_0') [142, 585, 30] [-0.23 -0.68 -1.11]
+macro                              -0.68  [-2.32  0.9 ]
+pooled                             -0.62  [-1.98  0.75]
+('wave58_notch', 'wave58_retain') [142, 585, 30] [ 0.7   0.68 -2.22]
+macro                              -0.28  [-1.99  1.28]
+pooled                              0.57  [-0.7   1.89]
+('e5_kl_prop', 'e5_sparse_topkl') [142, 585, 30] [10.8   1.88  2.22]
+macro                               4.97  [2.68 7.42]
+pooled                              3.57  [1.89 5.28]
+Eight n wrong/correct 605 152 R K [-0.661 -0.439]
+D or difference of D               -0.22  [-4.77  4.44]
+Spans n wrong/correct 605 152 R K [ 1.157 13.158]
+D or difference of D              -12.00  [-17.7   -6.24]
+Interaction n wrong/correct 605 152 R K [ -1.818 -13.596]
+D or difference of D               11.78  [ 4.92 18.75]
+['gsm_hard_400'] exact match exclusions False
+('c026_strong_8', 'c026_strong_0') [400] [1.5]
+macro                               1.50  [-1.08  4.08]
+pooled                              1.50  [-1.08  4.08]
+('wave58_notch', 'wave58_retain') [400] [-1.]
+macro                              -1.00  [-3.08  1.08]
+pooled                             -1.00  [-3.08  1.  ]
+('e5_kl_prop', 'e5_sparse_topkl') [400] [13.75]
+macro                              13.75  [10.58 16.92]
+pooled                             13.75  [10.58 16.92]
+['gsm_hard_400'] exact match exclusions True
+('c026_strong_8', 'c026_strong_0') [309] [2.37]
+macro                               2.37  [-0.54  5.39]
+pooled                              2.37  [-0.54  5.39]
+('wave58_notch', 'wave58_retain') [309] [-1.83]
+macro                              -1.83  [-4.31  0.43]
+pooled                             -1.83  [-4.21  0.54]
+('e5_kl_prop', 'e5_sparse_topkl') [309] [13.59]
+macro                              13.59  [10.25 17.15]
+pooled                             13.59  [10.14 17.15]
+GSM-Hard stricter c026_strong_8     2.69  [-0.84  6.57]
+GSM-Hard stricter wave58_notch     -3.03  [-6.06  0.  ]
+GSM-Hard stricter e5_kl_prop       11.62  [ 7.41 15.99]
+Llama Holm adjusted vs aligned, vs random [0.00914991 0.00169998]
+Span macro excluding aqua_rat_test_num    2.05  [0.28 4.7 ]
+Span macro excluding theoremqa_test_num    6.51  [ 3.29 10.09]
+Span macro excluding aime_24_25_test    6.34  [3.54 9.15]
+Initial dedup pooled c026_strong_8    2.18  [0.61 3.77]
+Initial dedup pooled wave58_notch    1.47  [0.19 2.75]
+Initial dedup pooled e5_kl_prop     9.12  [ 7.2  11.13]
+c026_ base 0 wins [87 67 90] losses [49 37 34] net [38. 30. 56.] total flipped 364.0
+c026_ base 1 wins [61 42 56] losses [53 54 50] net [  8. -12.   6.] total flipped 316.0
+c043_llama32_ base 0 wins [117 102  97] losses [65 79 61] net [52. 23. 36.] total flipped 521.0
+c043_llama32_ base 1 wins [50 39 40] losses [41 56 50] net [  9. -17. -10.] total flipped 276.0

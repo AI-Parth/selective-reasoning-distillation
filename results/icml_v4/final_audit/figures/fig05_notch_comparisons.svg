@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="580" height="340" viewBox="0 0 580 340">
+<style>text{font-family:Arial,Helvetica,sans-serif;fill:#111;} .t{font-size:13px;font-weight:bold;} .ax{font-size:11px;} .tk{font-size:10px;fill:#333;} .lg{font-size:10px;}</style>
+<rect width="580" height="340" fill="#ffffff"/>
+<text x="290.0" y="22" text-anchor="middle" class="t">Fig 5: Notch Supervision Paired Contrasts (3-Seed, 95% CI)</text>
+<line x1="358.6" y1="38" x2="358.6" y2="292" stroke="#444" stroke-dasharray="4,3" stroke-width="1.2"/>
+<line x1="205" y1="292" x2="556" y2="292" stroke="#222" stroke-width="1.2"/>
+<text x="205.0" y="308" text-anchor="middle" class="tk">-3.5</text>
+<text x="292.8" y="308" text-anchor="middle" class="tk">-1.5</text>
+<text x="380.5" y="308" text-anchor="middle" class="tk">+0.5</text>
+<text x="468.2" y="308" text-anchor="middle" class="tk">+2.5</text>
+<text x="556.0" y="308" text-anchor="middle" class="tk">+4.5</text>
+<text x="380.5" y="330" text-anchor="middle" class="ax">Accuracy Difference (percentage points)</text>
+<text x="197" y="77.3" text-anchor="end" class="tk">Notch − C028 retain (GSM8K)</text>
+<line x1="370.8" y1="74.3" x2="472.6" y2="74.3" stroke="#009E73" stroke-width="2.2"/>
+<circle cx="421.7" cy="74.3" r="4.5" fill="#009E73"/>
+<text x="478.6" y="77.3" class="tk">+1.44</text>
+<text x="197" y="113.6" text-anchor="end" class="tk">Notch − C028 swap (GSM8K)</text>
+<line x1="357.2" y1="110.6" x2="458.2" y2="110.6" stroke="#0072B2" stroke-width="2.2"/>
+<circle cx="408.6" cy="110.6" r="4.5" fill="#0072B2"/>
+<text x="464.2" y="113.6" class="tk">+1.14</text>
+<text x="197" y="149.9" text-anchor="end" class="tk">Notch − E21 48/64 (GSM8K)</text>
+<line x1="323.0" y1="146.9" x2="427.4" y2="146.9" stroke="#56B4E9" stroke-width="2.2"/>
+<circle cx="373.9" cy="146.9" r="4.5" fill="#56B4E9"/>
+<text x="433.4" y="149.9" class="tk">+0.35</text>
+<text x="197" y="186.1" text-anchor="end" class="tk">Notch − C026 strong_16 (GSM8K)</text>
+<line x1="316.4" y1="183.1" x2="419.5" y2="183.1" stroke="#E69F00" stroke-width="2.2"/>
+<circle cx="367.3" cy="183.1" r="4.5" fill="#E69F00"/>
+<text x="425.5" y="186.1" class="tk">+0.20</text>
+<text x="197" y="222.4" text-anchor="end" class="tk">Notch − retain (C036 Indep 1043)</text>
+<line x1="366.9" y1="219.4" x2="480.5" y2="219.4" stroke="#009E73" stroke-width="2.2"/>
+<circle cx="423.1" cy="219.4" r="4.5" fill="#009E73"/>
+<text x="486.5" y="222.4" class="tk">+1.47</text>
+<text x="197" y="258.7" text-anchor="end" class="tk">Notch − retain (C036 GSM-Plus)</text>
+<line x1="262.5" y1="255.7" x2="435.3" y2="255.7" stroke="#CC79A7" stroke-width="2.2"/>
+<circle cx="348.9" cy="255.7" r="4.5" fill="#CC79A7"/>
+<text x="441.3" y="258.7" class="tk">-0.22</text>
+</svg>

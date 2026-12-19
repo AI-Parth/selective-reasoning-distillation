@@ -1,0 +1,114 @@
+{
+ "c1_errwin vs c1_randwin | gsm8k": {
+  "n": 1319,
+  "a_only": 108,
+  "b_only": 162,
+  "diff_pts": -4.09,
+  "p": 0.0012
+ },
+ "c1_errwin vs c1_randwin | math500_l1-3": {
+  "n": 238,
+  "a_only": 19,
+  "b_only": 27,
+  "diff_pts": -3.36,
+  "p": 0.302
+ },
+ "n1_cfflip vs n1_cfnoflip | gsm8k": {
+  "n": 1319,
+  "a_only": 195,
+  "b_only": 162,
+  "diff_pts": 2.5,
+  "p": 0.0902
+ },
+ "n1_cfflip vs n1_cfnoflip | math500_l1-3": {
+  "n": 238,
+  "a_only": 21,
+  "b_only": 24,
+  "diff_pts": -1.26,
+  "p": 0.766
+ },
+ "c0_all vs c2_loop | gsm8k": {
+  "n": 1319,
+  "a_only": 112,
+  "b_only": 87,
+  "diff_pts": 1.9,
+  "p": 0.0886
+ },
+ "c0_all vs c2_loop | math500_l1-3": {
+  "n": 238,
+  "a_only": 27,
+  "b_only": 14,
+  "diff_pts": 5.46,
+  "p": 0.0596
+ },
+ "c0_all vs base_qwen3-0.6b | gsm8k": {
+  "n": 1319,
+  "a_only": 212,
+  "b_only": 69,
+  "diff_pts": 10.84,
+  "p": 0.0
+ },
+ "c0_all vs base_qwen3-0.6b | math500_l1-3": {
+  "n": 238,
+  "a_only": 27,
+  "b_only": 17,
+  "diff_pts": 4.2,
+  "p": 0.1742
+ },
+ "n1_cfflip vs base_qwen3-0.6b | gsm8k": {
+  "n": 1319,
+  "a_only": 171,
+  "b_only": 164,
+  "diff_pts": 0.53,
+  "p": 0.7431
+ },
+ "n1_cfflip vs base_qwen3-0.6b | math500_l1-3": {
+  "n": 238,
+  "a_only": 23,
+  "b_only": 28,
+  "diff_pts": -2.1,
+  "p": 0.5758
+ },
+ "c1_randwin vs c0_all | gsm8k": {
+  "n": 1319,
+  "a_only": 95,
+  "b_only": 129,
+  "diff_pts": -2.58,
+  "p": 0.0272
+ },
+ "c1_randwin vs c0_all | math500_l1-3": {
+  "n": 238,
+  "a_only": 15,
+  "b_only": 20,
+  "diff_pts": -2.1,
+  "p": 0.4996
+ },
+ "c0mix_r32_e3 vs c0_all | gsm8k": {
+  "n": 1319,
+  "a_only": 110,
+  "b_only": 98,
+  "diff_pts": 0.91,
+  "p": 0.4457
+ },
+ "c0mix_r32_e3 vs c0_all | math500_l1-3": {
+  "n": 238,
+  "a_only": 25,
+  "b_only": 20,
+  "diff_pts": 2.1,
+  "p": 0.5515
+ },
+ "c0mix_r32_e3 vs base_qwen3-0.6b | gsm8k": {
+  "n": 1319,
+  "a_only": 227,
+  "b_only": 72,
+  "diff_pts": 11.75,
+  "p": 0.0
+ },
+ "c0mix_r32_e3 vs base_qwen3-0.6b | math500_l1-3": {
+  "n": 238,
+  "a_only": 32,
+  "b_only": 17,
+  "diff_pts": 6.3,
+  "p": 0.0444
+ }
+}

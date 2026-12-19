@@ -1,0 +1,30 @@
+{
+  "model": "c006_cov_25pct_s1",
+  "gen_s": 599.7,
+  "by_ds": {
+    "amc23": {
+      "n": 40,
+      "acc": 0.275,
+      "mean_tokens": 927.4,
+      "truncated": 28
+    },
+    "calc_mawps": {
+      "n": 520,
+      "acc": 0.7,
+      "mean_tokens": 350.6,
+      "truncated": 65
+    },
+    "gsm_symbolic_500": {
+      "n": 500,
+      "acc": 0.664,
+      "mean_tokens": 421.3,
+      "truncated": 35
+    },
+    "multiarith": {
+      "n": 180,
+      "acc": 0.9278,
+      "mean_tokens": 218.8,
+      "truncated": 2
+    }
+  }
+}

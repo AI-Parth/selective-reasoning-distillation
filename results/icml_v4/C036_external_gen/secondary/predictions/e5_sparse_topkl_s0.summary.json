@@ -1,0 +1,30 @@
+{
+  "model": "e5_sparse_topkl_s0",
+  "gen_s": 1464.3,
+  "by_ds": {
+    "aimo_amc": {
+      "n": 43,
+      "acc": 0.0465,
+      "mean_tokens": 971.3,
+      "truncated": 36
+    },
+    "aqua_num_500": {
+      "n": 500,
+      "acc": 0.322,
+      "mean_tokens": 705.8,
+      "truncated": 175
+    },
+    "gsm_plus_600": {
+      "n": 600,
+      "acc": 0.4183,
+      "mean_tokens": 580.3,
+      "truncated": 131
+    },
+    "orca_math_500": {
+      "n": 500,
+      "acc": 0.52,
+      "mean_tokens": 509.9,
+      "truncated": 74
+    }
+  }
+}

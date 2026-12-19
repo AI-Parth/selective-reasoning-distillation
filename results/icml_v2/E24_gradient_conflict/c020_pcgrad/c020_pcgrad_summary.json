@@ -1,0 +1,110 @@
+{
+  "experiment_id": "C020_E24_replication_and_pcgrad_causal",
+  "wall_s": 5538.6,
+  "runs": [
+    {
+      "name": "c020_std_cov50_s0",
+      "mode": "std_cov50",
+      "seed": 0,
+      "mask_sha256": "35aa8b8e135be609",
+      "steps": 167,
+      "train_s": 916.3,
+      "n_conflicts_projected": 0,
+      "conflict_rate": null,
+      "mean_train_batch_cos": null,
+      "total_s": 1784.8,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7346,
+          "mean_tokens": 382.0,
+          "truncated": 71
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.7059,
+          "mean_tokens": 538.0,
+          "truncated": 45
+        }
+      }
+    },
+    {
+      "name": "c020_pcgrad_cov50_s0",
+      "mode": "pcgrad_cov50",
+      "seed": 0,
+      "mask_sha256": "35aa8b8e135be609",
+      "steps": 167,
+      "train_s": 1805.9,
+      "n_conflicts_projected": 162,
+      "conflict_rate": 0.9701,
+      "mean_train_batch_cos": -0.31747,
+      "total_s": 2627.8,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7218,
+          "mean_tokens": 373.3,
+          "truncated": 66
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.7059,
+          "mean_tokens": 532.1,
+          "truncated": 40
+        }
+      }
+    },
+    {
+      "name": "c020_std_cov50_s1",
+      "mode": "std_cov50",
+      "seed": 1,
+      "mask_sha256": "35aa8b8e135be609",
+      "steps": 167,
+      "train_s": 909.6,
+      "n_conflicts_projected": 0,
+      "conflict_rate": null,
+      "mean_train_batch_cos": null,
+      "total_s": 1780.7,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7293,
+          "mean_tokens": 389.8,
+          "truncated": 73
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.6639,
+          "mean_tokens": 560.7,
+          "truncated": 52
+        }
+      }
+    },
+    {
+      "name": "c020_pcgrad_cov50_s1",
+      "mode": "pcgrad_cov50",
+      "seed": 1,
+      "mask_sha256": "35aa8b8e135be609",
+      "steps": 167,
+      "train_s": 1811.7,
+      "n_conflicts_projected": 162,
+      "conflict_rate": 0.9701,
+      "mean_train_batch_cos": -0.32809,
+      "total_s": 2643.4,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7301,
+          "mean_tokens": 378.5,
+          "truncated": 76
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.6891,
+          "mean_tokens": 532.1,
+          "truncated": 48
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+#!/bin/bash
+# C0 on GSM8K + MATH-train(L1-3) rollouts, rank 32, 3 epochs. Waits for the c0_big chain (4B NF4) to free the GPU.
+cd /d/Research
+PY=/c/Users/hp/AppData/Local/Programs/Python/Python312/python.exe
+export HF_HUB_OFFLINE=1 USE_HUB_KERNELS=0
+until tr -d '\000' < local_runs/c0_big.log | grep -aq "^== done"; do sleep 60; done
+echo "== c0mix_r32_e3 $(date +%T)"
+"$PY" local_runs/train_lora.py --name c0mix_r32_e3 --mode all --arch lora --rank 32 --alpha 64 --epochs 3 \
+  --rollouts results/scoring/rollouts,results/math_scoring/rollouts || echo "!! c0mix failed"
+"$PY" analysis/fork_eval.py --names c0mix_r32_e3 || echo "!! fork_eval failed"
+echo "== done $(date +%T)"

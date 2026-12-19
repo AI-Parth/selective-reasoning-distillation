@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="780" height="400" viewBox="0 0 780 400">
+  <style>
+    .title { font: 700 17px "Segoe UI", Arial, sans-serif; fill: #182026; }
+    .sub { font: 400 12px "Segoe UI", Arial, sans-serif; fill: #5f6c7b; }
+    .axis { stroke: #334155; stroke-width: 1.3; }
+    .grid { stroke: #e2e8f0; stroke-width: 1; stroke-dasharray: 3,3; }
+    .lbl { font: 500 11.5px "Segoe UI", Arial, sans-serif; fill: #182026; }
+    .tick { font: 400 10.5px "Segoe UI", Arial, sans-serif; fill: #475569; }
+    .val { font: 600 11px "Segoe UI", Arial, sans-serif; fill: #182026; }
+  </style>
+  <rect width="780" height="400" fill="#ffffff"/>
+  <text x="24" y="30" class="title">Fig 11. Exact Nested Single-Trajectory Long-Decode Stability (C037, 3 Seeds, 0 Drift)</text>
+  <text x="24" y="49" class="sub">Nested greedy decoding caps on GSM8K</text>
+  <line x1="72" y1="338.0" x2="635" y2="338.0" class="grid"/>
+  <text x="64" y="342.0" text-anchor="end" class="tick">64.0</text>
+  <line x1="72" y1="285.2" x2="635" y2="285.2" class="grid"/>
+  <text x="64" y="289.2" text-anchor="end" class="tick">66.6</text>
+  <line x1="72" y1="232.4" x2="635" y2="232.4" class="grid"/>
+  <text x="64" y="236.4" text-anchor="end" class="tick">69.2</text>
+  <line x1="72" y1="179.6" x2="635" y2="179.6" class="grid"/>
+  <text x="64" y="183.6" text-anchor="end" class="tick">71.8</text>
+  <line x1="72" y1="126.8" x2="635" y2="126.8" class="grid"/>
+  <text x="64" y="130.8" text-anchor="end" class="tick">74.4</text>
+  <line x1="72" y1="74.0" x2="635" y2="74.0" class="grid"/>
+  <text x="64" y="78.0" text-anchor="end" class="tick">77.0</text>
+  <line x1="72" y1="74" x2="72" y2="338" class="axis"/>
+  <line x1="72" y1="338" x2="635" y2="338" class="axis"/>
+  <text x="353.5" y="386" text-anchor="middle" class="lbl">Exact Prefix Token Cap (Single 4,096-Token Trajectory)</text>
+  <text x="18" y="206.0" transform="rotate(-90 18 206.0)" text-anchor="middle" class="lbl">GSM8K 3-Seed Accuracy (%)</text>
+  <text x="72.0" y="356" text-anchor="middle" class="tick">512</text>
+  <text x="259.7" y="356" text-anchor="middle" class="tick">1024</text>
+  <text x="447.3" y="356" text-anchor="middle" class="tick">2048</text>
+  <text x="635.0" y="356" text-anchor="middle" class="tick">4096</text>
+  <polyline fill="none" stroke="#6c4f9c" stroke-width="2.6" points="72.0,193.6 259.7,129.4 447.3,120.7 635.0,120.1"/>
+  <circle cx="72.0" cy="193.6" r="4.2" fill="#6c4f9c" stroke="#fff" stroke-width="1.2"/>
+  <text x="72.0" y="185.6" text-anchor="middle" class="val">71.1</text>
+  <circle cx="259.7" cy="129.4" r="4.2" fill="#6c4f9c" stroke="#fff" stroke-width="1.2"/>
+  <text x="259.7" y="121.4" text-anchor="middle" class="val">74.3</text>
+  <circle cx="447.3" cy="120.7" r="4.2" fill="#6c4f9c" stroke="#fff" stroke-width="1.2"/>
+  <text x="447.3" y="112.7" text-anchor="middle" class="val">74.7</text>
+  <circle cx="635.0" cy="120.1" r="4.2" fill="#6c4f9c" stroke="#fff" stroke-width="1.2"/>
+  <text x="635.0" y="112.1" text-anchor="middle" class="val">74.7</text>
+  <rect x="649" y="83" width="12" height="12" rx="2" fill="#6c4f9c"/>
+  <text x="667" y="93" class="tick">Notch (C028)</text>
+  <polyline fill="none" stroke="#1f5a96" stroke-width="2.6" points="72.0,212.1 259.7,158.7 447.3,146.3 635.0,145.9"/>
+  <circle cx="72.0" cy="212.1" r="4.2" fill="#1f5a96" stroke="#fff" stroke-width="1.2"/>
+  <text x="72.0" y="204.1" text-anchor="middle" class="val">70.2</text>
+  <circle cx="259.7" cy="158.7" r="4.2" fill="#1f5a96" stroke="#fff" stroke-width="1.2"/>
+  <text x="259.7" y="150.7" text-anchor="middle" class="val">72.8</text>
+  <circle cx="447.3" cy="146.3" r="4.2" fill="#1f5a96" stroke="#fff" stroke-width="1.2"/>
+  <text x="447.3" y="138.3" text-anchor="middle" class="val">73.4</text>
+  <circle cx="635.0" cy="145.9" r="4.2" fill="#1f5a96" stroke="#fff" stroke-width="1.2"/>
+  <text x="635.0" y="137.9" text-anchor="middle" class="val">73.5</text>
+  <rect x="649" y="105" width="12" height="12" rx="2" fill="#1f5a96"/>
+  <text x="667" y="115" class="tick">Retain (C028)</text>
+  <polyline fill="none" stroke="#1b8a7a" stroke-width="2.6" points="72.0,216.6 259.7,158.1 447.3,145.9 635.0,144.3"/>
+  <circle cx="72.0" cy="216.6" r="4.2" fill="#1b8a7a" stroke="#fff" stroke-width="1.2"/>
+  <text x="72.0" y="208.6" text-anchor="middle" class="val">70.0</text>
+  <circle cx="259.7" cy="158.1" r="4.2" fill="#1b8a7a" stroke="#fff" stroke-width="1.2"/>
+  <text x="259.7" y="150.1" text-anchor="middle" class="val">72.9</text>
+  <circle cx="447.3" cy="145.9" r="4.2" fill="#1b8a7a" stroke="#fff" stroke-width="1.2"/>
+  <text x="447.3" y="137.9" text-anchor="middle" class="val">73.5</text>
+  <circle cx="635.0" cy="144.3" r="4.2" fill="#1b8a7a" stroke="#fff" stroke-width="1.2"/>
+  <text x="635.0" y="136.3" text-anchor="middle" class="val">73.5</text>
+  <rect x="649" y="127" width="12" height="12" rx="2" fill="#1b8a7a"/>
+  <text x="667" y="137" class="tick">Strong_8 (C026)</text>
+  <polyline fill="none" stroke="#5f6c7b" stroke-width="2.6" points="72.0,277.7 259.7,222.9 447.3,207.8 635.0,206.8"/>
+  <circle cx="72.0" cy="277.7" r="4.2" fill="#5f6c7b" stroke="#fff" stroke-width="1.2"/>
+  <text x="72.0" y="269.7" text-anchor="middle" class="val">67.0</text>
+  <circle cx="259.7" cy="222.9" r="4.2" fill="#5f6c7b" stroke="#fff" stroke-width="1.2"/>
+  <text x="259.7" y="214.9" text-anchor="middle" class="val">69.7</text>
+  <circle cx="447.3" cy="207.8" r="4.2" fill="#5f6c7b" stroke="#fff" stroke-width="1.2"/>
+  <text x="447.3" y="199.8" text-anchor="middle" class="val">70.4</text>
+  <circle cx="635.0" cy="206.8" r="4.2" fill="#5f6c7b" stroke="#fff" stroke-width="1.2"/>
+  <text x="635.0" y="198.8" text-anchor="middle" class="val">70.5</text>
+  <rect x="649" y="149" width="12" height="12" rx="2" fill="#5f6c7b"/>
+  <text x="667" y="159" class="tick">Strong_0 (C026)</text>
+</svg>

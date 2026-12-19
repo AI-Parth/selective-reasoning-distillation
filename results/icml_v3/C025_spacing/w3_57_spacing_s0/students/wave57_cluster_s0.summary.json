@@ -1,0 +1,18 @@
+{
+  "model": "wave57_cluster_s0",
+  "gen_s": 809.9,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.7278,
+      "mean_tokens": 381.9,
+      "truncated": 69
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.6849,
+      "mean_tokens": 544.9,
+      "truncated": 51
+    }
+  }
+}

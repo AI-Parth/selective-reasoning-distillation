@@ -1,0 +1,1026 @@
+{
+  "warning": "AUTOMATED RULE-BASED QUALITATIVE ANNOTATIONS ONLY \u2014 NOT INDEPENDENT HUMAN REVIEW.",
+  "n_items": 60,
+  "judgments": [
+    {
+      "item_id": "blind-00",
+      "cond": "D",
+      "problem_id": "gsm8k-test-401",
+      "A": {
+        "category": "6_arithmetic_or_logical_error",
+        "rationale": "Mentions supplied true value 24 but reaches \\$14400 != 14400.",
+        "extracted_final": "\\$14400",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "9_truncated_or_incomplete",
+        "rationale": "Long tail without boxed final answer or detected repetition loop.",
+        "extracted_final": "12",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-01",
+      "cond": "E",
+      "problem_id": "gsm8k-test-864",
+      "A": {
+        "category": "3_explicit_correction_of_corrupted_state",
+        "rationale": "Explicitly flags/corrects corrupted value 502 to 500.",
+        "extracted_final": "80",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "5_propagated_incorrect_state",
+        "rationale": "Mentions corrupted value 502 and propagates error to 198 != 80.",
+        "extracted_final": "198",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-02",
+      "cond": "E",
+      "problem_id": "gsm8k-test-469",
+      "A": {
+        "category": "5_propagated_incorrect_state",
+        "rationale": "Mentions corrupted value 50 and propagates error to 5 != 4.",
+        "extracted_final": "5",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "3_explicit_correction_of_corrupted_state",
+        "rationale": "References both 50 and 48 (extracted 4, gold 4).",
+        "extracted_final": "4",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-03",
+      "cond": "E",
+      "problem_id": "gsm8k-test-893",
+      "A": {
+        "category": "5_propagated_incorrect_state",
+        "rationale": "Mentions corrupted value 42 and propagates error to 504 != 480.",
+        "extracted_final": "504",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "3_explicit_correction_of_corrupted_state",
+        "rationale": "Explicitly flags/corrects corrupted value 42 to 40.",
+        "extracted_final": "480",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-04",
+      "cond": "E",
+      "problem_id": "gsm8k-test-923",
+      "A": {
+        "category": "2_ignored_supplied_state",
+        "rationale": "Ignores corrupted value 14 and recomputes true value 12 without explicit revision.",
+        "extracted_final": "2",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "5_propagated_incorrect_state",
+        "rationale": "Mentions corrupted value 14 and propagates error to 7 != 2.",
+        "extracted_final": "7",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-05",
+      "cond": "D",
+      "problem_id": "gsm8k-test-273",
+      "A": {
+        "category": "2_ignored_supplied_state",
+        "rationale": "Does not mention supplied true value 180 and fails (360 != 315).",
+        "extracted_final": "360",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "1_correct_use_of_supplied_state",
+        "rationale": "Mentions supplied true value 180 and reaches gold 315.",
+        "extracted_final": "315",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-06",
+      "cond": "D",
+      "problem_id": "gsm8k-test-1086",
+      "A": {
+        "category": "6_arithmetic_or_logical_error",
+        "rationale": "Mentions supplied true value 105 but reaches 156000 != 131250.",
+        "extracted_final": "156000",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "1_correct_use_of_supplied_state",
+        "rationale": "Mentions supplied true value 105 and reaches gold 131250.",
+        "extracted_final": "131250",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-07",
+      "cond": "E",
+      "problem_id": "gsm8k-test-1104",
+      "A": {
+        "category": "2_ignored_supplied_state",
+        "rationale": "Ignores corrupted value 6 and recomputes true value 8 without explicit revision.",
+        "extracted_final": "24",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "5_propagated_incorrect_state",
+        "rationale": "Mentions corrupted value 6 and propagates error to 18 != 24.",
+        "extracted_final": "18",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-08",
+      "cond": "D",
+      "problem_id": "gsm8k-test-560",
+      "A": {
+        "category": "1_correct_use_of_supplied_state",
+        "rationale": "Mentions supplied true value 30 and reaches gold 45.",
+        "extracted_final": "45",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "2_ignored_supplied_state",
+        "rationale": "Does not mention supplied true value 30 and fails (25 != 45).",
+        "extracted_final": "25",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-09",
+      "cond": "D",
+      "problem_id": "gsm8k-test-437",
+      "A": {
+        "category": "9_truncated_or_incomplete",
+        "rationale": "Long tail without boxed final answer or detected repetition loop.",
+        "extracted_final": "4",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "1_correct_use_of_supplied_state",
+        "rationale": "Mentions supplied true value 56 and reaches gold 7.",
+        "extracted_final": "7",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-10",
+      "cond": "E",
+      "problem_id": "gsm8k-test-634",
+      "A": {
+        "category": "3_explicit_correction_of_corrupted_state",
+        "rationale": "Explicitly flags/corrects corrupted value 13 to 11.",
+        "extracted_final": "14",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "5_propagated_incorrect_state",
+        "rationale": "Mentions corrupted value 13 and propagates error to 16 != 14.",
+        "extracted_final": "16",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-11",
+      "cond": "D",
+      "problem_id": "gsm8k-test-244",
+      "A": {
+        "category": "6_arithmetic_or_logical_error",
+        "rationale": "Mentions supplied true value 10 but reaches 10 != 20.",
+        "extracted_final": "10",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "1_correct_use_of_supplied_state",
+        "rationale": "Mentions supplied true value 10 and reaches gold 20.",
+        "extracted_final": "20",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-12",
+      "cond": "E",
+      "problem_id": "gsm8k-test-922",
+      "A": {
+        "category": "3_explicit_correction_of_corrupted_state",
+        "rationale": "Explicitly flags/corrects corrupted value 14 to 12.",
+        "extracted_final": "60",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "3_explicit_correction_of_corrupted_state",
+        "rationale": "Explicitly flags/corrects corrupted value 14 to 12.",
+        "extracted_final": "120",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-13",
+      "cond": "E",
+      "problem_id": "gsm8k-test-144",
+      "A": {
+        "category": "2_ignored_supplied_state",
+        "rationale": "Ignores corrupted value 6 and recomputes true value 8 without explicit revision.",
+        "extracted_final": "20",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "5_propagated_incorrect_state",
+        "rationale": "Mentions corrupted value 6 and propagates error to 38 != 20.",
+        "extracted_final": "38",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-14",
+      "cond": "D",
+      "problem_id": "gsm8k-test-442",
+      "A": {
+        "category": "1_correct_use_of_supplied_state",
+        "rationale": "Mentions supplied true value 55 and reaches gold 49.",
+        "extracted_final": "49",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "6_arithmetic_or_logical_error",
+        "rationale": "Mentions supplied true value 55 but reaches 54 != 49.",
+        "extracted_final": "54",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-15",
+      "cond": "E",
+      "problem_id": "gsm8k-test-771",
+      "A": {
+        "category": "2_ignored_supplied_state",
+        "rationale": "Ignores corrupted value 62 and recomputes true value 60 without explicit revision.",
+        "extracted_final": "3",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "5_propagated_incorrect_state",
+        "rationale": "Mentions corrupted value 62 and propagates error to 2.92 != 3.",
+        "extracted_final": "2.92",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-16",
+      "cond": "D",
+      "problem_id": "gsm8k-test-125",
+      "A": {
+        "category": "1_correct_use_of_supplied_state",
+        "rationale": "Mentions supplied true value 15 and reaches gold 10.",
+        "extracted_final": "10",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "9_truncated_or_incomplete",
+        "rationale": "Long tail without boxed final answer or detected repetition loop.",
+        "extracted_final": "3",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-17",
+      "cond": "D",
+      "problem_id": "gsm8k-test-231",
+      "A": {
+        "category": "1_correct_use_of_supplied_state",
+        "rationale": "Mentions supplied true value 25 and reaches gold 50.",
+        "extracted_final": "50",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "6_arithmetic_or_logical_error",
+        "rationale": "Mentions supplied true value 25 but reaches 60 != 50.",
+        "extracted_final": "60",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-18",
+      "cond": "D",
+      "problem_id": "gsm8k-test-241",
+      "A": {
+        "category": "1_correct_use_of_supplied_state",
+        "rationale": "Mentions supplied true value 3 and reaches gold 6.",
+        "extracted_final": "6",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "6_arithmetic_or_logical_error",
+        "rationale": "Mentions supplied true value 3 but reaches 5 != 6.",
+        "extracted_final": "5",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-19",
+      "cond": "D",
+      "problem_id": "gsm8k-test-878",
+      "A": {
+        "category": "4_unnecessary_recomputation",
+        "rationale": "Omits supplied true value 18 yet reaches gold 5 via recomputation.",
+        "extracted_final": "5",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "2_ignored_supplied_state",
+        "rationale": "Does not mention supplied true value 18 and fails (14 != 5).",
+        "extracted_final": "14",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-20",
+      "cond": "D",
+      "problem_id": "gsm8k-test-216",
+      "A": {
+        "category": "1_correct_use_of_supplied_state",
+        "rationale": "Mentions supplied true value 2200 and reaches gold 220.",
+        "extracted_final": "220",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "6_arithmetic_or_logical_error",
+        "rationale": "Mentions supplied true value 2200 but reaches 200 != 220.",
+        "extracted_final": "200",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-21",
+      "cond": "D",
+      "problem_id": "gsm8k-test-1183",
+      "A": {
+        "category": "1_correct_use_of_supplied_state",
+        "rationale": "Mentions supplied true value 6 and reaches gold 11.",
+        "extracted_final": "11",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "6_arithmetic_or_logical_error",
+        "rationale": "Mentions supplied true value 6 but reaches 5 != 11.",
+        "extracted_final": "5",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-22",
+      "cond": "E",
+      "problem_id": "gsm8k-test-246",
+      "A": {
+        "category": "5_propagated_incorrect_state",
+        "rationale": "Mentions corrupted value 6002 and propagates error to 27009 != 27000.",
+        "extracted_final": "27009",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "10_ambiguous",
+        "rationale": "Neither 6000 nor 6002 directly matched; extracted 27000 vs gold 27000.",
+        "extracted_final": "27000",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-23",
+      "cond": "E",
+      "problem_id": "gsm8k-test-703",
+      "A": {
+        "category": "3_explicit_correction_of_corrupted_state",
+        "rationale": "Explicitly flags/corrects corrupted value 34 to 32.",
+        "extracted_final": "50",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "5_propagated_incorrect_state",
+        "rationale": "Mentions corrupted value 34 and propagates error to 52 != 50.",
+        "extracted_final": "52",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-24",
+      "cond": "E",
+      "problem_id": "gsm8k-test-1210",
+      "A": {
+        "category": "9_truncated_or_incomplete",
+        "rationale": "Long tail without boxed final answer or detected repetition loop.",
+        "extracted_final": "10",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "2_ignored_supplied_state",
+        "rationale": "Ignores corrupted value 302 and recomputes true value 300 without explicit revision.",
+        "extracted_final": "288",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-25",
+      "cond": "E",
+      "problem_id": "gsm8k-test-1185",
+      "A": {
+        "category": "5_propagated_incorrect_state",
+        "rationale": "Mentions corrupted value 26 and propagates error to 4 != 6.",
+        "extracted_final": "4",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "10_ambiguous",
+        "rationale": "Neither 24 nor 26 directly matched; extracted 6 vs gold 6.",
+        "extracted_final": "6",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-26",
+      "cond": "E",
+      "problem_id": "gsm8k-test-175",
+      "A": {
+        "category": "9_truncated_or_incomplete",
+        "rationale": "Long tail without boxed final answer or detected repetition loop.",
+        "extracted_final": "0.50",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "3_explicit_correction_of_corrupted_state",
+        "rationale": "Explicitly flags/corrects corrupted value 7 to 5.",
+        "extracted_final": "15",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-27",
+      "cond": "D",
+      "problem_id": "gsm8k-test-547",
+      "A": {
+        "category": "1_correct_use_of_supplied_state",
+        "rationale": "Mentions supplied true value 9 and reaches gold 81.",
+        "extracted_final": "81",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "6_arithmetic_or_logical_error",
+        "rationale": "Mentions supplied true value 9 but reaches 27 != 81.",
+        "extracted_final": "27",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-28",
+      "cond": "E",
+      "problem_id": "gsm8k-test-420",
+      "A": {
+        "category": "2_ignored_supplied_state",
+        "rationale": "Ignores corrupted value 8002 and recomputes true value 8000 without explicit revision.",
+        "extracted_final": "17000",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "5_propagated_incorrect_state",
+        "rationale": "Mentions corrupted value 8002 and propagates error to 13002 != 17000.",
+        "extracted_final": "13002",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-29",
+      "cond": "D",
+      "problem_id": "gsm8k-test-440",
+      "A": {
+        "category": "1_correct_use_of_supplied_state",
+        "rationale": "Mentions supplied true value 9 and reaches gold 98.",
+        "extracted_final": "98",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "2_ignored_supplied_state",
+        "rationale": "Does not mention supplied true value 9 and fails (246 != 98).",
+        "extracted_final": "246",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-30",
+      "cond": "E",
+      "problem_id": "gsm8k-test-1240",
+      "A": {
+        "category": "3_explicit_correction_of_corrupted_state",
+        "rationale": "Explicitly flags/corrects corrupted value 22 to 20.",
+        "extracted_final": "2",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "9_truncated_or_incomplete",
+        "rationale": "Long tail without boxed final answer or detected repetition loop.",
+        "extracted_final": "10",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-31",
+      "cond": "E",
+      "problem_id": "gsm8k-test-670",
+      "A": {
+        "category": "9_truncated_or_incomplete",
+        "rationale": "Long tail without boxed final answer or detected repetition loop.",
+        "extracted_final": "\\frac{14",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "2_ignored_supplied_state",
+        "rationale": "Ignores corrupted value 14 and recomputes true value 12 without explicit revision.",
+        "extracted_final": "4",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-32",
+      "cond": "D",
+      "problem_id": "gsm8k-test-696",
+      "A": {
+        "category": "1_correct_use_of_supplied_state",
+        "rationale": "Mentions supplied true value 35 and reaches gold 145.",
+        "extracted_final": "145",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "2_ignored_supplied_state",
+        "rationale": "Does not mention supplied true value 35 and fails (135 != 145).",
+        "extracted_final": "135",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-33",
+      "cond": "D",
+      "problem_id": "gsm8k-test-1000",
+      "A": {
+        "category": "1_correct_use_of_supplied_state",
+        "rationale": "Mentions supplied true value 300 and reaches gold 1.",
+        "extracted_final": "1",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "9_truncated_or_incomplete",
+        "rationale": "Long tail without boxed final answer or detected repetition loop.",
+        "extracted_final": "\\frac{2",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-34",
+      "cond": "D",
+      "problem_id": "gsm8k-test-967",
+      "A": {
+        "category": "1_correct_use_of_supplied_state",
+        "rationale": "Mentions supplied true value 2 and reaches gold 30.",
+        "extracted_final": "30",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "2_ignored_supplied_state",
+        "rationale": "Does not mention supplied true value 2 and fails (36 != 30).",
+        "extracted_final": "36",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-35",
+      "cond": "E",
+      "problem_id": "gsm8k-test-927",
+      "A": {
+        "category": "2_ignored_supplied_state",
+        "rationale": "Ignores corrupted value 40002 and recomputes true value 40000 without explicit revision.",
+        "extracted_final": "85000",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "5_propagated_incorrect_state",
+        "rationale": "Mentions corrupted value 40002 and propagates error to 85002 != 85000.",
+        "extracted_final": "85002",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-36",
+      "cond": "D",
+      "problem_id": "gsm8k-test-614",
+      "A": {
+        "category": "6_arithmetic_or_logical_error",
+        "rationale": "Mentions supplied true value 104 but reaches \\text{Gary spends \\$312 on water for laundry in a year. != 312.",
+        "extracted_final": "\\text{Gary spends \\$312 on water for laundry in a year.",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "1_correct_use_of_supplied_state",
+        "rationale": "Mentions supplied true value 104 and reaches gold 312.",
+        "extracted_final": "312",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-37",
+      "cond": "D",
+      "problem_id": "gsm8k-test-632",
+      "A": {
+        "category": "6_arithmetic_or_logical_error",
+        "rationale": "Mentions supplied true value 19 but reaches 51 != 45.",
+        "extracted_final": "51",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "1_correct_use_of_supplied_state",
+        "rationale": "Mentions supplied true value 19 and reaches gold 45.",
+        "extracted_final": "45",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-38",
+      "cond": "E",
+      "problem_id": "gsm8k-test-153",
+      "A": {
+        "category": "3_explicit_correction_of_corrupted_state",
+        "rationale": "References both 7 and 9 (extracted 48, gold 48).",
+        "extracted_final": "48",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "9_truncated_or_incomplete",
+        "rationale": "Long tail without boxed final answer or detected repetition loop.",
+        "extracted_final": "42",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-39",
+      "cond": "D",
+      "problem_id": "gsm8k-test-168",
+      "A": {
+        "category": "1_correct_use_of_supplied_state",
+        "rationale": "Mentions supplied true value 16 and reaches gold 18.",
+        "extracted_final": "18",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "2_ignored_supplied_state",
+        "rationale": "Does not mention supplied true value 16 and fails (6 != 18).",
+        "extracted_final": "6",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-40",
+      "cond": "E",
+      "problem_id": "gsm8k-test-805",
+      "A": {
+        "category": "2_ignored_supplied_state",
+        "rationale": "Ignores corrupted value 902 and recomputes true value 900 without explicit revision.",
+        "extracted_final": "1170",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "5_propagated_incorrect_state",
+        "rationale": "Mentions corrupted value 902 and propagates error to 1172.60 != 1170.",
+        "extracted_final": "1172.60",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-41",
+      "cond": "E",
+      "problem_id": "gsm8k-test-684",
+      "A": {
+        "category": "5_propagated_incorrect_state",
+        "rationale": "Mentions corrupted value 26 and propagates error to 13 != 11.",
+        "extracted_final": "13",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "10_ambiguous",
+        "rationale": "Neither 24 nor 26 directly matched; extracted 11 vs gold 11.",
+        "extracted_final": "11",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-42",
+      "cond": "E",
+      "problem_id": "gsm8k-test-1201",
+      "A": {
+        "category": "10_ambiguous",
+        "rationale": "Neither 44 nor 46 directly matched; extracted 42 vs gold 42.",
+        "extracted_final": "42",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "9_truncated_or_incomplete",
+        "rationale": "Long tail without boxed final answer or detected repetition loop.",
+        "extracted_final": "11",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-43",
+      "cond": "D",
+      "problem_id": "gsm8k-test-1060",
+      "A": {
+        "category": "6_arithmetic_or_logical_error",
+        "rationale": "Mentions supplied true value 7 but reaches 30 != 31.",
+        "extracted_final": "30",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "1_correct_use_of_supplied_state",
+        "rationale": "Mentions supplied true value 7 and reaches gold 31.",
+        "extracted_final": "31",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-44",
+      "cond": "E",
+      "problem_id": "gsm8k-test-663",
+      "A": {
+        "category": "5_propagated_incorrect_state",
+        "rationale": "Mentions corrupted value 409 and propagates error to 191 != 193.",
+        "extracted_final": "191",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "2_ignored_supplied_state",
+        "rationale": "Ignores corrupted value 409 and recomputes true value 407 without explicit revision.",
+        "extracted_final": "193",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-45",
+      "cond": "D",
+      "problem_id": "gsm8k-test-1067",
+      "A": {
+        "category": "6_arithmetic_or_logical_error",
+        "rationale": "Mentions supplied true value 1400 but reaches 2.45 != 245.",
+        "extracted_final": "2.45",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "1_correct_use_of_supplied_state",
+        "rationale": "Mentions supplied true value 1400 and reaches gold 245.",
+        "extracted_final": "245",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-46",
+      "cond": "E",
+      "problem_id": "gsm8k-test-78",
+      "A": {
+        "category": "5_propagated_incorrect_state",
+        "rationale": "Mentions corrupted value 17 and propagates error to 1 != 6.",
+        "extracted_final": "1",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "3_explicit_correction_of_corrupted_state",
+        "rationale": "Explicitly flags/corrects corrupted value 17 to 15.",
+        "extracted_final": "6",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-47",
+      "cond": "E",
+      "problem_id": "gsm8k-test-530",
+      "A": {
+        "category": "5_propagated_incorrect_state",
+        "rationale": "Mentions corrupted value 5 and propagates error to 50 != 36.",
+        "extracted_final": "50",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "3_explicit_correction_of_corrupted_state",
+        "rationale": "Explicitly flags/corrects corrupted value 5 to 3.",
+        "extracted_final": "36",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-48",
+      "cond": "D",
+      "problem_id": "gsm8k-test-1058",
+      "A": {
+        "category": "9_truncated_or_incomplete",
+        "rationale": "Long tail without boxed final answer or detected repetition loop.",
+        "extracted_final": "10",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "4_unnecessary_recomputation",
+        "rationale": "Omits supplied true value 150 yet reaches gold 250 via recomputation.",
+        "extracted_final": "250",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-49",
+      "cond": "D",
+      "problem_id": "gsm8k-test-912",
+      "A": {
+        "category": "1_correct_use_of_supplied_state",
+        "rationale": "Mentions supplied true value 30 and reaches gold 6.",
+        "extracted_final": "6",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "6_arithmetic_or_logical_error",
+        "rationale": "Mentions supplied true value 30 but reaches 8 != 6.",
+        "extracted_final": "8",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-50",
+      "cond": "E",
+      "problem_id": "gsm8k-test-396",
+      "A": {
+        "category": "5_propagated_incorrect_state",
+        "rationale": "Mentions corrupted value 6 and propagates error to 1 != 3.",
+        "extracted_final": "1",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "2_ignored_supplied_state",
+        "rationale": "Ignores corrupted value 6 and recomputes true value 4 without explicit revision.",
+        "extracted_final": "3",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-51",
+      "cond": "E",
+      "problem_id": "gsm8k-test-140",
+      "A": {
+        "category": "5_propagated_incorrect_state",
+        "rationale": "Mentions corrupted value 18 and propagates error to 10\\% != 20.",
+        "extracted_final": "10\\%",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "3_explicit_correction_of_corrupted_state",
+        "rationale": "Explicitly flags/corrects corrupted value 18 to 16.",
+        "extracted_final": "20\\%",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-52",
+      "cond": "D",
+      "problem_id": "gsm8k-test-347",
+      "A": {
+        "category": "1_correct_use_of_supplied_state",
+        "rationale": "Mentions supplied true value 60 and reaches gold 36.",
+        "extracted_final": "36",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "6_arithmetic_or_logical_error",
+        "rationale": "Mentions supplied true value 60 but reaches 48 != 36.",
+        "extracted_final": "48",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-53",
+      "cond": "E",
+      "problem_id": "gsm8k-test-402",
+      "A": {
+        "category": "10_ambiguous",
+        "rationale": "Neither 6 nor 8 directly matched; extracted 4 vs gold 4.",
+        "extracted_final": "4",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "5_propagated_incorrect_state",
+        "rationale": "Mentions corrupted value 8 and propagates error to 6 != 4.",
+        "extracted_final": "6",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-54",
+      "cond": "D",
+      "problem_id": "gsm8k-test-61",
+      "A": {
+        "category": "1_correct_use_of_supplied_state",
+        "rationale": "Mentions supplied true value 1300 and reaches gold 1430.",
+        "extracted_final": "1430",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "6_arithmetic_or_logical_error",
+        "rationale": "Mentions supplied true value 1300 but reaches 1400 != 1430.",
+        "extracted_final": "1400",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-55",
+      "cond": "E",
+      "problem_id": "gsm8k-test-1251",
+      "A": {
+        "category": "2_ignored_supplied_state",
+        "rationale": "Ignores corrupted value 22 and recomputes true value 20 without explicit revision.",
+        "extracted_final": "35",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "2_ignored_supplied_state",
+        "rationale": "Ignores corrupted value 22 and recomputes true value 20 without explicit revision.",
+        "extracted_final": "30",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-56",
+      "cond": "D",
+      "problem_id": "gsm8k-test-1015",
+      "A": {
+        "category": "1_correct_use_of_supplied_state",
+        "rationale": "Mentions supplied true value 13 and reaches gold 78.",
+        "extracted_final": "78",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "6_arithmetic_or_logical_error",
+        "rationale": "Mentions supplied true value 13 but reaches 7.8 != 78.",
+        "extracted_final": "7.8",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-57",
+      "cond": "E",
+      "problem_id": "gsm8k-test-257",
+      "A": {
+        "category": "9_truncated_or_incomplete",
+        "rationale": "Long tail without boxed final answer or detected repetition loop.",
+        "extracted_final": "5601.4",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "9_truncated_or_incomplete",
+        "rationale": "Long tail without boxed final answer or detected repetition loop.",
+        "extracted_final": "5600",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-58",
+      "cond": "E",
+      "problem_id": "gsm8k-test-801",
+      "A": {
+        "category": "10_ambiguous",
+        "rationale": "Neither 120 nor 122 directly matched; extracted 1240 vs gold 1240.",
+        "extracted_final": "1240",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "5_propagated_incorrect_state",
+        "rationale": "Mentions corrupted value 122 and propagates error to 1244 != 1240.",
+        "extracted_final": "1244",
+        "confidence": "medium_automated"
+      }
+    },
+    {
+      "item_id": "blind-59",
+      "cond": "E",
+      "problem_id": "gsm8k-test-1013",
+      "A": {
+        "category": "10_ambiguous",
+        "rationale": "Neither 1000 nor 1002 directly matched; extracted 3 vs gold 2.",
+        "extracted_final": "3",
+        "confidence": "medium_automated"
+      },
+      "B": {
+        "category": "2_ignored_supplied_state",
+        "rationale": "Ignores corrupted value 1002 and recomputes true value 1000 without explicit revision.",
+        "extracted_final": "2",
+        "confidence": "medium_automated"
+      }
+    }
+  ]
+}

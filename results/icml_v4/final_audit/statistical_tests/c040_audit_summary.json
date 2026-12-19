@@ -1,0 +1,46 @@
+{
+  "note": "Automated qualitative annotations (clearly distinct from independent human review) + discordant grading audit.",
+  "unblinded_c024_counts": {
+    "e5_kl_prop_s1::D": {
+      "6_arithmetic_or_logical_error": 5,
+      "1_correct_use_of_supplied_state": 21,
+      "4_unnecessary_recomputation": 2
+    },
+    "e5_kl_prop_s1::E": {
+      "5_propagated_incorrect_state": 14,
+      "3_explicit_correction_of_corrupted_state": 9,
+      "2_ignored_supplied_state": 6,
+      "9_truncated_or_incomplete": 2,
+      "10_ambiguous": 1
+    },
+    "e5_sparse_topkl_s1::D": {
+      "9_truncated_or_incomplete": 5,
+      "2_ignored_supplied_state": 7,
+      "6_arithmetic_or_logical_error": 12,
+      "1_correct_use_of_supplied_state": 4
+    },
+    "e5_sparse_topkl_s1::E": {
+      "3_explicit_correction_of_corrupted_state": 4,
+      "5_propagated_incorrect_state": 8,
+      "2_ignored_supplied_state": 8,
+      "10_ambiguous": 6,
+      "9_truncated_or_incomplete": 6
+    }
+  },
+  "discordant_grading_audit": {
+    "C026_s0_strong8_vs_strong0": {
+      "total_discordant": 250,
+      "audited_pairs": 30,
+      "audited_outputs": 60,
+      "suspect_false_negatives": 0,
+      "suspect_false_positives": 1
+    },
+    "C028_s0_notch_vs_retain": {
+      "total_discordant": 181,
+      "audited_pairs": 30,
+      "audited_outputs": 60,
+      "suspect_false_negatives": 1,
+      "suspect_false_positives": 2
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "model": "random_256_s2",
+  "path": "/kaggle/temp/merged/random_256_s2",
+  "mode": "full",
+  "gen_s": 707.9,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.724,
+      "mean_tokens": 359.6,
+      "truncated": 54
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.6933,
+      "mean_tokens": 506.1,
+      "truncated": 34
+    }
+  }
+}

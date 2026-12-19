@@ -1,0 +1,11 @@
+{
+  "name": "e23_uniform_cont_s0",
+  "arm": "uniform_cont",
+  "seed": 0,
+  "pos_mask_sha256": "22407c51226ed6b7",
+  "teacher_labels": 39040,
+  "parent_labels": 0,
+  "total_labels": 39040,
+  "steps": 51,
+  "train_s": 317.4
+}

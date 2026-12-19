@@ -1,0 +1,8 @@
+{
+  "experiment_id": "C011_E24_gradient_conflict",
+  "wall_s": 1638.5,
+  "arms": [
+    "cov_0pct",
+    "cov_50pct"
+  ]
+}

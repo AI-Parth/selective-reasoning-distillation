@@ -1,0 +1,23 @@
+{
+  "id": "parthasati/small-model-e19-exec-rep",
+  "title": "small-model-e19-exec-rep",
+  "code_file": "e19_execution_rep.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "parthasati/small-model-rollouts",
+    "parthasati/small-model-students"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [
+    "parthasati/small-model-e5-s1",
+    "parthasati/small-model-e5-s2",
+    "parthasati/small-model-e1a-s1",
+    "parthasati/small-model-c006-e15b-e17"
+  ],
+  "model_sources": []
+}

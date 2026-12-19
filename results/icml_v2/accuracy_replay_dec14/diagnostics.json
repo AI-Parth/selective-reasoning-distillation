@@ -1,0 +1,141 @@
+{
+  "gsm8k": {
+    "selector_error_bins_4_means_4plus": {
+      "correct_support_0": 86,
+      "rank_0": 86,
+      "correct_support_4": 44,
+      "rank_2": 68,
+      "correct_support_1": 38,
+      "rank_4": 32,
+      "correct_support_3": 21,
+      "correct_support_2": 28,
+      "rank_1": 10,
+      "rank_3": 21
+    },
+    "three_seed_means_and_unanimous_counts": {
+      "e5_kl_prop": {
+        "correct": 946.0,
+        "regressions_vs_base": 95.67,
+        "repairs_vs_base": 194.67,
+        "truncated_wrong": 55.67,
+        "wrong_nontruncated": 317.33,
+        "unanimous_correct_mixed_wrong": 43.0,
+        "unanimous_wrong_mixed_correct": 56.0
+      },
+      "e5_sparse_topkl": {
+        "correct": 719.0,
+        "regressions_vs_base": 271.67,
+        "repairs_vs_base": 143.67,
+        "truncated_wrong": 185.67,
+        "wrong_nontruncated": 414.33,
+        "unanimous_correct_mixed_wrong": 32.0,
+        "unanimous_wrong_mixed_correct": 185.0
+      },
+      "e5_fixed_64": {
+        "correct": 931.0,
+        "regressions_vs_base": 97.0,
+        "repairs_vs_base": 181.0,
+        "truncated_wrong": 44.0,
+        "wrong_nontruncated": 344.0,
+        "unanimous_correct_mixed_wrong": 38.0,
+        "unanimous_wrong_mixed_correct": 62.0
+      },
+      "error_32": {
+        "correct": 902.0,
+        "regressions_vs_base": 113.33,
+        "repairs_vs_base": 168.33,
+        "truncated_wrong": 24.67,
+        "wrong_nontruncated": 392.33,
+        "unanimous_correct_mixed_wrong": 30.0,
+        "unanimous_wrong_mixed_correct": 75.0
+      },
+      "error_256": {
+        "correct": 941.33,
+        "regressions_vs_base": 98.67,
+        "repairs_vs_base": 193.0,
+        "truncated_wrong": 55.67,
+        "wrong_nontruncated": 322.0,
+        "unanimous_correct_mixed_wrong": 41.0,
+        "unanimous_wrong_mixed_correct": 66.0
+      },
+      "random_256": {
+        "correct": 951.0,
+        "regressions_vs_base": 89.0,
+        "repairs_vs_base": 193.0,
+        "truncated_wrong": 51.33,
+        "wrong_nontruncated": 316.67,
+        "unanimous_correct_mixed_wrong": 40.0,
+        "unanimous_wrong_mixed_correct": 47.0
+      }
+    }
+  },
+  "math500_l1-3": {
+    "selector_error_bins_4_means_4plus": {
+      "correct_support_1": 7,
+      "rank_4": 6,
+      "correct_support_4": 6,
+      "rank_2": 14,
+      "correct_support_3": 6,
+      "correct_support_2": 3,
+      "correct_support_0": 14,
+      "rank_0": 14,
+      "rank_1": 2
+    },
+    "three_seed_means_and_unanimous_counts": {
+      "e5_kl_prop": {
+        "correct": 163.67,
+        "regressions_vs_base": 22.67,
+        "repairs_vs_base": 21.33,
+        "truncated_wrong": 42.0,
+        "wrong_nontruncated": 32.33,
+        "unanimous_correct_mixed_wrong": 10.0,
+        "unanimous_wrong_mixed_correct": 20.0
+      },
+      "e5_sparse_topkl": {
+        "correct": 140.67,
+        "regressions_vs_base": 42.33,
+        "repairs_vs_base": 18.0,
+        "truncated_wrong": 59.33,
+        "wrong_nontruncated": 38.0,
+        "unanimous_correct_mixed_wrong": 6.0,
+        "unanimous_wrong_mixed_correct": 27.0
+      },
+      "e5_fixed_64": {
+        "correct": 166.33,
+        "regressions_vs_base": 22.33,
+        "repairs_vs_base": 23.67,
+        "truncated_wrong": 37.0,
+        "wrong_nontruncated": 34.67,
+        "unanimous_correct_mixed_wrong": 8.0,
+        "unanimous_wrong_mixed_correct": 15.0
+      },
+      "error_32": {
+        "correct": 169.67,
+        "regressions_vs_base": 18.0,
+        "repairs_vs_base": 22.67,
+        "truncated_wrong": 30.0,
+        "wrong_nontruncated": 38.33,
+        "unanimous_correct_mixed_wrong": 8.0,
+        "unanimous_wrong_mixed_correct": 12.0
+      },
+      "error_256": {
+        "correct": 162.0,
+        "regressions_vs_base": 23.33,
+        "repairs_vs_base": 20.33,
+        "truncated_wrong": 39.67,
+        "wrong_nontruncated": 36.33,
+        "unanimous_correct_mixed_wrong": 10.0,
+        "unanimous_wrong_mixed_correct": 17.0
+      },
+      "random_256": {
+        "correct": 167.67,
+        "regressions_vs_base": 17.33,
+        "repairs_vs_base": 20.0,
+        "truncated_wrong": 36.0,
+        "wrong_nontruncated": 34.33,
+        "unanimous_correct_mixed_wrong": 9.0,
+        "unanimous_wrong_mixed_correct": 8.0
+      }
+    }
+  }
+}

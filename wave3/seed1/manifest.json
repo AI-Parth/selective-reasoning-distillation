@@ -1,0 +1,63 @@
+{
+  "57-spacing": {
+    "id": "parthasati12/small-model-w3-57-spacing-s1",
+    "arms": [
+      "spread",
+      "cluster",
+      "random"
+    ],
+    "sha256": "ef55442011747a7cfa3a2a407701969167f43a00351bd5d6aff3c7cc4c422fa6",
+    "meta": "c71ac1669a5ea2cae263d4df667d86cc4b83c7050de58f1732aab8d21b72ce98"
+  },
+  "58-band-small": {
+    "id": "parthasati12/small-model-w3-58-band-small-s1",
+    "arms": [
+      "retain",
+      "swap",
+      "notch"
+    ],
+    "sha256": "7579252796c90a93c0e4c5d84f0626e75beeb0b9774b862a4bcd5fbdb857ed4a",
+    "meta": "d7f8352ffe367dbf302ec6ee265884d1b9bcafa3eeefe363a67b0750dd34b9aa"
+  },
+  "59-band-large": {
+    "id": "pd0706/small-model-w3-59-band-large-s1",
+    "arms": [
+      "retain",
+      "swap"
+    ],
+    "sha256": "768098cf06dd69b188b06e5939994ddf372c343f510c619ef9bab1f015585a93",
+    "meta": "fca00c9e233b7804e639090fd063ad7301d2a0c2ab8c6af2d4908b7c4a125e9a"
+  },
+  "60-target": {
+    "id": "parthasati12/small-model-w3-60-target-s1",
+    "arms": [
+      "soft",
+      "onehot",
+      "permute"
+    ],
+    "sha256": "0b6d632dc814d1b0fab3373737dd3b67ae2600c6f9f9f3a73dbf2a73c494372b",
+    "meta": "089f3c5bc9e507ea31edae980d8880acf746062998953afab9e0a7891e859d97"
+  },
+  "61-timing": {
+    "id": "parthasati12/small-model-w3-61-timing-s1",
+    "arms": [
+      "early",
+      "late",
+      "interleave",
+      "warm",
+      "zero"
+    ],
+    "sha256": "28187b6b46b555ca01558e28fe9e2a67c45335fa961e6761948940f150fd5352",
+    "meta": "c22c70857cbe89aa12d75770af990cd62149e67fe86e40f87ce825733d90c677"
+  },
+  "62-distance": {
+    "id": "parthasati12/small-model-w3-62-distance-s1",
+    "arms": [
+      "uniform16",
+      "adaptive",
+      "carry"
+    ],
+    "sha256": "ac58e59fc250725a7fa67ed5e82230f5c0287a4d504646a6400005904b492c31",
+    "meta": "97c6d39833cba97b62a9670cab43ebb51060c5777ed01393597bf4a05285a6bc"
+  }
+}

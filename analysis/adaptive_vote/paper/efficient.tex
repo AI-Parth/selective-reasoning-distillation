@@ -1,0 +1,23 @@
+\subsection{Can the same tokens buy a better fixed vote?}
+The previous interpolation uses full generations, so its reference policy inherits the same inefficiency that motivated this study. For a stronger comparison we allow the reference policy to choose its vote size independently of the question and to stop exactly at that size's decision boundary. We replay exact exit for horizons one through sixteen and find adjacent horizons whose average costs bracket the mean cost of \M{}. We then interpolate as before.
+
+\begin{table}[t]
+\centering
+\caption{Equal mean token budgets with exact execution. The mix column gives the two planned vote sizes. The probability $q$ selects the larger one. Differences are \M{} minus the mixture in accuracy points, with fixed-weight 95\% bootstrap intervals.}
+\label{tab:efficient}
+\small
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcrrr@{}}
+\toprule
+Task&Mix&$q$&Mix acc.&Difference\\\midrule
+GSM8K A&6/7&.127&81.35&$0.53\ [-0.24,1.30]$\\
+GSM8K B&6/7&.180&81.74&$1.28\ [0.46,2.14]$\\
+MATH A&8/9&.281&81.63&$-0.12\ [-1.80,1.56]$\\
+MATH B&6/7&.905&81.43&$-0.34\ [-2.48,1.80]$\\\bottomrule
+\end{tabular*}
+\end{table}
+
+Consider the original GSM8K stream. Executing a six-vote decision costs 1,333 tokens on average and a seven-vote decision costs 1,670. The same budget that previously paid for four or occasionally five complete samples can now buy the outcome of six or seven. The estimated advantage of \M{} falls from 1.27 to 0.53 points (Table~\ref{tab:efficient}). Only GSM8K B retains a positive interval under this comparison.
+
+On MATH A, a policy can decide before seeing the question to take the eight-vote outcome about 72\% of the time and the nine-vote outcome otherwise. With exact execution, it slightly exceeds the observed two-vote accuracy in expectation at equal mean cost. This small difference is imprecise. The comparison shows how much the conclusion depends on what the reference system can do with its budget.
+
+The mixture is a retrospective accounting device. An online system would need to estimate its weights from separate calibration data and check that lengths remain stable after deployment. The weights here use observed lengths and vote counts, never the correctness of the candidates.

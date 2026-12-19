@@ -1,0 +1,42 @@
+{
+  "name": "c026_strong_2_s0",
+  "arm": "strong_2",
+  "seed": 0,
+  "n_train_items": 1950,
+  "pos_mask_sha256": "307a390fda2f1cb0",
+  "mask_stats": {
+    "gap": 7.205641025641025,
+    "distance": 1.0937339743589745,
+    "nll": 0.44841645937030894,
+    "strong": 2.0,
+    "moderate": 0.0,
+    "aligned": 62.0,
+    "shortage_tokens": 0,
+    "n_traces": 1950
+  },
+  "n_supervised_tokens": 124800,
+  "steps": 162,
+  "train_s": 1016.5,
+  "val": [
+    {
+      "step": 0,
+      "kd": 0.3850889398654302,
+      "top1_agree": 0.8960404521226883
+    },
+    {
+      "step": 50,
+      "kd": 0.34334478815396624,
+      "top1_agree": 0.904169269601504
+    },
+    {
+      "step": 100,
+      "kd": 0.3389391513665517,
+      "top1_agree": 0.9074781741698583
+    },
+    {
+      "step": 162,
+      "kd": 0.33710926403601965,
+      "top1_agree": 0.9078646731376648
+    }
+  ]
+}

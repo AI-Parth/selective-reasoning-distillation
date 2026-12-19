@@ -1,0 +1,104 @@
+{
+  "arch1": {
+    "wall_s": 8836.5,
+    "session_h": 2.45,
+    "t4_h": 4.91,
+    "provenance": {
+      "archive_id": 1,
+      "gen_seeds": [
+        101,
+        1010
+      ],
+      "sampling_mix": "sampled_only_2x_T0.7_p0.95",
+      "n_split_a_prompts": 5604,
+      "total_generated": 11208,
+      "total_failed": 3622,
+      "failed_len_ge_260": 2177,
+      "unique_failed_prompts": 1552,
+      "shared_failed_prompts_vs_orig": 1256,
+      "identical_sequences_vs_orig": 0,
+      "identical_sequences_within_archive": 0,
+      "gen_s": 2430.0
+    },
+    "n_eligible_traces": 2033,
+    "n_unique_problems": 1461,
+    "labels_per_epoch": 130112,
+    "reserve56_equals_strong8_all": true,
+    "random_bin_fallbacks": 0,
+    "random_accidental_strong_per_trace": 1.376,
+    "anchor56_sha256": "b4f05d801db86a43",
+    "mask_hashes": {
+      "Strong8": "7d84d52b3139df4f",
+      "Random8": "3a98b83eb3c4319d",
+      "Aligned8": "2c5e4664af8c13c5"
+    }
+  },
+  "arch2": {
+    "wall_s": 8537.3,
+    "session_h": 2.37,
+    "t4_h": 4.74,
+    "provenance": {
+      "archive_id": 2,
+      "gen_seeds": [
+        202,
+        2020
+      ],
+      "sampling_mix": "sampled_only_2x_T0.7_p0.95",
+      "n_split_a_prompts": 5604,
+      "total_generated": 11208,
+      "total_failed": 3688,
+      "failed_len_ge_260": 2126,
+      "unique_failed_prompts": 1512,
+      "shared_failed_prompts_vs_orig": 1225,
+      "identical_sequences_vs_orig": 0,
+      "identical_sequences_within_archive": 0,
+      "gen_s": 2405.5
+    },
+    "n_eligible_traces": 1977,
+    "n_unique_problems": 1426,
+    "labels_per_epoch": 126528,
+    "reserve56_equals_strong8_all": true,
+    "random_bin_fallbacks": 0,
+    "random_accidental_strong_per_trace": 1.358,
+    "anchor56_sha256": "2b902d98890c4dea",
+    "mask_hashes": {
+      "Strong8": "7f7f84cc2ad66cac",
+      "Random8": "e0e4811ed3221de0",
+      "Aligned8": "d8012cfa09f6f26d"
+    }
+  },
+  "arch3": {
+    "wall_s": 9160.6,
+    "session_h": 2.54,
+    "t4_h": 5.09,
+    "provenance": {
+      "archive_id": 3,
+      "gen_seeds": [
+        303,
+        3030
+      ],
+      "sampling_mix": "sampled_only_2x_T0.7_p0.95",
+      "n_split_a_prompts": 5604,
+      "total_generated": 11208,
+      "total_failed": 3729,
+      "failed_len_ge_260": 2146,
+      "unique_failed_prompts": 1547,
+      "shared_failed_prompts_vs_orig": 1262,
+      "identical_sequences_vs_orig": 0,
+      "identical_sequences_within_archive": 0,
+      "gen_s": 2505.8
+    },
+    "n_eligible_traces": 1995,
+    "n_unique_problems": 1444,
+    "labels_per_epoch": 127680,
+    "reserve56_equals_strong8_all": true,
+    "random_bin_fallbacks": 0,
+    "random_accidental_strong_per_trace": 1.363,
+    "anchor56_sha256": "e6d868c1cf1e7c53",
+    "mask_hashes": {
+      "Strong8": "f44f8cc284153621",
+      "Random8": "064b6b4cd9afb8a8",
+      "Aligned8": "f114eb3e4c82dae1"
+    }
+  }
+}

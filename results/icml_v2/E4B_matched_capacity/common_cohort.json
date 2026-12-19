@@ -1,0 +1,2567 @@
+{
+  "n_common_rollouts": 640,
+  "n_common_problems": 457,
+  "supervised_tokens_per_epoch": 20480,
+  "keys": [
+    {
+      "id": "gsm8k-train-10",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-10",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-1038",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-1038",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-1054",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-1060",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-1081",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-1111",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-1134",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-1134",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-1153",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-1154",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-116",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-1170",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-1186",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-121",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-1227",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-1240",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-1246",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-1246",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-1253",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-1271",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-1271",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-1279",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-1279",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-129",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-1292",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-1322",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-1322",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-1327",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-1363",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-1383",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-1385",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-1386",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-1393",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-1393",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-1412",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-1454",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-1463",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-1475",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-1475",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-15",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-15",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-1502",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-1558",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-1558",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-1570",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-1650",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-1650",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-167",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-1692",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-1692",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-1699",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-17",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-1708",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-1730",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-1755",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-1765",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-1777",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-1789",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-1792",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-182",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-1820",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-1820",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-1827",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-1828",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-1828",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-1841",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-1853",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-1868",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-187",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-1895",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-1951",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-1966",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-1969",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-199",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-1991",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-1991",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-1992",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-1992",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-201",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-2034",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-2048",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-2049",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-2063",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-2063",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-2075",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-2084",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-2085",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-2085",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-2117",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-212",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-2129",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-2129",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-2147",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-2147",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-2180",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-2182",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-2182",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-2183",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-2184",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-2234",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-2234",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-2269",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-2278",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-2278",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-2316",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-2317",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-232",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-2322",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-2340",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-2364",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-2365",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-2365",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-237",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-237",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-2401",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-2401",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-2424",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-247",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-2472",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-2472",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-2488",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-2488",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-2520",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-2520",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-2576",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-2620",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-2620",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-2630",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-2653",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-2681",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-2713",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-2728",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-2728",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-2750",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-2750",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-2757",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-2757",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-2770",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-2770",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-2774",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-2787",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-2801",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-2809",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-2816",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-2830",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-2830",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-2852",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-2871",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-2871",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-2912",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-2912",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-2940",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-2962",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-2965",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-2965",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3001",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-3001",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3014",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-3022",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-3109",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-3109",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3110",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-3110",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3118",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-3118",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-312",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3124",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-3124",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3126",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-3126",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3145",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-3152",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3162",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-3203",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3222",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-3243",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3259",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3263",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-328",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-3304",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-3304",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3316",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-3316",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-334",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-334",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3352",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3363",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-3363",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-338",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-338",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3388",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3397",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-3426",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-3426",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3433",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-3433",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3445",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-3445",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3448",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-3448",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3454",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3460",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3466",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-3466",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3467",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3468",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3498",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-356",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-3574",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-3574",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3575",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3577",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-358",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-361",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-3645",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-3645",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3650",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-3650",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3667",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-3667",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3668",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-3668",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3697",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-3697",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3703",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-3703",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3704",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3715",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3742",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3762",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3782",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-3798",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-3798",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3818",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-3818",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3822",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-3822",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3823",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-3823",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3824",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-3824",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3856",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3867",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3921",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-3921",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3930",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-3930",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3939",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-3961",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-3961",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3968",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-3968",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-3976",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-399",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4007",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4014",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4015",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-404",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-404",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4054",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4061",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4066",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4066",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4076",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4083",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4091",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4098",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4098",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4117",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4121",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4121",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4135",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-414",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-414",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4165",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4167",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4167",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4174",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4175",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4191",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4201",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4201",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4203",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4206",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4206",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4235",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4235",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4239",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-424",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4271",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4273",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4280",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4280",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4295",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4299",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4299",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4310",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4349",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4352",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4358",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-436",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4379",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4379",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4381",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4389",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4389",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4403",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4407",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4408",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4428",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4428",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4437",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4438",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4442",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4442",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4445",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4445",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4473",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4480",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4480",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4494",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4494",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4504",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4504",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4517",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4518",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4518",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4526",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4529",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4555",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4569",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4569",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4583",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4598",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4598",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4608",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4608",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4610",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4631",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4633",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4633",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4638",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4667",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4667",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4668",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4668",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4675",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4675",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4695",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4744",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4747",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4758",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4777",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4777",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4795",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-483",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4838",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4864",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4868",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4876",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4876",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4937",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4943",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4943",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4962",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4962",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4963",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4963",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4966",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4973",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4979",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4979",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4990",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-4991",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-4998",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-501",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5015",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5019",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-5025",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-5025",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-504",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5063",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5091",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-5091",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5174",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-5174",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5181",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-5181",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-520",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-5215",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-5215",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5246",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-5255",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-5255",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5261",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-5261",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5285",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-5285",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5289",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-5289",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5314",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-5314",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5317",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-5320",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5340",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-5340",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5361",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-5361",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5362",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-5362",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5369",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5376",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-5376",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5389",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-5393",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-5399",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-5399",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5418",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5460",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-5461",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-5476",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-5476",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5496",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5500",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5521",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-5521",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5527",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-5527",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5540",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-5540",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5573",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5579",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-5579",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5588",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-5608",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5614",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-5614",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5616",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-5616",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5619",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-5619",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5620",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-5620",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5670",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-5678",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-568",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-568",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-570",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-570",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5713",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5725",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5726",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-5726",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5763",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5804",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5849",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-5861",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-5861",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-587",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-587",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5891",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-5891",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5894",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5897",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-5915",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5920",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-5936",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-5954",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-5954",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-5961",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-598",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-6002",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6002",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-6010",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6010",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-6036",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6036",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-604",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-604",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-6043",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6043",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-6056",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6058",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6059",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6059",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-6083",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6085",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6097",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6097",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-611",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-6131",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6131",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-6145",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6167",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6167",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-6169",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-618",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-618",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-6209",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6237",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-6258",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-6282",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6282",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-6287",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6314",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6314",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-6341",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6348",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6363",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6378",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6378",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-6392",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6402",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-6403",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6403",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-6427",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-6439",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6439",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-6457",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6457",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-6460",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-6488",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6488",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-6520",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6538",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6555",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6555",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-6566",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-657",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-657",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-6610",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6625",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6625",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-6636",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-6641",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-6650",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-6653",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6673",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6676",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6677",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6677",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-668",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-67",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6701",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-6712",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6712",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-6713",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6713",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-6714",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6714",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-6732",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-6747",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6747",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-675",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-675",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-6755",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6755",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-6757",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-6760",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6767",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6775",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6775",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-6776",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6776",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-6821",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6821",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-6837",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6844",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-685",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6907",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-691",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-691",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-6938",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6938",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-6959",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6970",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6992",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6992",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-6996",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-6996",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-7035",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-7035",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-7043",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-7046",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-7050",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-7077",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-708",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-708",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-7110",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-7110",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-7123",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-7157",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-7193",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-7240",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-7240",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-7270",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-7274",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-7274",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-7302",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-7304",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-733",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-7330",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-7361",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-7364",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-7364",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-7370",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-7371",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-7371",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-7381",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-7381",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-7401",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-7401",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-743",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-7430",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-7444",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-7455",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-7455",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-786",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-799",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-81",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-81",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-839",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-840",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-858",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-868",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-868",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-876",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-883",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-884",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-914",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-927",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-95",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-964",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-964",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-995",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-995",
+      "sample": "sample"
+    },
+    {
+      "id": "gsm8k-train-996",
+      "sample": "greedy"
+    },
+    {
+      "id": "gsm8k-train-997",
+      "sample": "sample"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+\topic{External screening and protocol limitations}{newchecks}
+\subsection{Source composition and grading}
+We used the test portions of \texttt{math-ai/minervamath} and \texttt{TIGER-Lab/MMLU-Pro}. We retained the first 400 eligible mathematics and 300 eligible physics questions in source order. All answer options were preserved. We requested a final letter in a box and checked the last boxed choice, with an explicit final-answer phrase as a fallback. A missing choice scored zero. The base accuracies on open problems, mathematics choices and physics choices were 10.37\%, 41.00\% and 30.67\% respectively. The primary external intervals resample questions separately within strata. The post hoc sensitivity resamples groups within strata.
+
+\paragraph{Screening.}
+The second screen removes option lists and common instruction suffixes, lowercases text and compares alphanumeric tokens. We test exact normalized equality and a five-word-shingle Jaccard threshold of 0.8. The previously evaluated item is MMLU-Pro mathematics 7744, matching MATH-500 index 0162. Physics items 9149, 9338 and 9339 refer to figures. The worked-context filter excludes prompts containing an explicit solution heading. For clustering we join items within stratum when their initial problem before a solution or subproblem heading, their first 20 normalized words, or their digit-masked initial problem agrees. Taking connected components gives 219, 397 and 300 groups respectively. These rules are exploratory.
+
+\paragraph{Automated grading.}
+The additional studies contribute 121,933 prediction records. Re-parsing 21,700 multiple-choice outputs reproduced every recorded letter grade. Regrading a seeded sample of 4,768 open responses with Math-Verify 0.9.0 reproduced all stored grades. Agreement with the same grading method leaves systematic parsing errors possible. No semantic labels were inferred from this agreement.
+
+\subsection{Two-round implementation}
+The first round takes 81 recorded updates. The static branches take 62, 63 and 63 second-round calls. The refreshed branches take 79, 77 and 79 for strong selection and 72, 72 and 75 for random selection. Refresh uses three new samples per training prompt and scores at most 2,800 long failures per branch. Strong selection incurs about 1.39 million additional teacher-scored tokens per run. The labels used per optimizer call vary with sequence length. Equal nominal supervision does not establish equal effective optimization.
+
+\auditTable{Three paired seeds on GSM8K. The interaction subtracts the static advantage from the refreshed advantage.}{
+\begin{tabular*}{.93\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+Effect &Seed 0&Seed 1&Seed 2&Mean and 95\% interval\\\midrule
+Static strong minus random&1.82&2.12&2.50&$2.15\ [0.71,3.61]$\\
+Refreshed strong minus random&$-0.08$&1.74&0.53&$0.73\ [-0.51,2.00]$\\
+Refresh effect on strong&$-2.65$&$-1.52$&$-2.73$&$-2.30\ [-3.56,-1.04]$\\
+Refresh effect on random&$-0.76$&$-1.14$&$-0.76$&$-0.88\ [-1.97,0.20]$\\
+Interaction&$-1.90$&$-0.38$&$-1.97$&$-1.42\ [-3.08,0.20]$\\\bottomrule\end{tabular*}}
+
+\subsection{Thinking pilot}
+We generate two samples for 3,500 training prompts using temperature 0.6, nucleus probability 0.95 and a 1,536-token cap. The assessment counts an answer after the closing thought tag or, for an unclosed response, allows a boxed answer. We retain every truncated response. The earlier non-thinking 4,096-token checks in Table~\ref{tab:caps} concern other fitted adapters and cannot settle this pilot's length sensitivity.
+\end{document}

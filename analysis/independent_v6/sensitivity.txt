@@ -1,0 +1,24 @@
+B-A crossed (columns accuracy,D) [[ 7.415 -4.332]
+ [11.494  4.581]]
+C-B crossed (columns accuracy,D) [[ 2.138 -7.612]
+ [ 5.641 -0.549]]
+C-D crossed (columns accuracy,D) [[-1.395  0.807]
+ [ 2.032  9.255]]
+S-R crossed (columns accuracy,D) [[0.986 1.144]
+ [5.206 8.759]]
+base correct with close, without, closed 859 6 1010
+Random8_s0 correct with close, without, closed 454 19 545
+Strong8_s0 correct with close, without, closed 388 26 462
+Strong8 static r2 [(62, 96000), (63, 96000), (63, 96000)]
+Strong8 refresh r2 [(79, 96000), (77, 96000), (79, 96000)]
+Random8 static r2 [(62, 96000), (63, 96000), (63, 96000)]
+Random8 refresh r2 [(72, 96000), (72, 96000), (75, 96000)]
+hours 41.46552777777777
+blinding flags []
+all IDs in html True
+SVG checks
+fig1_c051_deconfound.svg 980 400 ['C051: Deconfounding Global vs. Windowed Supervision Under One Unified Trainer (5 Seeds, 128,832 Labels/Ep)', 'GSM8K (n=1,319, base 64.22%). Candidate-window restriction (B-A) recovers +9.46 pp and per-trace quotas (C-B) add +3.90 pp (both p_holm = 3e-5).']
+fig2_c052_multi_archive.svg 980 400 ['C052: Fresh 3-Archive Sampled-Only Replication (18 Fits) & Norm-Matched Random-LoRA Control', 'Zero identical rollout sequences vs. original or across archives. Strong8 beats Random8 in 3/3 archives & 6/6 seeds (p_holm = 2e-5).']
+fig3_c056_external_transfer.svg 980 400 ['C056: Prospective External Transfer on 970 Zero-Overlap Official-Test Items (31 Models)', 'Primary C052 Strong8−Random8 macro = +0.79 pp [-0.30, +1.88] (p=0.157); C051 B−A macro = +3.08 pp (p=7e-5); prospective D double dissociation holds.']
+fig4_c054_two_round.svg 980 390 ['C054: Two-Round Trajectory Refresh (2×2 × 3 Paired Seeds, Shared Round-1 Checkpoint & Optimizer)', 'Refreshing Round-2 rollouts HURTS Strong8 by −2.30 pp (p=0.00064) while costing +1.39M extra teacher-scored tokens & ~2.0h per run.']
+fig5_c055_thinking_mode.svg 960 380 ['C055: Single-Axis Generalization to Qwen3-0.6B → 8B Thinking Mode (enable_thinking=True, 3 Seeds)', 'GSM8K Strong8 − Random8 = -4.47 pp [-6.82, -2.05] (p=0.00037), D = +5.48 pp. Max eval cap = 2,048 tokens.']

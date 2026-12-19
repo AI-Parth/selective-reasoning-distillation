@@ -1,0 +1,18 @@
+{
+  "model": "e16_hybrid_full_s0",
+  "gen_s": 756.9,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.7384,
+      "mean_tokens": 374.7,
+      "truncated": 47
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.6765,
+      "mean_tokens": 534.6,
+      "truncated": 44
+    }
+  }
+}

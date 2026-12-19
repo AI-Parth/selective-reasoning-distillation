@@ -1,0 +1,26 @@
+{
+  "name": "e16_hybrid_full_s0",
+  "arm": "hybrid_full",
+  "seed": 0,
+  "n_train_items": 2013,
+  "n_supervised_tokens": 128832,
+  "steps": 167,
+  "train_s": 950.0,
+  "val": [
+    {
+      "step": 0,
+      "kd": 0.3850889398654302,
+      "top1_agree": 0.8960404521226883
+    },
+    {
+      "step": 100,
+      "kd": 0.3377288075288137,
+      "top1_agree": 0.9041246726115545
+    },
+    {
+      "step": 167,
+      "kd": 0.3354778132836024,
+      "top1_agree": 0.9050088802973429
+    }
+  ]
+}

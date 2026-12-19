@@ -1,0 +1,17 @@
+{
+  "id": "riyaas06/small-model-c055-thinking-mode",
+  "title": "small-model-c055-thinking-mode",
+  "code_file": "c055_thinking_mode.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "riyaas06/small-model-rollouts"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

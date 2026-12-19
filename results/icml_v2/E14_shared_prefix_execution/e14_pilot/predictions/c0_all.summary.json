@@ -1,0 +1,50 @@
+{
+  "model": "c0_all",
+  "gen_s": 225.6,
+  "conditions": {
+    "e2_split_b::A_free": {
+      "n": 64,
+      "acc": 0.5625,
+      "mean_suffix_tok": 389.5,
+      "truncated": 3,
+      "local_agree_teacher": 0.5156,
+      "local_agree_student": 0.3281
+    },
+    "e2_split_b::B_student": {
+      "n": 64,
+      "acc": 0.5781,
+      "mean_suffix_tok": 390.4,
+      "truncated": 5
+    },
+    "e2_split_b::C_teacher": {
+      "n": 64,
+      "acc": 0.5156,
+      "mean_suffix_tok": 384.6,
+      "truncated": 4
+    },
+    "e2_split_b::N_neutral": {
+      "n": 64,
+      "acc": 0.9688,
+      "mean_suffix_tok": 249.3,
+      "truncated": 0
+    },
+    "gsm8k_test_verified::A_free": {
+      "n": 64,
+      "acc": 0.8594,
+      "mean_suffix_tok": 314.8,
+      "truncated": 0
+    },
+    "gsm8k_test_verified::D_correct_step": {
+      "n": 64,
+      "acc": 0.7812,
+      "mean_suffix_tok": 123.8,
+      "truncated": 0
+    },
+    "gsm8k_test_verified::E_incorrect_step": {
+      "n": 64,
+      "acc": 0.2031,
+      "mean_suffix_tok": 138.4,
+      "truncated": 0
+    }
+  }
+}

@@ -1,0 +1,252 @@
+{
+  "seeds": [
+    0,
+    1,
+    2
+  ],
+  "wall_h_s2": 1.83,
+  "note": "kl_prop scores mean teacher NLL on student tokens (disagreement-proportional), not exact full-vocab KL.",
+  "per_arm": {
+    "fixed_64": {
+      "gsm8k": {
+        "s0": 0.6983,
+        "s1": 0.7104,
+        "s2": 0.7089,
+        "mean": 0.7058,
+        "sd": 0.0066
+      },
+      "math": {
+        "s0": 0.7059,
+        "s1": 0.7059,
+        "s2": 0.6849,
+        "mean": 0.6989,
+        "sd": 0.0121
+      },
+      "fix_flip_mean": 0.3988,
+      "mean_repairs_I_to_C": 181.0,
+      "mean_regressions_C_to_I": 97.0
+    },
+    "random_alloc": {
+      "gsm8k": {
+        "s0": 0.7089,
+        "s1": 0.7074,
+        "s2": 0.7043,
+        "mean": 0.7068,
+        "sd": 0.0023
+      },
+      "math": {
+        "s0": 0.6807,
+        "s1": 0.7101,
+        "s2": 0.6891,
+        "mean": 0.6933,
+        "sd": 0.0151
+      },
+      "fix_flip_mean": 0.3626,
+      "mean_repairs_I_to_C": 184.7,
+      "mean_regressions_C_to_I": 99.3
+    },
+    "kl_prop": {
+      "gsm8k": {
+        "s0": 0.7369,
+        "s1": 0.7149,
+        "s2": 0.6998,
+        "mean": 0.7172,
+        "sd": 0.0187
+      },
+      "math": {
+        "s0": 0.6975,
+        "s1": 0.6765,
+        "s2": 0.6891,
+        "mean": 0.6877,
+        "sd": 0.0106
+      },
+      "fix_flip_mean": 0.3836,
+      "mean_repairs_I_to_C": 194.7,
+      "mean_regressions_C_to_I": 95.7
+    },
+    "heuristic_disagreement_persistence": {
+      "gsm8k": {
+        "s0": 0.7202,
+        "s1": 0.7104,
+        "s2": 0.7081,
+        "mean": 0.7129,
+        "sd": 0.0064
+      },
+      "math": {
+        "s0": 0.7017,
+        "s1": 0.6849,
+        "s2": 0.7017,
+        "mean": 0.6961,
+        "sd": 0.0097
+      },
+      "fix_flip_mean": 0.3678,
+      "mean_repairs_I_to_C": 188.7,
+      "mean_regressions_C_to_I": 95.3
+    },
+    "cgd_learned_cf": {
+      "gsm8k": {
+        "s0": 0.6922,
+        "s1": 0.7013,
+        "s2": 0.7005,
+        "mean": 0.698,
+        "sd": 0.005
+      },
+      "math": {
+        "s0": 0.6891,
+        "s1": 0.7185,
+        "s2": 0.7101,
+        "mean": 0.7059,
+        "sd": 0.0151
+      },
+      "fix_flip_mean": 0.3784,
+      "mean_repairs_I_to_C": 187.7,
+      "mean_regressions_C_to_I": 114.0
+    },
+    "sparse_topkl": {
+      "gsm8k": {
+        "s0": 0.5262,
+        "s1": 0.5633,
+        "s2": 0.5459,
+        "mean": 0.5451,
+        "sd": 0.0186
+      },
+      "math": {
+        "s0": 0.6218,
+        "s1": 0.5924,
+        "s2": 0.5588,
+        "mean": 0.591,
+        "sd": 0.0315
+      },
+      "fix_flip_mean": 0.4333,
+      "mean_repairs_I_to_C": 143.7,
+      "mean_regressions_C_to_I": 271.7
+    }
+  },
+  "contrasts_gsm8k": {
+    "kl_prop - sparse_topkl": {
+      "per_seed": [
+        {
+          "seed": 0,
+          "delta": 0.2108,
+          "p": 0.0
+        },
+        {
+          "seed": 1,
+          "delta": 0.1516,
+          "p": 0.0
+        },
+        {
+          "seed": 2,
+          "delta": 0.1539,
+          "p": 0.0
+        }
+      ],
+      "mean": 0.1721,
+      "seed_sd": 0.0335,
+      "prob_ci95": [
+        0.1511,
+        0.1928
+      ]
+    },
+    "kl_prop - fixed_64": {
+      "per_seed": [
+        {
+          "seed": 0,
+          "delta": 0.0387,
+          "p": 0.00062
+        },
+        {
+          "seed": 1,
+          "delta": 0.0045,
+          "p": 0.73613
+        },
+        {
+          "seed": 2,
+          "delta": -0.0091,
+          "p": 0.43445
+        }
+      ],
+      "mean": 0.0114,
+      "seed_sd": 0.0246,
+      "prob_ci95": [
+        -0.0023,
+        0.0258
+      ]
+    },
+    "kl_prop - random_alloc": {
+      "per_seed": [
+        {
+          "seed": 0,
+          "delta": 0.0281,
+          "p": 0.01216
+        },
+        {
+          "seed": 1,
+          "delta": 0.0076,
+          "p": 0.52462
+        },
+        {
+          "seed": 2,
+          "delta": -0.0045,
+          "p": 0.72766
+        }
+      ],
+      "mean": 0.0104,
+      "seed_sd": 0.0165,
+      "prob_ci95": [
+        -0.0025,
+        0.0235
+      ]
+    },
+    "kl_prop - cgd_learned_cf": {
+      "per_seed": [
+        {
+          "seed": 0,
+          "delta": 0.0447,
+          "p": 0.00012
+        },
+        {
+          "seed": 1,
+          "delta": 0.0136,
+          "p": 0.24513
+        },
+        {
+          "seed": 2,
+          "delta": -0.0008,
+          "p": 1.0
+        }
+      ],
+      "mean": 0.0192,
+      "seed_sd": 0.0232,
+      "prob_ci95": [
+        0.0048,
+        0.0334
+      ]
+    },
+    "kl_prop - persistence": {
+      "per_seed": [
+        {
+          "seed": 0,
+          "delta": 0.0167,
+          "p": 0.12338
+        },
+        {
+          "seed": 1,
+          "delta": 0.0045,
+          "p": 0.72509
+        },
+        {
+          "seed": 2,
+          "delta": -0.0083,
+          "p": 0.49733
+        }
+      ],
+      "mean": 0.0043,
+      "seed_sd": 0.0125,
+      "prob_ci95": [
+        -0.0088,
+        0.0174
+      ]
+    }
+  }
+}

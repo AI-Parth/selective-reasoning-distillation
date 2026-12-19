@@ -1,0 +1,11 @@
+{
+  "name": "e23_same_mask_teacher_only_s0",
+  "arm": "same_mask_teacher_only",
+  "seed": 0,
+  "pos_mask_sha256": "d87f161933206789",
+  "teacher_labels": 29696,
+  "parent_labels": 0,
+  "total_labels": 29696,
+  "steps": 38,
+  "train_s": 220.2
+}

@@ -1,0 +1,12 @@
+{
+  "name": "wave59_notch_s1",
+  "arm": "notch",
+  "model": "Qwen/Qwen3-1.7B",
+  "seed": 1,
+  "n_train_items": 1073,
+  "shortages": 0,
+  "mask_sha256": "a2d75073451476b1ca5d8dabfe140e19950ba3f5fb6860a35f6ba7ba69018175",
+  "n_supervised_tokens": 68672,
+  "steps": 155,
+  "train_s": 1038.6
+}

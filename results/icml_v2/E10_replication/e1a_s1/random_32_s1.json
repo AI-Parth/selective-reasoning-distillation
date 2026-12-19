@@ -1,0 +1,9 @@
+{
+  "name": "random_32_s1",
+  "arm": "random",
+  "span": 32,
+  "seed": 1,
+  "total_s": 1750.3,
+  "tokens": 64416,
+  "rows": 2013
+}

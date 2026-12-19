@@ -1,0 +1,17 @@
+{
+  "id": "riyaas06/icml-c058-pair-1",
+  "title": "icml-c058-pair-1",
+  "code_file": "C058_pair_1.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "riyaas06/small-model-rollouts"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": []
+}

@@ -1,0 +1,160 @@
+\begin{thebibliography}{25}
+\providecommand{\natexlab}[1]{#1}
+\providecommand{\url}[1]{\texttt{#1}}
+\expandafter\ifx\csname urlstyle\endcsname\relax
+  \providecommand{\doi}[1]{doi: #1}\else
+  \providecommand{\doi}{doi: \begingroup \urlstyle{rm}\Url}\fi
+
+\bibitem[Agarwal et~al.(2024)Agarwal, Vieillard, Zhou, Stanczyk, Ramos, Geist,
+  and Bachem]{agarwal2024gkd}
+Agarwal, R., Vieillard, N., Zhou, Y., Stanczyk, P., Ramos, S., Geist, M., and
+  Bachem, O.
+\newblock On-policy distillation of language models: Learning from
+  self-generated mistakes.
+\newblock In \emph{International Conference on Learning Representations}, 2024.
+\newblock arXiv:2306.13649.
+
+\bibitem[Chen et~al.(2023)]{theoremqa}
+Chen, W. et~al.
+\newblock {TheoremQA: A Theorem-driven Question Answering Dataset}.
+\newblock \emph{arXiv preprint arXiv:2305.12524}, 2023.
+
+\bibitem[Cobbe et~al.(2021)Cobbe, Kosaraju, Bavarian, et~al.]{gsm}
+Cobbe, K., Kosaraju, V., Bavarian, M., et~al.
+\newblock {Training Verifiers to Solve Math Word Problems}.
+\newblock \emph{arXiv preprint arXiv:2110.14168}, 2021.
+
+\bibitem[Gao et~al.(2023)]{pal}
+Gao, L. et~al.
+\newblock {PAL: Program-Aided Language Models}.
+\newblock In \emph{International Conference on Machine Learning}, 2023.
+
+\bibitem[He et~al.(2025)He, Ding, Guo, Gong, Qin, and Liu]{dakd}
+He, C., Ding, Y., Guo, J., Gong, R., Qin, H., and Liu, X.
+\newblock {DA-KD: Difficulty-Aware Knowledge Distillation for Efficient Large
+  Language Models}.
+\newblock In \emph{International Conference on Machine Learning}, pp.\
+  22379--22391, 2025.
+
+\bibitem[Hendrycks et~al.(2021)Hendrycks, Burns, Kadavath, Arora, Basart, Tang,
+  Song, and Steinhardt]{math}
+Hendrycks, D., Burns, C., Kadavath, S., Arora, A., Basart, S., Tang, E., Song,
+  D., and Steinhardt, J.
+\newblock {Measuring Mathematical Problem Solving With the MATH Dataset}.
+\newblock In \emph{Advances in Neural Information Processing Systems, Datasets
+  and Benchmarks}, 2021.
+
+\bibitem[Hinton et~al.(2015)Hinton, Vinyals, and Dean]{hinton}
+Hinton, G., Vinyals, O., and Dean, J.
+\newblock {Distilling the Knowledge in a Neural Network}.
+\newblock \emph{arXiv preprint arXiv:1503.02531}, 2015.
+
+\bibitem[Hu et~al.(2022)Hu, Shen, Wallis, Allen-Zhu, Li, Wang, Wang, and
+  Chen]{hu2022lora}
+Hu, E.~J., Shen, Y., Wallis, P., Allen-Zhu, Z., Li, Y., Wang, S., Wang, L., and
+  Chen, W.
+\newblock {LoRA}: Low-rank adaptation of large language models.
+\newblock In \emph{International Conference on Learning Representations}, 2022.
+\newblock arXiv:2106.09685.
+
+\bibitem[Koncel-Kedziorski et~al.(2016)Koncel-Kedziorski, Roy, Amini, Kushman,
+  and Hajishirzi]{mawps}
+Koncel-Kedziorski, R., Roy, S., Amini, A., Kushman, N., and Hajishirzi, H.
+\newblock {MAWPS}: A math word problem repository.
+\newblock In \emph{Proceedings of NAACL-HLT}, pp.\  1152--1157, 2016.
+
+\bibitem[Li et~al.(2024)Li, Cui, Zhao, Kong, and Bi]{gsmplus}
+Li, Q., Cui, L., Zhao, X., Kong, L., and Bi, W.
+\newblock {GSM-Plus: A Comprehensive Benchmark for Evaluating the Robustness of
+  LLMs as Mathematical Problem Solvers}.
+\newblock \emph{arXiv preprint arXiv:2402.19255}, 2024.
+
+\bibitem[Liang et~al.(2026)Liang, Tang, Bai, Liu, Yang, and Wu]{liang2026adwin}
+Liang, K., Tang, C., Bai, C., Liu, W., Yang, S., and Wu, Y.
+\newblock {ADWIN}: Adaptive windows for horizon-aware on-policy distillation.
+\newblock \emph{arXiv preprint arXiv:2605.28396}, 2026.
+
+\bibitem[Lightman et~al.(2024)Lightman, Kosaraju, Burda, Edwards, Baker, Lee,
+  Leike, Schulman, Sutskever, and Cobbe]{lightman}
+Lightman, H., Kosaraju, V., Burda, Y., Edwards, H., Baker, B., Lee, T., Leike,
+  J., Schulman, J., Sutskever, I., and Cobbe, K.
+\newblock {Let's Verify Step by Step}.
+\newblock In \emph{International Conference on Learning Representations}, 2024.
+
+\bibitem[Lin et~al.(2024)Lin, Liang, Xu, Lin, Wang, Luo, Shi, Li, Yang, and
+  Tu]{lin2024criticaltokens}
+Lin, Z., Liang, T., Xu, J., Lin, Q., Wang, X., Luo, R., Shi, C., Li, S., Yang,
+  Y., and Tu, Z.
+\newblock Critical tokens matter: Token-level contrastive estimation enhances
+  {LLM}'s reasoning capability.
+\newblock \emph{arXiv preprint arXiv:2411.19943}, 2024.
+
+\bibitem[Ling et~al.(2017)Ling, Yogatama, Dyer, and Blunsom]{aqua}
+Ling, W., Yogatama, D., Dyer, C., and Blunsom, P.
+\newblock {Program Induction by Rationale Generation: Learning to Solve and
+  Explain Algebraic Word Problems}.
+\newblock In \emph{Proceedings of ACL}, 2017.
+
+\bibitem[Liu et~al.(2026)Liu, Xu, Seyfioglu, Xu, and Bouyarmane]{sparse}
+Liu, Z., Xu, X., Seyfioglu, M.~S., Xu, P., and Bouyarmane, K.
+\newblock {Extremely Sparse Supervision Incentivizes Reasoning Ability}.
+\newblock \emph{arXiv preprint arXiv:2609.04565}, 2026.
+
+\bibitem[{Meta AI}(2024)]{llama}
+{Meta AI}.
+\newblock {Llama 3.2 Model Card}.
+\newblock Meta, 2024.
+
+\bibitem[Mirzadeh et~al.(2025)Mirzadeh, Alizadeh, Shahrokhi, Tuzel, Bengio, and
+  Farajtabar]{symbolic}
+Mirzadeh, I., Alizadeh, K., Shahrokhi, H., Tuzel, O., Bengio, S., and
+  Farajtabar, M.
+\newblock {GSM-Symbolic}: Understanding the limitations of mathematical
+  reasoning in large language models.
+\newblock In \emph{International Conference on Learning Representations}, 2025.
+
+\bibitem[Mitra et~al.(2024)Mitra, Khanpour, Rosset, and Awadallah]{orca}
+Mitra, A., Khanpour, H., Rosset, C., and Awadallah, A.
+\newblock {Orca-Math: Unlocking the Potential of SLMs in Grade School Math}.
+\newblock \emph{arXiv preprint arXiv:2402.14830}, 2024.
+
+\bibitem[Patel et~al.(2021)Patel, Bhattamishra, and Goyal]{svamp}
+Patel, A., Bhattamishra, S., and Goyal, N.
+\newblock {Are NLP Models Really Able to Solve Simple Math Word Problems?}
+\newblock In \emph{Proceedings of NAACL-HLT}, 2021.
+
+\bibitem[Roy \& Roth(2015)Roy and Roth]{multi}
+Roy, S. and Roth, D.
+\newblock Solving general arithmetic word problems.
+\newblock In \emph{Proceedings of EMNLP}, pp.\  1743--1752, 2015.
+
+\bibitem[Wang et~al.(2026)Wang, Lu, Gu, Wang, Yang, Yan, Xie, Wu, and
+  Yang]{teach}
+Wang, Y., Lu, S., Gu, Y., Wang, P., Yang, Y., Yan, Z., Xie, C., Wu, J., and
+  Yang, H.
+\newblock {Not All Disagreement Is Learnable: Token Teachability in On-Policy
+  Distillation}.
+\newblock \emph{arXiv preprint arXiv:2605.26844}, 2026.
+
+\bibitem[Xu et~al.(2026)Xu, Sang, Zhou, He, Wang, and Geramifard]{tip}
+Xu, Y., Sang, H., Zhou, Z., He, R., Wang, Z., and Geramifard, A.
+\newblock {TIP: Token Importance in On-Policy Distillation}.
+\newblock \emph{arXiv preprint arXiv:2604.14084}, 2026.
+
+\bibitem[Yang et~al.(2025)Yang, Li, Yang, et~al.]{qwen}
+Yang, A., Li, A., Yang, B., et~al.
+\newblock {Qwen3 Technical Report}.
+\newblock \emph{arXiv preprint arXiv:2505.09388}, 2025.
+
+\bibitem[Yu et~al.(2020)Yu, Kumar, Gupta, Levine, Hausman, and Finn]{pcgrad}
+Yu, T., Kumar, S., Gupta, A., Levine, S., Hausman, K., and Finn, C.
+\newblock Gradient surgery for multi-task learning.
+\newblock In \emph{Advances in Neural Information Processing Systems}, 2020.
+
+\bibitem[Zhao et~al.(2026)Zhao, Xin, Tong, Fan, Lu, Nie, Li, and Shen]{dial}
+Zhao, A., Xin, H., Tong, J., Fan, Y., Lu, X., Nie, P., Li, W., and Shen, X.
+\newblock {DIAL-OPD: Learning More from Fewer Tokens in On-Policy
+  Distillation}.
+\newblock \emph{arXiv preprint arXiv:2610.11659}, 2026.
+
+\end{thebibliography}

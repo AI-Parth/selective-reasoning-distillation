@@ -1,0 +1,126 @@
+{
+  "experiment_id": "E5_consequence_distillation",
+  "wall_s": 6592.0,
+  "runs": [
+    {
+      "name": "e5_fixed_64_s1",
+      "arm": "fixed_64",
+      "total_s": 1823.9,
+      "tokens": 128832,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7104,
+          "mean_tokens": 359.2,
+          "truncated": 56
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.7059,
+          "mean_tokens": 517.2,
+          "truncated": 42
+        }
+      }
+    },
+    {
+      "name": "e5_random_alloc_s1",
+      "arm": "random_alloc",
+      "total_s": 1807.1,
+      "tokens": 128832,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7074,
+          "mean_tokens": 355.3,
+          "truncated": 39
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.7101,
+          "mean_tokens": 518.2,
+          "truncated": 43
+        }
+      }
+    },
+    {
+      "name": "e5_kl_prop_s1",
+      "arm": "kl_prop",
+      "total_s": 1886.8,
+      "tokens": 128832,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7149,
+          "mean_tokens": 382.5,
+          "truncated": 67
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.6765,
+          "mean_tokens": 543.4,
+          "truncated": 49
+        }
+      }
+    },
+    {
+      "name": "e5_heuristic_disagreement_persistence_s1",
+      "arm": "heuristic_disagreement_persistence",
+      "total_s": 1839.0,
+      "tokens": 128832,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7104,
+          "mean_tokens": 374.6,
+          "truncated": 78
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.6849,
+          "mean_tokens": 526.5,
+          "truncated": 43
+        }
+      }
+    },
+    {
+      "name": "e5_cgd_learned_cf_s1",
+      "arm": "cgd_learned_cf",
+      "total_s": 1824.3,
+      "tokens": 128832,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7013,
+          "mean_tokens": 360.7,
+          "truncated": 48
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.7185,
+          "mean_tokens": 511.4,
+          "truncated": 38
+        }
+      }
+    },
+    {
+      "name": "e5_sparse_topkl_s1",
+      "arm": "sparse_topkl",
+      "total_s": 2218.3,
+      "tokens": 128832,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.5633,
+          "mean_tokens": 495.8,
+          "truncated": 195
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.5924,
+          "mean_tokens": 617.5,
+          "truncated": 63
+        }
+      }
+    }
+  ]
+}

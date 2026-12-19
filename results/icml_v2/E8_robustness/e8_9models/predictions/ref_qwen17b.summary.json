@@ -1,0 +1,42 @@
+{
+  "model": "ref_qwen17b",
+  "gen_s": 1100.5,
+  "by_ds": {
+    "asdiv": {
+      "n": 2245,
+      "acc": 0.8726,
+      "mean_tokens": 200.5,
+      "truncated": 10
+    },
+    "gsm_numperturb": {
+      "n": 200,
+      "acc": 0.99,
+      "mean_tokens": 173.0,
+      "truncated": 0
+    },
+    "math500_full": {
+      "n": 500,
+      "acc": 0.64,
+      "mean_tokens": 613.7,
+      "truncated": 135
+    },
+    "math500_L1_3": {
+      "n": 238,
+      "acc": 0.8109,
+      "mean_tokens": 459.0,
+      "truncated": 25
+    },
+    "math500_L4_5": {
+      "n": 262,
+      "acc": 0.4847,
+      "mean_tokens": 754.3,
+      "truncated": 110
+    },
+    "svamp": {
+      "n": 300,
+      "acc": 0.8967,
+      "mean_tokens": 205.9,
+      "truncated": 2
+    }
+  }
+}

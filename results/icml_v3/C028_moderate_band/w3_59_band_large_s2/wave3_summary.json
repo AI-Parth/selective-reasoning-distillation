@@ -1,0 +1,64 @@
+{
+  "experiment_id": "w3-59-band-large-s2",
+  "model": "Qwen/Qwen3-1.7B",
+  "seed": 2,
+  "wall_s": 4252.0,
+  "runs": [
+    {
+      "name": "wave59_retain_s2",
+      "arm": "retain",
+      "eval_s": 1421.0,
+      "train_s": 1014.6,
+      "tokens": 68672,
+      "mask_sha256": "009bbc95496d08bd06e415734ca7a08e6a954aec01eaa520928f44b4a383ac6d",
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.865,
+          "mean_tokens": 340.1,
+          "truncated": 7
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.8067,
+          "mean_tokens": 496.5,
+          "truncated": 29
+        },
+        "svamp": {
+          "n": 300,
+          "acc": 0.9267,
+          "mean_tokens": 251.7,
+          "truncated": 4
+        }
+      }
+    },
+    {
+      "name": "wave59_swap_s2",
+      "arm": "swap",
+      "eval_s": 1374.2,
+      "train_s": 996.8,
+      "tokens": 68672,
+      "mask_sha256": "7bded05afe07a619af3726b5bb000f4f3ed85821005be34078bac1aca777bb03",
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.862,
+          "mean_tokens": 340.1,
+          "truncated": 7
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.7983,
+          "mean_tokens": 504.7,
+          "truncated": 30
+        },
+        "svamp": {
+          "n": 300,
+          "acc": 0.9133,
+          "mean_tokens": 249.3,
+          "truncated": 4
+        }
+      }
+    }
+  ]
+}

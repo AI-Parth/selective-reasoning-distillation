@@ -1,0 +1,32 @@
+{
+  "mode": "full",
+  "status": {
+    "student": {
+      "returncode": 0,
+      "wall_s": 3831.6
+    },
+    "teacher": {
+      "returncode": 0,
+      "wall_s": 2753.0
+    }
+  },
+  "total_wall_s": 6828.8,
+  "student": {
+    "n_rollouts": 7004,
+    "gen_tokens": 2855136,
+    "gen_s": 3657.3,
+    "acc_greedy": 0.6902,
+    "acc_sample": 0.6708
+  },
+  "teacher": {
+    "score_s": 2504.6
+  },
+  "premises": {
+    "tokens": 2855136,
+    "disagree_rate": 0.0927,
+    "disagree_share_low_entropy(<0.1 nats, top5 approx)": 0.0194,
+    "teacher_top1_in_student_top3 | disagree": 0.8284,
+    "teacher_top1_in_student_top5 | disagree": 0.9229,
+    "student_greedy_token_is_its_top1": 0.9704
+  }
+}

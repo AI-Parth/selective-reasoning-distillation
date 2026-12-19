@@ -1,0 +1,27 @@
+{
+  "sources": {
+    "aqua_rat_test_num": {
+      "repo": "deepmind/aqua_rat",
+      "split": "test",
+      "n": 169
+    },
+    "theoremqa_test_num": {
+      "repo": "TIGER-Lab/TheoremQA",
+      "split": "test",
+      "n": 585
+    },
+    "aime_24_25_test": {
+      "repo": "math-ai/aime24+aime25",
+      "split": "test",
+      "n": 30
+    },
+    "gsm_hard_400": {
+      "repo": "reasoning-machines/gsm-hard",
+      "split": "shift_400",
+      "n": 400
+    }
+  },
+  "excluded_duplicates": 0,
+  "total_items": 1184,
+  "suite_sha256": "cde410ad23fdf9f0"
+}

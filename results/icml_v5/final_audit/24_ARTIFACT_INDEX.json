@@ -1,0 +1,15 @@
+{
+  "generated_at_ist": "2026-12-18 03:40 IST",
+  "c043_llama": "results/icml_v5/C043_llama/c043_verified_stats.json",
+  "c044_selectors": "results/icml_v5/C044_selectors/c044_verified_stats.json",
+  "c044_literature": "results/icml_v5/C044_selectors/BASELINE_FIDELITY.md",
+  "c045_factorial": "results/icml_v5/C045_factorial/c045_verified_stats.json",
+  "c046_c036_reanalysis": "results/icml_v5/C046_fresh_external/c046_c036_reanalysis.json",
+  "c046_fresh_official": "results/icml_v5/C046_fresh_external/c046_fresh_official_verified_stats.json",
+  "c047_theory": "results/icml_v5/C047_theory/c047_verified_theory.json",
+  "c048_timing_target": "results/icml_v5/C048_timing_target/c048_verified_stats.json",
+  "c049_audit": "results/icml_v5/C049_audit/c049_audit_summary.json",
+  "c049_human_kit": "results/icml_v5/C049_audit/human_review_kit/BLINDED_60_ITEMS_FOR_PARTH.csv",
+  "preregistration": "results/icml_v5/preregistration/PREREGISTRATION_C043_C050_2026_12_17.md",
+  "figures_dir": "results/icml_v5/final_audit/figures/"
+}

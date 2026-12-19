@@ -1,0 +1,68 @@
+\topic{Transfer on arithmetic variants and independent sources}{transfer}
+The earliest transfer study evaluated the allocation and reservation policies. The later eight-position and two-band adapters were absent. This distinction matters because the strong positive estimate for the span comparison cannot be assigned to either of the later interventions.
+
+\auditTable{Early evaluations on GSM-Symbolic \citep{symbolic}, MultiArith \citep{multi}, Calc-MAWPS \citep{mawps} and AMC 2023. Changes are in points. The fully aligned comparison has only one seed. Intervals sample questions, so shared templates can lead to optimistic precision.}{\EarlyTransfer}
+
+\subsection{Where the conclusion changes}
+The largest span advantage appears on GSM-Symbolic. By contrast, the estimate on Calc-MAWPS changes sign across seeds and averages $-0.38$ points. The 32-slot gain is positive in all three GSM-Symbolic runs but has no consistent sign on AMC. The apparent ordering depends both on how closely the prompts resemble training questions and on the small number of problems in some sources.
+
+There are 1,234 normalized question texts across 1,240 records. MultiArith contains 178 distinct texts and shares four with Calc-MAWPS. A later continuation study reused 100 MultiArith texts for development, covering 102 rows. Excluding those rows leaves 78, on which the span advantage is 6.84 [1.71, 12.82]. This retrospective check cannot make the development items fresh for subsequent comparisons.
+
+\subsection{Accounting for shared templates}
+We also evaluate 600 GSM-Plus questions \citep{gsmplus}. We sample 490 source groups with replacement and include all variants of each sampled source. Each draw divides the total change by the resulting number of rows. This preserves the dependence among variants of the same problem.
+
+\auditTable{GSM-Plus changes with 95\% source-cluster intervals. The three pair definitions are the same as in Table~\ref{tab:transfer}.}{\Clustered}
+
+The gain for Eight on GSM-Plus is compatible with transfer within a related class of problems. The point estimate for Bands is close to zero here. Neither result justifies extrapolating to other mathematical domains.
+
+\topic{Conditional effects and sensitivity to benchmark mix}{mix}
+We stratify by the unadapted model's answer separately within each benchmark. The two groups can have very different source compositions. For example, TheoremQA provides 492 of the 605 initially missed problems in the filtered follow-up, while AIME contributes just two of its 152 initially solved problems.
+
+\auditTable{Source-level repair, retention and accuracy differences in points for Qwen3-0.6B. Missed and solved count unique row identifiers, before replication over seeds. The initial collection retains its original rows. Hard refers to GSM-Hard after exact exclusions.}{\Disagg}
+
+\subsection{The effect of weighting}
+For equal weighting, compute each benchmark's mean paired change and average the three means. For pooling, concatenate the paired changes first. In the filtered follow-up, the 30 AIME problems have one third of the weight in the first calculation and less than 4\% in the second. Removing a source and weighting the two remaining benchmarks equally gives a sensitivity analysis.
+
+\auditTable{Filtered follow-up. The final three columns each exclude one benchmark and give equal weight to the other two. All entries are percentage-point differences.}{\LeaveTask}
+
+Eight has a negative point estimate under every weighting in this table. Bands changes sign. The positive span comparison survives each exclusion but shrinks to 2.05 without AQuA. On the filtered GSM-Hard set, Eight raises repair and reduces retention. On the other hand, the filtered AQuA point estimate has the opposite signs. These examples illustrate why the composition of an in-domain effect should be remeasured on transfer.
+
+AIME's 33.33-point span retention change corresponds to just two net correct question--seed outcomes out of six. Giving that estimate equal weight with the retention rate on a much larger group would make a claim about preservation depend on very few answers.
+
+\topic{Decoding limits and additional training}{decoding}
+A longer answer allowance and another round of adaptation offer two ways to improve accuracy. They use different policies and resources. We first hold the fitted model and trajectory fixed, then describe a separate experiment starting from a more accurate mixed-training parent.
+
+\auditTable{Nested prefix accuracies (\%) and within-pair differences (pp). Strong and Aligned denote the matched eight-position arms. Bands compares TwoBand with Reserve32.}{\CapsAll}
+
+\auditTable{Effect of increasing the cap on each member of a pair. The final contrast takes the difference of the two increases within the same questions. Pointwise intervals resample those paired differences.}{\CapChange}
+
+Moving from 1,024 to 4,096 tokens raises both matched arms by 4.20 points on MATH. This is a substantial absolute gain, yet the difference between the two arms remains unchanged. In contrast, moving from 512 to 1,024 tokens increases the relative GSM8K gain for Eight by 1.26 points.
+
+\subsection{Training on two solutions to the same problem}
+We retain 305 training pairs with one correct and one incorrect solution. The 256 development problems are disjoint from those pairs. Targeted continuation assigns 64 teacher labels to the failed response after disagreement and 64 frozen-parent labels to the successful response. Teacher only uses the same locations. Uniform distributes labels across both responses. Error focused selects high-surprise sites across the pair.
+
+\auditTable{Single-seed continuation study. Wins and losses compare the adapted model with its own mixed-training parent on GSM8K. Transfer development contains 100 arithmetic problems.}{\Continuation}
+
+Targeted continuation wins on development yet loses six net test answers to the parent, a change of $-0.45$ [$-2.27$, 1.36]. Its advantage over teacher only is 0.91 [$-0.68$, 2.58]. The transfer development results leave little room to discriminate between arms. These runs use a different parent and cannot rank the original masks.
+
+\topic{Selection reliability and statistical sensitivity}{stress}
+\subsection{Do validation scores choose the best trained adapter?}
+We group 88 archived checkpoints into 18 runs with multiple candidate arms. Within each run we select the lowest validation distillation loss or highest validation agreement. Regret is the best observed GSM8K accuracy in that run minus the accuracy of the selected arm. This is a retrospective comparison to a test-set maximum, so it is optimistic about the value of perfect selection.
+
+\auditTable{Spearman correlation with accuracy across checkpoints and selection quality within runs. Loss is negated for the correlation. Hits count exact maxima in 18 runs. The last three columns report regret in percentage points.}{\Validation}
+
+An overall rank correlation near 0.88 coexists with five exact selections in 18 runs. Distinguishing widely separated policies is easier than deciding among nearby candidates. Shared training archives and repeated evaluation also mean that the 88 checkpoints cannot be interpreted as independent draws.
+
+\subsection{Dropping a training seed}
+\auditTable{GSM8K changes after dropping each seed, then question counts. All wins and all losses require strict superiority for the same policy in all three runs. The \emph{Both} column counts questions with at least one win and one loss. Other patterns, including ties, are omitted from these counts.}{\Stress}
+
+The sign of every displayed aggregate contrast survives deletion of any one seed. Yet for Eight on Qwen, 60 questions switch which policy wins across runs and only 25 favor the strong arm in every run. Stable mean effects can coexist with unstable changes on individual problems.
+
+\subsection{Changing the proportions of initial errors and successes}
+\auditTable{Reweighting the observed conditional effects on GSM8K. The four hypothetical columns set the share of initially correct questions to the indicated value while holding both conditional rates fixed. Observed uses the actual share for each student.}{\Reweight}
+
+These calculations require no model of transfer. They change the mixture of the two observed groups while retaining their question distributions. They cannot predict which examples a new base model would solve. The difference between Spans and Eight under high hypothetical base accuracy illustrates why the absolute number of regressions should accompany a report of net accuracy.
+
+\paragraph{Reanalysis scope.}
+The supplement contains paired grades, diagnostic summaries and code for these tables. Bootstrap endpoints can differ slightly between analyses because of Monte Carlo sampling. Recounting archived outcomes does not reproduce training, certify every automatic grade or estimate uncertainty from collecting a new archive.
+

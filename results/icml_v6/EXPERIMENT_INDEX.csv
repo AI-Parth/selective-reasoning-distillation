@@ -1,0 +1,14 @@
+ExpID,SubRun,Account,KernelSlug,Version,Status,Seeds,Wall_s,Session_h,T4_h,ArtifactPath,Notes
+Preflight,C051_mask_audit,CPU,local,1,VERIFIED,NA,2.0,0.0,0.0,results/icml_v6/C051_global_vs_span/c051_cpu_mask_audit.json,Exact A/B/C/D masks & Reserve56==Strong8 1950/1950
+C053,semantic_kit,CPU,local,1,READY_FOR_HUMAN_RATERS,20261218,5.0,0.0,0.0,results/icml_v6/C053_semantic_audit/C053_BLINDED_ANNOTATOR.html,150-problem 299-item blinded kit + hidden key + automated stats
+C056,freeze_manifest,CPU,local,1,MANIFEST_FROZEN,NA,18.0,0.0,0.0,results/icml_v6/C056_external_eval/c056_frozen_manifest.json,970 zero-overlap text-only official-test items SHA256=312a2af778a53f46
+C051,s012_core,aryad07,aryad07/small-model-c051-deconfound-s012,1,VERIFIED,0_1_2,13286.9,3.69,7.38,results/icml_v6/C051_global_vs_span/s012,12 fits + cf flip/noflip + adapters
+C051,s34_span_ext,aryad07,aryad07/small-model-c051-deconfound-s34-span,1,VERIFIED,3_4_and_span_0_1_2,11706.6,3.25,6.50,results/icml_v6/C051_global_vs_span/s34_span,Full 5-seed GSM8K: B-A=+9.46(p=3e-5) C-B=+3.90(p=3e-5) C-D=+0.32(D=+5.05) E_Span=70.89%
+C052,arch1_s101,aryad07,aryad07/small-model-c052-archive1-s101,1,VERIFIED,11_29,8836.5,2.45,4.91,results/icml_v6/C052_multi_archive/arch1,2033 traces; Strong8-Random8=+3.79pp D=+4.65pp
+C052,arch2_s202,riyaas06,riyaas06/small-model-c052-archive2-s202,1,VERIFIED,11_29,8537.3,2.37,4.74,results/icml_v6/C052_multi_archive/arch2,1977 traces; Strong8-Random8=+1.74pp D=+5.04pp
+C052,arch3_s303,riyaas06,riyaas06/small-model-c052-archive3-s303,1,VERIFIED,11_29,9160.6,2.54,5.09,results/icml_v6/C052_multi_archive/arch3,1995 traces; 3-arch: Strong8-Random8=+3.13pp(p=2e-5) D=+5.02pp(p=0.00014) sampled16 D=+4.50pp
+C052,rand_lora_ctrl,riyaas06,riyaas06/small-model-c052-rand-lora-ctrl,1,VERIFIED,101_202_303,1480.6,0.41,0.82,results/icml_v6/C052_multi_archive/rand_lora_ctrl,196-layer norm-matched random LoRA: GSM8K 64.16% vs Base 64.22% (9.60% noise churn)
+C054,two_round_3s,aryad07,aryad07/small-model-c054-two-round,1,VERIFIED,0_1_2,34031.0,9.45,18.91,results/icml_v6/C054_two_round_refresh,NEGATIVE FOR REFRESH: Strong8_refresh-static=-2.30pp(p=0.00064) at +1.39M extra teacher tokens
+C055,thinking_pilot,riyaas06,riyaas06/small-model-c055-thinking-mode,1,VERIFIED_1SEED_PILOT,0,40081.5,11.13,22.27,results/icml_v6/C055_thinking_mode,NEGATIVE/BOUNDARY: Strong8=31.39% vs Random8=35.86% (d=-4.47pp p=0.00037 trunc=70.8%); S1-S2 hit 12h wall
+C056,external_v1_base,riyaas06,riyaas06/small-model-c056-external-eval,1,SUPERSEDED_BY_V2,base,1089.6,0.30,0.61,results/icml_v6/C056_external_eval,Base smoke only due to Kaggle auto-unzipping adapter zips
+C056,external_v2_31m,riyaas06,riyaas06/small-model-c056-external-eval,2,VERIFIED,31_models,21065.3,5.85,11.70,results/icml_v6/C056_external_eval,Primary Strong8-Random8 macro=+0.79pp(p=0.157); Strong8-Aligned8=+1.17pp(p=0.048); C051 B-A=+3.08pp(p=7e-5)

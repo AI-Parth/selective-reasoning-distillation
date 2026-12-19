@@ -1,0 +1,104 @@
+\topic{Cross-model response to a reservation floor}{scale}
+Does the original reservation sweep replicate when the learner changes? This experiment contrasts 16 and 32 reserved positions with zero. It differs from the eight-position experiment in the control and the set of eligible failures. Zero reservation allows any token to be selected, whereas \sZ{} explicitly fills every position with aligned targets.
+
+\auditTable{Changes from zero reservation in points. Llama comparisons at 16 slots use seeds 1 and 2, as do its MATH comparisons at 32. SVAMP uses 300 questions. Dashes mark excluded or unavailable pairs.}{\CoverageScale}
+
+\subsection{Sensitivity to the first seed}
+The initial 1.7B result at 32 slots is $-2.20$ points on GSM8K. The two additional runs both favor reservation. The three estimates average $-0.25$ points. The larger model's response is smaller than the smaller model's in each matched seed at both reservation levels. This ordering does not imply a change in the sign of the average treatment effect.
+
+At 16 slots the difference between the larger and smaller Qwen effects is $-2.27$ [$-3.72$, $-0.86$] points. At 32 slots it is $-2.73$ [$-4.37$, $-1.09$]. Using only the latter two seeds changes the 32-slot interaction to $-1.18$ [$-3.07$, 0.72]. Variation in the frozen models, the failures that enter training and the actual proportion of aligned targets all contribute to this comparison.
+
+\subsection{Transfer relative to which reference?}
+On Llama the 32-slot estimate on MATH is 5.46 points relative to the zero-reservation adapter. Relative to the original base it is 3.99 [$-1.68$, 9.87]. Changing how an existing distillation run allocates labels may improve it even when the result is uncertain against an unchanged model.
+
+For Qwen3-1.7B at 16 slots, the clearest observed gain is on SVAMP. The GSM8K and MATH estimates remain small and have opposite signs. Reporting just one of the three benchmarks would lead to a different impression about transfer. These are secondary comparisons across several tasks and policies.
+
+\topic{Gradient measurements throughout adaptation}{geometry}
+We use fixed diagnostic sets of 128 failed and 128 correct Qwen responses with distinct problem identifiers. The two sets are disjoint from each other and from the training split. At each checkpoint we freeze the parameters, disable dropout and compute token-normalized gradients in single precision on the trainable adapter parameters. Recorded parameter checksums agree before and after every measurement.
+
+\subsection{Defining the objectives}
+The correction objective uses the 32 highest-surprise positions in each failed window. The first preservation objective uses 32 evenly spaced aligned positions on those failures. The second uses 32 aligned positions on correct responses. Both use teacher targets. The third uses the second mask with the frozen parent's targets. Finally we compare the two preservation gradients on correct responses directly. Each cosine uses all trainable coordinates.
+
+\auditTable{Mean global cosine over three seeds at the recorded steps. Slots indicate the reservation floor during training. The last column gives the mean norm of the second gradient at step 167. The last two rows compare preservation gradients with each other.}{\Gradient}
+
+\auditPlot{Cosine with the correction gradient. Solid lines show 32 reserved positions and dashed lines zero. Horizontal spacing marks successive checkpoints.}{
+\begin{tikzpicture}[x=1pt,y=1pt,font=\small,text=ink]
+\foreach \dx/\title in {0/Failed responses with teacher targets,230/Correct responses with parent targets}{
+\begin{scope}[xshift=\dx pt]
+\node[font=\footnotesize\bfseries] at (112,122){\title};
+\foreach \y in {-0.6,-0.3,0,0.3}{\draw[grid] (24,{62+80*\y})--(208,{62+80*\y});\node[left,font=\footnotesize] at (23,{62+80*\y}){\y};}
+\foreach \x/\v in {30/0,73/10,116/50,159/150,202/167}{\node[font=\footnotesize] at (\x,-3){\v};}
+\end{scope}}
+\draw[rust,dashed,thick] plot[mark=square*] coordinates {(30,100.6)(73,24.5)(116,13.2)(159,8.6)(202,8.6)};
+\draw[sea,thick] plot[mark=*] coordinates {(30,100.6)(73,24.2)(116,8.1)(159,7.5)(202,7.5)};
+\draw[rust,dashed,thick] plot[mark=square*] coordinates {(260,21.1)(303,20.2)(346,18.5)(389,17)(432,16.9)};
+\draw[sea,thick] plot[mark=*] coordinates {(260,21.1)(303,20.5)(346,25)(389,29.4)(432,29.4)};
+\node at (220,-18){Training step};
+\end{tikzpicture}}
+
+\subsection{What changes with the probe?}
+The failed-response teacher comparison changes sign between initialization and step 10. The correct-response parent comparison is already negative at initialization, when the parent gradient norm is about 0.020. Its norm rises to 0.578 by step 10 in the unreserved arm. The onset of conflict thus depends on the preservation objective. At the final checkpoint the two preservation targets on correct responses give strongly aligned gradients despite the change in target source.
+
+\topic{From layerwise conflict to a training intervention}{projection}
+A negative global cosine might reflect just a few high-norm layers. We inspect the cosine restricted to the adapter coordinates of each transformer layer. We also check whether the direction survives changing which microbatches supply the two objectives.
+
+\auditTable{Final global cosines by seed and number of layers with negative cosine out of 28. Each row compares the correction gradient with the indicated preservation gradient.}{\Layers}
+
+\subsection{Within-run stability}
+The probe contains 16 microbatches of eight responses. Comparing each failed microbatch with each correct microbatch gives 256 cross-group comparisons. For the frozen-parent objective, 98.83\%, 98.44\% and 98.05\% of these comparisons are negative in the 32-slot arm at the final checkpoint. All are negative at zero reservation. These comparisons share examples and parameters. Treating them as 256 independent runs would overstate precision.
+
+The layerwise result is also checkpoint specific. At step 50, one layer in the 32-slot seed-zero run has a nonnegative parent comparison. At step 167 every entry in the final three columns above is 28. This rules out an explanation limited to a few layers at the end of training, but says little about the magnitude of the changes each layer causes in generation.
+
+\subsection{One-sided projection}
+The intervention uses the training batch itself. For each failed trajectory the two components use 32 high-surprise and 32 aligned labels. We separately accumulate both gradients over two microbatches and compute
+\[
+\widehat g_c=g_c-\frac{\min(0,g_c^\top g_p)}{\|g_p\|_2^2+10^{-12}}g_p,\qquad
+g_{\rm update}=\tfrac{1}{2}(\widehat g_c+g_p).
+\]
+Only the correction gradient is projected. The preservation gradient here uses aligned positions on failed solutions. The held-out gradient on correct solutions is never used to update the adapter. This difference is central to interpreting the intervention.
+
+\auditTable{Recorded optimization times. Both arms use the same training mask. Seconds exclude generation and the independent probe experiments.}{\Projection}
+
+Mean batch cosines before projection are $-0.317$ and $-0.328$. The intervention changes GSM8K by $-1.29$ and 0.08 points and MATH by 0.00 and 2.52. Its mean training time is 1,809 seconds against 913. The method adds cost without a resolved benefit in these runs. Projecting against gradients from correct responses would be a separate experiment with different data requirements.
+
+\topic{Continuation under shared and edited prefixes}{chains}
+The first study measures how students finish a solution given the same calculation. The second edits or removes that calculation. We draw 587 eligible multi-step test items from the portion following the first 576 entries used to construct earlier pilot and main cohorts. This subset overlaps the main GSM8K accuracy evaluation. We separately evaluate 256 distinct diagnostic problems using prefixes from correct solutions.
+
+\auditTable{First continuation evaluation. Free means generation from the question alone on the 587 problems. Neutral uses the separate 256-problem set. Span and Global labels include the training seed. Reservation rows use seed zero and the 32- and 256-wide span rows use seed one.}{\Free}
+
+\subsection{The omission control}
+The edited evaluation changes the final calculation in a shared partial solution. The omission condition drops its last line. The equivalent condition rewrites an integer as the sum of its predecessor and one, for example $8$ as $(7+1)$. We grade the completed text, including the prefix. The correct-step estimates differ slightly between the two decoding runs. We keep every within-run comparison paired.
+
+\auditTable{Edited-prefix evaluation on the same 587 questions. The single-run controls provide context for the paired two-seed comparison.}{\Prefix}
+
+\auditTable{Interactions in percentage points. Subtract the Global condition effect from the Span condition effect within each problem, average seeds 1 and 2, then resample problems.}{\StepDiff}
+
+The advantage of spans under omission is 15.93 points. It falls to 13.03 with a correct calculation and reverses to $-4.77$ with an incorrect one. The largest change therefore concerns the effect of being given misleading information. Comparing correct and incorrect text without an omission condition would confound benefiting from a correct result with being vulnerable to a wrong one.
+
+\topic{Arithmetic chains and a worked continuation}{example}
+The synthetic control starts with a sum $x+y=z$ and requests another $d$ additions of positive integers from 1 through 18. We use 48 prompts at each of four depths. The initial line gives $z$, replaces it by $z-3$, omits the line, or writes $z$ as a sum of its predecessor and one. Only the prefix changes within a problem.
+
+\auditTable{Accuracy on arithmetic chains. Each row averages the same 48 problems over two training seeds. Depth counts additions following the initial sum.}{\Chains}
+
+\subsection{A worked example}
+The first depth-one prompt asks for the sum of 20 and 50 followed by addition of 18. The correct result is 88. We show the arithmetic from seed one, preserving numerical content while omitting explanatory prose and formatting. The example illustrates how to read a condition and has no weight beyond its own entry in the table.
+
+\auditTable{Arithmetic recorded for the first depth-one prompt. Both models recover the answer with no supplied step. In the equivalent condition only Global completes the parenthesized sum before adding 18.}{
+\begin{tabular*}{0.97\linewidth}{@{\extracolsep{\fill}}lll@{}}
+\toprule
+Supplied text & Span continuation & Global continuation\\
+\midrule
+$20+50=70$ & $70+18=88$ & $70+18=88$\\
+$20+50=67$ & $67+18=85$ & $67+18=85$\\
+No calculation & Final answer $88$ & Final answer $88$\\
+$20+50=(69+1)$ & $69+18=87$ & $69+1=70$, then $70+18=88$\\
+\bottomrule
+\end{tabular*}}
+
+The example shows why a number mentioned in a continuation is a poor basis for inferring how a model obtained its answer. The response ending in 87 includes an operand from the supplied expression, yet fails to evaluate that expression correctly. Conversely, an answer of 88 could arise from using the supplied value or computing the sum again.
+
+\subsection{Grading and interpretation}
+For both span and global adapters in seeds 1 and 2, the stored correctness flags from grading the continuation alone and from grading the entire response agree on all $4\times4\times(587+192)=12{,}464$ evaluations. Both paths share a parser and reference answer, so the check cannot establish mathematical validity independently.
+
+A separate 60-pair sample was drawn for qualitative review conditional on disagreement. Its sampling scheme cannot estimate the prevalence of recomputation. We report neither human agreement nor latent reasoning labels. The example and the condition-level results depend only on observable text and final-answer grades.
+

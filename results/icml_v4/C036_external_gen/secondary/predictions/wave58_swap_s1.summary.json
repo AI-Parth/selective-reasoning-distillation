@@ -1,0 +1,30 @@
+{
+  "model": "wave58_swap_s1",
+  "gen_s": 1177.1,
+  "by_ds": {
+    "aimo_amc": {
+      "n": 43,
+      "acc": 0.093,
+      "mean_tokens": 973.9,
+      "truncated": 38
+    },
+    "aqua_num_500": {
+      "n": 500,
+      "acc": 0.446,
+      "mean_tokens": 615.5,
+      "truncated": 112
+    },
+    "gsm_plus_600": {
+      "n": 600,
+      "acc": 0.6283,
+      "mean_tokens": 458.9,
+      "truncated": 62
+    },
+    "orca_math_500": {
+      "n": 500,
+      "acc": 0.598,
+      "mean_tokens": 432.1,
+      "truncated": 49
+    }
+  }
+}

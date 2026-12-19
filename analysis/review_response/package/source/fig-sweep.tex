@@ -1,0 +1,23 @@
+\begin{tikzpicture}[x=1pt,y=1pt,font=\footnotesize,text=ink]
+\node[anchor=west,font=\footnotesize\bfseries] at (1,188){GSM8K accuracy (\%)};
+\foreach \v in {69,71,73,75}{
+\draw[grid] (28,{111+10*(\v-69)})--(227,{111+10*(\v-69)});
+\node[left] at (26,{111+10*(\v-69)}){\v};}
+\foreach \a/\b/\c/\d in {0/70.74/70.96/71.34,8/72.86/72.33/72.48,16/73.46/73.46/73.92,32/74.37/73.24/72.86,48/74.91/73.46/73.39,56/73.46/72.55/73.39,64/68.92/69.22/68.99}{
+\foreach \v/\dx in {\b/-2.4,\c/0,\d/2.4}{\fill[sea!55] ({31+3*\a+\dx},{111+10*(\v-69)}) circle (1.6pt);}}
+\draw[sea,line width=1.4pt] plot coordinates {(31,131.1)(55,146.5)(79,157.2)(127,155.9)(175,160.2)(199,152.4)(223,111.4)};
+\node[anchor=west,font=\footnotesize\bfseries] at (1,91){Mean questions per seed};
+\foreach \v in {80,120,160,200}{
+ \draw[grid] (28,{12+0.46*(\v-80)})--(227,{12+0.46*(\v-80)});
+ \node[left] at (26,{12+0.46*(\v-80)}){\v};}
+\foreach \a/\b/\c in {0/201.7/112,8/216/106,16/213/89,32/212/89.7,48/212.7/84.7,56/203/85.3,64/151.3/87.7}{
+ \fill[sea] ({31+3*\a},{12+0.46*(\b-80)}) circle (2pt);
+ \fill[rust] ({29.2+3*\a},{10.2+0.46*(\c-80)}) rectangle ++(3.6,3.6);
+ \node at ({31+3*\a},0){\a};}
+\draw[sea,thick] plot coordinates {(31,68)(55,74.56)(79,73.18)(127,72.72)(175,73.04)(199,68.58)(223,44.8)};
+\draw[rust,thick,dashed] plot coordinates {(31,26.72)(55,23.96)(79,16.14)(127,16.46)(175,14.16)(199,14.45)(223,15.54)};
+\node[sea] at (95,60) {Repairs};
+\node[rust] at (123,27) {Regressions};
+\node at (126,-14){Aligned positions reserved out of 64};
+\end{tikzpicture}
+

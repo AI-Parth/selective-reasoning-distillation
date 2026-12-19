@@ -1,0 +1,24 @@
+{
+  "model": "e25_q17b_cov_50pct_s1",
+  "gen_s": 827.1,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.859,
+      "mean_tokens": 341.4,
+      "truncated": 9
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.8277,
+      "mean_tokens": 491.4,
+      "truncated": 26
+    },
+    "svamp": {
+      "n": 300,
+      "acc": 0.9133,
+      "mean_tokens": 253.6,
+      "truncated": 6
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "hybrid_full": {
+    "n_rollouts": 2013,
+    "total_labels": 128832,
+    "mask_sha256": "fad38a25b8d1bc23",
+    "mean_nll": 1.6928,
+    "mean_runs": 26.27,
+    "mean_run_len": 2.45
+  },
+  "ablate_no_continuation": {
+    "n_rollouts": 2013,
+    "total_labels": 128832,
+    "mask_sha256": "f6b82a3080befeac",
+    "mean_nll": 1.8344,
+    "mean_runs": 52.68,
+    "mean_run_len": 1.22
+  },
+  "ablate_no_uniform": {
+    "n_rollouts": 2013,
+    "total_labels": 128832,
+    "mask_sha256": "0041654f9a446028",
+    "mean_nll": 1.6874,
+    "mean_runs": 14.48,
+    "mean_run_len": 4.45
+  }
+}

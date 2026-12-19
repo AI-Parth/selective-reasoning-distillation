@@ -1,0 +1,109 @@
+{
+  "student_sha": "c1899de289a04d12100db370d81485cdf75e47ca",
+  "teacher_sha": "b968826d9c46dd6066d109eabc6255188de91218",
+  "notebooks": {
+    "C058_pair_0": {
+      "account": "aryad07",
+      "kernel_slug": "aryad07/icml-c058-pair-0",
+      "dataset_sources": [
+        "aryad07/small-model-rollouts"
+      ],
+      "kernel_sources": [],
+      "ipynb_sha256": "60d70f0c72322b4f90828bf27899b933b7f8460d7408acd03e2d44d814d19d97",
+      "worker_sha256": "aa7a160e0651dc2da32080a2b1c994a4b5cc6dfbf3bb3afc7516036cab867039",
+      "metadata_sha256": "90f979c9e75b36ff67b0916b620e998eaa15d5b7fe365a9dd00f34f960fdcb87"
+    },
+    "C058_pair_1": {
+      "account": "riyaas06",
+      "kernel_slug": "riyaas06/icml-c058-pair-1",
+      "dataset_sources": [
+        "riyaas06/small-model-rollouts"
+      ],
+      "kernel_sources": [],
+      "ipynb_sha256": "1f265fa5913928ed4722e7770c9980097db465305522bd19dd9f2d0bc2db85a2",
+      "worker_sha256": "aa7a160e0651dc2da32080a2b1c994a4b5cc6dfbf3bb3afc7516036cab867039",
+      "metadata_sha256": "cad62f532604bceffab1a3e24cb1b2234b09e6fb6f33a2a0aa5450e28078cfe3"
+    },
+    "C058_pair_2": {
+      "account": "parthasati",
+      "kernel_slug": "parthasati/icml-c058-pair-2",
+      "dataset_sources": [
+        "parthasati/icml-v7-rollouts"
+      ],
+      "kernel_sources": [],
+      "ipynb_sha256": "73d1ccc8394e3384c1e885e4ec48bac46919a3434680dec96a8676df9bf3748c",
+      "worker_sha256": "aa7a160e0651dc2da32080a2b1c994a4b5cc6dfbf3bb3afc7516036cab867039",
+      "metadata_sha256": "3ea3478af5c50feec80ca6968eadf8f8f697abcd3b10f05c0cf777abf77ef266"
+    },
+    "C059_archive": {
+      "account": "parthasati",
+      "kernel_slug": "parthasati/icml-c059-archive",
+      "dataset_sources": [
+        "parthasati/icml-v7-rollouts"
+      ],
+      "kernel_sources": [],
+      "ipynb_sha256": "26a53d4b542a8d695a121fc613a8d566b0a77fd2020a16703940a938e94f48bf",
+      "worker_sha256": "18903abfe64fefc8e3f644b9823c2762e493bafbac8719acac7692147899a669",
+      "metadata_sha256": "d6817f63afbce64ea12edf463ddcb6b21cfb3feed31c7f492a6594d570d050eb"
+    },
+    "C059_train": {
+      "account": "parthasati",
+      "kernel_slug": "parthasati/icml-c059-train",
+      "dataset_sources": [
+        "parthasati/icml-v7-rollouts"
+      ],
+      "kernel_sources": [
+        "parthasati/icml-c059-archive"
+      ],
+      "ipynb_sha256": "55b65e649300d22baeef090cd10cec68c6918b46304bfb8feca0300548eee2e4",
+      "worker_sha256": "d21b053e9ea34d9788ae0e2f47244d31b6e5450c18f2960901453d57d8a8bae4",
+      "metadata_sha256": "094a5ad893ae45ea895fee6857daf97eee165dca1c2f16ce13d20762656a2e96"
+    },
+    "C059_long": {
+      "account": "parthasati",
+      "kernel_slug": "parthasati/icml-c059-long",
+      "dataset_sources": [
+        "parthasati/icml-v7-rollouts"
+      ],
+      "kernel_sources": [
+        "parthasati/icml-c059-train"
+      ],
+      "ipynb_sha256": "c8c710ebc700585482c08695af742685eaeca9e98e7c3e8e161af15b3254d2ee",
+      "worker_sha256": "c91304e6558a772d8cb1ef5dc6c64bb41a6196b74a96b92b2d392f03c108bd50",
+      "metadata_sha256": "a0db3c307b795debd6dc95adbc8fcf07e84d51998ea084196004a3592cbcf044"
+    },
+    "C057_rebuild_1": {
+      "account": "aryad07",
+      "kernel_slug": "aryad07/icml-c057-rebuild-1",
+      "dataset_sources": [
+        "aryad07/small-model-rollouts"
+      ],
+      "kernel_sources": [],
+      "ipynb_sha256": "653f0100044e7ee514cb7de4bbd48c3efedd032334a3b414d933358b4102ac69",
+      "worker_sha256": "9e42efa2cc8f2653c6cb758cbd4acecdf2eb2506170425cd10be29455bef1e20",
+      "metadata_sha256": "7a38ba11319a0d1d264bdfb96b6e12dcbbf832e0a4530b9237ff40246d3b1f0e"
+    },
+    "C057_rebuild_2": {
+      "account": "aryad07",
+      "kernel_slug": "aryad07/icml-c057-rebuild-2",
+      "dataset_sources": [
+        "aryad07/small-model-rollouts"
+      ],
+      "kernel_sources": [],
+      "ipynb_sha256": "d87b1fb0116746a447d5d976b016ed74975729432aaad5b0ad45e3882a2fb823",
+      "worker_sha256": "9e42efa2cc8f2653c6cb758cbd4acecdf2eb2506170425cd10be29455bef1e20",
+      "metadata_sha256": "9b1ed4ef8771be35c3cb131979db85dac9b30d09838e7330ac366308c1cfd2c0"
+    },
+    "C057_rebuild_3": {
+      "account": "riyaas06",
+      "kernel_slug": "riyaas06/icml-c057-rebuild-3",
+      "dataset_sources": [
+        "riyaas06/small-model-rollouts"
+      ],
+      "kernel_sources": [],
+      "ipynb_sha256": "fffb7593f41b03e67a4a7c8e0fdcae330c72a3f69f41c558f8f5b1e92b3071a7",
+      "worker_sha256": "9e42efa2cc8f2653c6cb758cbd4acecdf2eb2506170425cd10be29455bef1e20",
+      "metadata_sha256": "b7552faadf7395ba6fda9a6b0ebbc23885465bddd48293f2067a582822c32abe"
+    }
+  }
+}

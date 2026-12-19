@@ -1,0 +1,79 @@
+{
+  "experiment_id": "E4_capacity_generalization",
+  "run_id": "e4_qwen3_1_7b_to_8b_s0",
+  "wall_s": 6833.9,
+  "models": {
+    "error_256": {
+      "model": "/kaggle/temp/merged_q17b/error_256",
+      "gen_s": 728.9,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.8476,
+          "mean_tokens": 332.1,
+          "truncated": 15
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.7983,
+          "mean_tokens": 485.1,
+          "truncated": 29
+        }
+      }
+    },
+    "error_32": {
+      "model": "/kaggle/temp/merged_q17b/error_32",
+      "gen_s": 775.5,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.8461,
+          "mean_tokens": 341.1,
+          "truncated": 15
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.7941,
+          "mean_tokens": 507.9,
+          "truncated": 30
+        }
+      }
+    },
+    "random_256": {
+      "model": "/kaggle/temp/merged_q17b/random_256",
+      "gen_s": 732.0,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.8461,
+          "mean_tokens": 328.8,
+          "truncated": 16
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.8193,
+          "mean_tokens": 484.8,
+          "truncated": 27
+        }
+      }
+    },
+    "random_32": {
+      "model": "/kaggle/temp/merged_q17b/random_32",
+      "gen_s": 794.6,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.8484,
+          "mean_tokens": 341.7,
+          "truncated": 21
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.8277,
+          "mean_tokens": 513.2,
+          "truncated": 32
+        }
+      }
+    }
+  }
+}

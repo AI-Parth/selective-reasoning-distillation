@@ -1,0 +1,587 @@
+[
+  {
+    "id": "c056-minerva-198",
+    "ds": "minervamath_test",
+    "reason": "visual_reference_in_text"
+  },
+  {
+    "id": "c056-minerva-266",
+    "ds": "minervamath_test",
+    "reason": "visual_reference_in_text"
+  },
+  {
+    "id": "c056-mmlupro-math-7739",
+    "ds": "mmlu_pro_math_test",
+    "reason": "within_suite_duplicate"
+  },
+  {
+    "id": "c056-mmlupro-math-7753",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7754",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7755",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7756",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7757",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7758",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7759",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7760",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7761",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7762",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7763",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7764",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7765",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7766",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7767",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7768",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7769",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7770",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7852",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7853",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7854",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7855",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7856",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7857",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7858",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7859",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7860",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7861",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7862",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7863",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7864",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7865",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7867",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7868",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7869",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7870",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7871",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7872",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7873",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7960",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7961",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7962",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7963",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7964",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7965",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7966",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7968",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7969",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7970",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7971",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7972",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7973",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7977",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7978",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7979",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7981",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7982",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-7983",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-8015",
+    "ds": "mmlu_pro_math_test",
+    "reason": "within_suite_duplicate"
+  },
+  {
+    "id": "c056-mmlupro-math-8058",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-8059",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-8060",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-8061",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-8062",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-8063",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-8065",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-8066",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-8067",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-8068",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-8069",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-8071",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-8072",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-8073",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-8074",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-8075",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-8076",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-8077",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-8078",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-8079",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-8080",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-8081",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-8083",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-8084",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-8085",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-8086",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-8088",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-8089",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-8090",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-math-8091",
+    "ds": "mmlu_pro_math_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-phys-9127",
+    "ds": "mmlu_pro_physics_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-phys-9128",
+    "ds": "mmlu_pro_physics_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-phys-9129",
+    "ds": "mmlu_pro_physics_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-phys-9130",
+    "ds": "mmlu_pro_physics_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-phys-9131",
+    "ds": "mmlu_pro_physics_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-phys-9132",
+    "ds": "mmlu_pro_physics_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-phys-9133",
+    "ds": "mmlu_pro_physics_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-phys-9221",
+    "ds": "mmlu_pro_physics_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-phys-9222",
+    "ds": "mmlu_pro_physics_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-phys-9223",
+    "ds": "mmlu_pro_physics_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-phys-9224",
+    "ds": "mmlu_pro_physics_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-phys-9225",
+    "ds": "mmlu_pro_physics_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-phys-9226",
+    "ds": "mmlu_pro_physics_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-phys-9227",
+    "ds": "mmlu_pro_physics_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-phys-9228",
+    "ds": "mmlu_pro_physics_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-phys-185",
+    "ds": "mmlu_pro_physics_test",
+    "reason": "visual_reference_in_text"
+  },
+  {
+    "id": "c056-mmlupro-phys-9325",
+    "ds": "mmlu_pro_physics_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-phys-9326",
+    "ds": "mmlu_pro_physics_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-phys-9327",
+    "ds": "mmlu_pro_physics_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-phys-9328",
+    "ds": "mmlu_pro_physics_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-phys-9329",
+    "ds": "mmlu_pro_physics_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-phys-9330",
+    "ds": "mmlu_pro_physics_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-phys-9331",
+    "ds": "mmlu_pro_physics_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-phys-9332",
+    "ds": "mmlu_pro_physics_test",
+    "reason": "exact_overlap_prior_manifest"
+  },
+  {
+    "id": "c056-mmlupro-phys-9333",
+    "ds": "mmlu_pro_physics_test",
+    "reason": "exact_overlap_prior_manifest"
+  }
+]

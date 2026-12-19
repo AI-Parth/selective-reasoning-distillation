@@ -1,0 +1,11 @@
+{
+  "name": "c020_pcgrad_cov50_s0",
+  "mode": "pcgrad_cov50",
+  "seed": 0,
+  "mask_sha256": "35aa8b8e135be609",
+  "steps": 167,
+  "train_s": 1805.9,
+  "n_conflicts_projected": 162,
+  "conflict_rate": 0.9701,
+  "mean_train_batch_cos": -0.31747
+}

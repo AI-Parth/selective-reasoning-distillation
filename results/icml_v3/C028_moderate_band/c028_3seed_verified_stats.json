@@ -1,0 +1,62 @@
+{
+  "gsm8k": {
+    "small_swap_minus_retain": [
+      0.3,
+      [
+        -0.73,
+        1.34
+      ]
+    ],
+    "small_notch_minus_retain": [
+      1.44,
+      [
+        0.28,
+        2.6
+      ]
+    ],
+    "large_swap_minus_retain": [
+      0.51,
+      [
+        -0.3,
+        1.36
+      ]
+    ],
+    "interaction_large_minus_small": [
+      0.2,
+      [
+        -1.14,
+        1.57
+      ]
+    ]
+  },
+  "math500_l1-3": {
+    "small_swap_minus_retain": [
+      1.26,
+      [
+        -1.26,
+        3.79
+      ]
+    ],
+    "small_notch_minus_retain": [
+      0.14,
+      [
+        -3.08,
+        3.36
+      ]
+    ],
+    "large_swap_minus_retain": [
+      0.7,
+      [
+        -1.12,
+        2.66
+      ]
+    ],
+    "interaction_large_minus_small": [
+      -0.56,
+      [
+        -3.78,
+        2.66
+      ]
+    ]
+  }
+}

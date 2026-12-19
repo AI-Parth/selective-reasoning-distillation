@@ -1,0 +1,133 @@
+{
+  "experiment_id": "E4_capacity_generalization",
+  "run_id": "e4_smollm2_360m_to_1_7b_s0",
+  "wall_s": 4607.1,
+  "models": {
+    "base": {
+      "model": "HuggingFaceTB/SmolLM2-360M-Instruct",
+      "gen_s": 361.9,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.0697,
+          "mean_tokens": 329.9,
+          "truncated": 196
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.0672,
+          "mean_tokens": 464.8,
+          "truncated": 87
+        }
+      }
+    },
+    "dense_0": {
+      "model": "/kaggle/temp/merged_smol/dense_0",
+      "gen_s": 324.4,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.1046,
+          "mean_tokens": 313.5,
+          "truncated": 162
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.063,
+          "mean_tokens": 486.0,
+          "truncated": 107
+        }
+      }
+    },
+    "error_256": {
+      "model": "/kaggle/temp/merged_smol/error_256",
+      "gen_s": 353.7,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.094,
+          "mean_tokens": 339.7,
+          "truncated": 244
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.0546,
+          "mean_tokens": 466.8,
+          "truncated": 97
+        }
+      }
+    },
+    "error_32": {
+      "model": "/kaggle/temp/merged_smol/error_32",
+      "gen_s": 366.2,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.097,
+          "mean_tokens": 353.6,
+          "truncated": 251
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.0966,
+          "mean_tokens": 480.9,
+          "truncated": 101
+        }
+      }
+    },
+    "random_256": {
+      "model": "/kaggle/temp/merged_smol/random_256",
+      "gen_s": 318.3,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.0864,
+          "mean_tokens": 312.9,
+          "truncated": 168
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.0336,
+          "mean_tokens": 496.6,
+          "truncated": 110
+        }
+      }
+    },
+    "random_32": {
+      "model": "/kaggle/temp/merged_smol/random_32",
+      "gen_s": 323.1,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.0925,
+          "mean_tokens": 320.2,
+          "truncated": 176
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.0588,
+          "mean_tokens": 487.7,
+          "truncated": 106
+        }
+      }
+    },
+    "teacher": {
+      "model": "HuggingFaceTB/SmolLM2-1.7B-Instruct",
+      "gen_s": 900.1,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.4382,
+          "mean_tokens": 258.9,
+          "truncated": 22
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.3529,
+          "mean_tokens": 362.8,
+          "truncated": 34
+        }
+      }
+    }
+  }
+}

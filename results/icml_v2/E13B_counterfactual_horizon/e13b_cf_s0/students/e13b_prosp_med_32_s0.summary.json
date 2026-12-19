@@ -1,0 +1,18 @@
+{
+  "model": "e13b_prosp_med_32_s0",
+  "gen_s": 640.2,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.677,
+      "mean_tokens": 334.8,
+      "truncated": 21
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.7101,
+      "mean_tokens": 479.9,
+      "truncated": 33
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "name": "e5_sparse_topkl_s1",
+  "arm": "sparse_topkl",
+  "n_train_items": 2013,
+  "n_supervised_tokens": 128832,
+  "pres_lambda": 0.0,
+  "steps": 167,
+  "train_s": 1011.9,
+  "val": [
+    {
+      "step": 0,
+      "kd": 0.4082125145196915,
+      "top1_agree": 0.8909174619118373
+    },
+    {
+      "step": 100,
+      "kd": 0.4142832495768865,
+      "top1_agree": 0.8859330223004023
+    },
+    {
+      "step": 167,
+      "kd": 0.425305873354276,
+      "top1_agree": 0.882269794344902
+    }
+  ]
+}

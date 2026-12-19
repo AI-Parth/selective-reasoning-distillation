@@ -1,0 +1,1700 @@
+{
+  "results": {
+    "0": {
+      "gsm": [
+        70.74,
+        70.96,
+        71.34
+      ],
+      "math": [
+        68.07,
+        65.97,
+        66.39
+      ],
+      "trunc": [
+        90,
+        85,
+        85
+      ],
+      "repair": [
+        207,
+        197,
+        201
+      ],
+      "loss": [
+        121,
+        108,
+        107
+      ]
+    },
+    "12_5": {
+      "gsm": [
+        72.86,
+        72.33,
+        72.48
+      ],
+      "math": [
+        68.07,
+        70.17,
+        70.59
+      ],
+      "trunc": [
+        70,
+        79,
+        83
+      ],
+      "repair": [
+        217,
+        218,
+        213
+      ],
+      "loss": [
+        103,
+        111,
+        104
+      ]
+    },
+    "25": {
+      "gsm": [
+        73.46,
+        73.46,
+        73.92
+      ],
+      "math": [
+        72.69,
+        67.23,
+        71.01
+      ],
+      "trunc": [
+        68,
+        79,
+        74
+      ],
+      "repair": [
+        211,
+        214,
+        214
+      ],
+      "loss": [
+        89,
+        92,
+        86
+      ]
+    },
+    "50": {
+      "gsm": [
+        74.37,
+        73.24,
+        72.86
+      ],
+      "math": [
+        70.17,
+        66.81,
+        70.59
+      ],
+      "trunc": [
+        71,
+        75,
+        72
+      ],
+      "repair": [
+        213,
+        207,
+        216
+      ],
+      "loss": [
+        79,
+        88,
+        102
+      ]
+    },
+    "75": {
+      "gsm": [
+        74.91,
+        73.46,
+        73.39
+      ],
+      "math": [
+        69.75,
+        71.85,
+        67.23
+      ],
+      "trunc": [
+        50,
+        64,
+        51
+      ],
+      "repair": [
+        224,
+        203,
+        211
+      ],
+      "loss": [
+        83,
+        81,
+        90
+      ]
+    },
+    "87_5": {
+      "gsm": [
+        73.46,
+        72.55,
+        73.39
+      ],
+      "math": [
+        69.75,
+        69.33,
+        70.59
+      ],
+      "trunc": [
+        41,
+        42,
+        49
+      ],
+      "repair": [
+        204,
+        196,
+        209
+      ],
+      "loss": [
+        82,
+        86,
+        88
+      ]
+    },
+    "100": {
+      "gsm": [
+        68.92,
+        69.22,
+        68.99
+      ],
+      "math": [
+        68.91,
+        71.85,
+        70.59
+      ],
+      "trunc": [
+        37,
+        24,
+        30
+      ],
+      "repair": [
+        147,
+        157,
+        150
+      ],
+      "loss": [
+        85,
+        91,
+        87
+      ]
+    },
+    "25-0": {
+      "seed_pp": [
+        2.73,
+        2.5,
+        2.58
+      ],
+      "paired": [
+        2.603,
+        1.466,
+        3.74
+      ],
+      "discordance": [
+        [
+          114,
+          78,
+          0.0113455
+        ],
+        [
+          105,
+          72,
+          0.0159199
+        ],
+        [
+          96,
+          62,
+          0.0084479
+        ]
+      ]
+    },
+    "25-0 M": {
+      "seed_pp": [
+        4.62,
+        1.26,
+        4.62
+      ],
+      "paired": [
+        3.501,
+        0.84,
+        6.303
+      ],
+      "discordance": [
+        [
+          24,
+          13,
+          0.0988717
+        ],
+        [
+          15,
+          12,
+          0.701108
+        ],
+        [
+          23,
+          12,
+          0.0895311
+        ]
+      ]
+    },
+    "50-0": {
+      "seed_pp": [
+        3.64,
+        2.27,
+        1.52
+      ],
+      "paired": [
+        2.477,
+        1.188,
+        3.765
+      ],
+      "discordance": [
+        [
+          130,
+          82,
+          0.0011947
+        ],
+        [
+          111,
+          81,
+          0.0360834
+        ],
+        [
+          102,
+          82,
+          0.1611223
+        ]
+      ]
+    },
+    "50-0 M": {
+      "seed_pp": [
+        2.1,
+        0.84,
+        4.2
+      ],
+      "paired": [
+        2.381,
+        -0.98,
+        5.602
+      ],
+      "discordance": [
+        [
+          19,
+          14,
+          0.4868502
+        ],
+        [
+          21,
+          19,
+          0.8746293
+        ],
+        [
+          22,
+          12,
+          0.1214495
+        ]
+      ]
+    },
+    "75-0": {
+      "seed_pp": [
+        4.17,
+        2.5,
+        2.05
+      ],
+      "paired": [
+        2.906,
+        1.491,
+        4.296
+      ],
+      "discordance": [
+        [
+          138,
+          83,
+          0.0002627
+        ],
+        [
+          116,
+          83,
+          0.0230629
+        ],
+        [
+          123,
+          96,
+          0.0786937
+        ]
+      ]
+    },
+    "75-0 M": {
+      "seed_pp": [
+        1.68,
+        5.88,
+        0.84
+      ],
+      "paired": [
+        2.801,
+        -0.28,
+        6.022
+      ],
+      "discordance": [
+        [
+          21,
+          17,
+          0.6271026
+        ],
+        [
+          26,
+          12,
+          0.0335524
+        ],
+        [
+          17,
+          15,
+          0.8600501
+        ]
+      ]
+    },
+    "75-25": {
+      "seed_pp": [
+        1.44,
+        0.0,
+        -0.53
+      ],
+      "paired": [
+        0.303,
+        -0.96,
+        1.567
+      ],
+      "discordance": [
+        [
+          100,
+          81,
+          0.1807616
+        ],
+        [
+          95,
+          95,
+          1.0
+        ],
+        [
+          94,
+          101,
+          0.6675464
+        ]
+      ]
+    },
+    "75-25 M": {
+      "seed_pp": [
+        -2.94,
+        4.62,
+        -3.78
+      ],
+      "paired": [
+        -0.7,
+        -3.641,
+        2.241
+      ],
+      "discordance": [
+        [
+          14,
+          21,
+          0.3105047
+        ],
+        [
+          22,
+          11,
+          0.0801433
+        ],
+        [
+          14,
+          23,
+          0.1877416
+        ]
+      ]
+    },
+    "100-75": {
+      "seed_pp": [
+        -5.99,
+        -4.25,
+        -4.4
+      ],
+      "paired": [
+        -4.877,
+        -6.596,
+        -3.134
+      ],
+      "discordance": [
+        [
+          91,
+          170,
+          1.2e-06
+        ],
+        [
+          96,
+          152,
+          0.0004551
+        ],
+        [
+          102,
+          160,
+          0.0004086
+        ]
+      ]
+    },
+    "100-75 M": {
+      "seed_pp": [
+        -0.84,
+        0.0,
+        3.36
+      ],
+      "paired": [
+        0.84,
+        -3.221,
+        4.762
+      ],
+      "discordance": [
+        [
+          20,
+          22,
+          0.8776143
+        ],
+        [
+          22,
+          22,
+          1.0
+        ],
+        [
+          26,
+          18,
+          0.2912152
+        ]
+      ]
+    },
+    "100-50": {
+      "seed_pp": [
+        -5.46,
+        -4.02,
+        -3.87
+      ],
+      "paired": [
+        -4.448,
+        -6.267,
+        -2.678
+      ],
+      "discordance": [
+        [
+          94,
+          166,
+          9.4e-06
+        ],
+        [
+          98,
+          151,
+          0.000945
+        ],
+        [
+          105,
+          156,
+          0.0019124
+        ]
+      ]
+    },
+    "100-50 M": {
+      "seed_pp": [
+        -1.26,
+        5.04,
+        0.0
+      ],
+      "paired": [
+        1.261,
+        -2.661,
+        5.182
+      ],
+      "discordance": [
+        [
+          20,
+          23,
+          0.7607916
+        ],
+        [
+          28,
+          16,
+          0.0961418
+        ],
+        [
+          20,
+          20,
+          1.0
+        ]
+      ]
+    },
+    "100-0": {
+      "seed_pp": [
+        -1.82,
+        -1.74,
+        -2.35
+      ],
+      "paired": [
+        -1.971,
+        -3.765,
+        -0.202
+      ],
+      "discordance": [
+        [
+          128,
+          152,
+          0.1691699
+        ],
+        [
+          112,
+          135,
+          0.1614299
+        ],
+        [
+          109,
+          140,
+          0.0570611
+        ]
+      ]
+    },
+    "100-0 M": {
+      "seed_pp": [
+        0.84,
+        5.88,
+        4.2
+      ],
+      "paired": [
+        3.641,
+        -0.56,
+        7.843
+      ],
+      "discordance": [
+        [
+          24,
+          22,
+          0.8829959
+        ],
+        [
+          31,
+          17,
+          0.0594634
+        ],
+        [
+          29,
+          19,
+          0.1934127
+        ]
+      ]
+    },
+    "87_5-75": {
+      "seed_pp": [
+        -1.44,
+        -0.91,
+        0.0
+      ],
+      "paired": [
+        -0.783,
+        -2.047,
+        0.48
+      ],
+      "discordance": [
+        [
+          83,
+          102,
+          0.1855589
+        ],
+        [
+          97,
+          109,
+          0.443512
+        ],
+        [
+          100,
+          100,
+          1.0
+        ]
+      ]
+    },
+    "87_5-75 M": {
+      "seed_pp": [
+        0.0,
+        -2.52,
+        3.36
+      ],
+      "paired": [
+        0.28,
+        -2.805,
+        3.361
+      ],
+      "discordance": [
+        [
+          16,
+          16,
+          1.0
+        ],
+        [
+          16,
+          22,
+          0.4176922
+        ],
+        [
+          22,
+          14,
+          0.242985
+        ]
+      ]
+    },
+    "100-87_5": {
+      "seed_pp": [
+        -4.55,
+        -3.34,
+        -4.4
+      ],
+      "paired": [
+        -4.094,
+        -5.787,
+        -2.426
+      ],
+      "discordance": [
+        [
+          85,
+          145,
+          9.2e-05
+        ],
+        [
+          104,
+          148,
+          0.006638
+        ],
+        [
+          96,
+          154,
+          0.000295
+        ]
+      ]
+    },
+    "100-87_5 M": {
+      "seed_pp": [
+        -0.84,
+        2.52,
+        0.0
+      ],
+      "paired": [
+        0.56,
+        -3.221,
+        4.342
+      ],
+      "discordance": [
+        [
+          19,
+          21,
+          0.8746293
+        ],
+        [
+          23,
+          17,
+          0.4295905
+        ],
+        [
+          19,
+          19,
+          1.0
+        ]
+      ]
+    },
+    "q17b 25 gsm8k": {
+      "seed_pp": [
+        -0.68,
+        0.99,
+        0.68
+      ],
+      "paired": [
+        0.329,
+        -0.48,
+        1.137
+      ],
+      "discordance": [
+        [
+          38,
+          47,
+          0.3856694
+        ],
+        [
+          55,
+          42,
+          0.2228777
+        ],
+        [
+          42,
+          33,
+          0.3556992
+        ]
+      ]
+    },
+    "interaction25": {
+      "all": [
+        -2.274,
+        -3.69,
+        -0.859
+      ],
+      "rep": [
+        -1.706,
+        -3.412,
+        0.0
+      ],
+      "seeds": [
+        -3.41,
+        -1.52,
+        -1.9
+      ]
+    },
+    "q17b 25 math500_l1-3": {
+      "seed_pp": [
+        2.94,
+        -2.52,
+        -2.52
+      ],
+      "paired": [
+        -0.7,
+        -2.661,
+        1.261
+      ],
+      "discordance": [
+        [
+          17,
+          10,
+          0.2477886
+        ],
+        [
+          5,
+          11,
+          0.2101135
+        ],
+        [
+          4,
+          10,
+          0.1795654
+        ]
+      ]
+    },
+    "q17b 25 svamp": {
+      "seed_pp": [
+        2.33,
+        1.67,
+        0.67
+      ],
+      "paired": [
+        1.556,
+        0.444,
+        2.778
+      ],
+      "discordance": [
+        [
+          11,
+          4,
+          0.1184692
+        ],
+        [
+          10,
+          5,
+          0.3017578
+        ],
+        [
+          2,
+          0,
+          0.5
+        ]
+      ]
+    },
+    "q17b 50 gsm8k": {
+      "seed_pp": [
+        -2.2,
+        0.61,
+        0.83
+      ],
+      "paired": [
+        -0.253,
+        -1.087,
+        0.607
+      ],
+      "discordance": [
+        [
+          33,
+          62,
+          0.0038329
+        ],
+        [
+          54,
+          46,
+          0.4841184
+        ],
+        [
+          55,
+          44,
+          0.3148799
+        ]
+      ]
+    },
+    "interaction50": {
+      "all": [
+        -2.729,
+        -4.347,
+        -1.137
+      ],
+      "rep": [
+        -1.175,
+        -3.071,
+        0.72
+      ],
+      "seeds": [
+        -5.84,
+        -1.67,
+        -0.68
+      ]
+    },
+    "q17b 50 math500_l1-3": {
+      "seed_pp": [
+        2.94,
+        0.42,
+        0.0
+      ],
+      "paired": [
+        1.12,
+        -1.401,
+        3.641
+      ],
+      "discordance": [
+        [
+          18,
+          11,
+          0.2649309
+        ],
+        [
+          12,
+          11,
+          1.0
+        ],
+        [
+          11,
+          11,
+          1.0
+        ]
+      ]
+    },
+    "q17b 50 svamp": {
+      "seed_pp": [
+        0.0,
+        -0.33,
+        1.0
+      ],
+      "paired": [
+        0.222,
+        -1.111,
+        1.556
+      ],
+      "discordance": [
+        [
+          5,
+          5,
+          1.0
+        ],
+        [
+          7,
+          8,
+          1.0
+        ],
+        [
+          5,
+          2,
+          0.453125
+        ]
+      ]
+    },
+    "llama32 25 gsm8k": {
+      "seed_pp": [
+        0.38,
+        -0.45
+      ],
+      "paired": [
+        -0.038,
+        -1.214,
+        1.175
+      ],
+      "discordance": [
+        [
+          65,
+          60,
+          0.7206725
+        ],
+        [
+          61,
+          67,
+          0.6587013
+        ]
+      ]
+    },
+    "llama32 25 math500_l1-3": {
+      "seed_pp": [
+        2.52,
+        2.94
+      ],
+      "paired": [
+        2.731,
+        0.0,
+        5.462
+      ],
+      "discordance": [
+        [
+          17,
+          11,
+          0.3449285
+        ],
+        [
+          12,
+          5,
+          0.1434631
+        ]
+      ]
+    },
+    "llama32 25 svamp": {
+      "seed_pp": [
+        -0.67,
+        -1.67
+      ],
+      "paired": [
+        -1.167,
+        -3.333,
+        1.0
+      ],
+      "discordance": [
+        [
+          9,
+          11,
+          0.8238029
+        ],
+        [
+          5,
+          10,
+          0.3017578
+        ]
+      ]
+    },
+    "llama32 50 gsm8k": {
+      "seed_pp": [
+        2.05,
+        1.14,
+        0.0
+      ],
+      "paired": [
+        1.061,
+        -0.253,
+        2.351
+      ],
+      "discordance": [
+        [
+          122,
+          95,
+          0.0773233
+        ],
+        [
+          100,
+          85,
+          0.3033271
+        ],
+        [
+          97,
+          97,
+          1.0
+        ]
+      ]
+    },
+    "llama32 50 math500_l1-3": {
+      "seed_pp": [
+        5.88,
+        5.04
+      ],
+      "paired": [
+        5.462,
+        2.311,
+        8.824
+      ],
+      "discordance": [
+        [
+          23,
+          9,
+          0.0200616
+        ],
+        [
+          23,
+          11,
+          0.0576127
+        ]
+      ]
+    },
+    "llama32 50 svamp": {
+      "seed_pp": [
+        3.0,
+        0.67,
+        1.67
+      ],
+      "paired": [
+        1.778,
+        -0.556,
+        4.111
+      ],
+      "discordance": [
+        [
+          20,
+          11,
+          0.1496128
+        ],
+        [
+          19,
+          17,
+          0.8679394
+        ],
+        [
+          20,
+          15,
+          0.4995598
+        ]
+      ]
+    },
+    "aligned_parent-aligned_teachergsm8k": {
+      "seed_pp": [
+        0.61,
+        0.0,
+        1.29
+      ],
+      "paired": [
+        0.632,
+        -0.48,
+        1.693
+      ],
+      "discordance": [
+        [
+          77,
+          69,
+          0.5625209
+        ],
+        [
+          71,
+          71,
+          1.0
+        ],
+        [
+          86,
+          69,
+          0.1985836
+        ]
+      ]
+    },
+    "aligned_parent-aligned_teachermath500_l1-3": {
+      "seed_pp": [
+        -2.94,
+        2.52,
+        2.52
+      ],
+      "paired": [
+        0.7,
+        -1.821,
+        3.221
+      ],
+      "discordance": [
+        [
+          11,
+          18,
+          0.2649309
+        ],
+        [
+          18,
+          12,
+          0.3615946
+        ],
+        [
+          20,
+          14,
+          0.3915283
+        ]
+      ]
+    },
+    "aligned_teacher-random_posmatchedgsm8k": {
+      "seed_pp": [
+        -1.14,
+        -0.38,
+        0.15
+      ],
+      "paired": [
+        -0.455,
+        -1.516,
+        0.581
+      ],
+      "discordance": [
+        [
+          76,
+          91,
+          0.2786121
+        ],
+        [
+          79,
+          84,
+          0.7541604
+        ],
+        [
+          78,
+          76,
+          0.9358089
+        ]
+      ]
+    },
+    "aligned_teacher-random_posmatchedmath500_l1-3": {
+      "seed_pp": [
+        7.14,
+        -0.84,
+        -2.52
+      ],
+      "paired": [
+        1.261,
+        -1.12,
+        3.782
+      ],
+      "discordance": [
+        [
+          29,
+          12,
+          0.0115078
+        ],
+        [
+          17,
+          19,
+          0.8679394
+        ],
+        [
+          12,
+          18,
+          0.3615946
+        ]
+      ]
+    },
+    "projection gsm8k": {
+      "seed_pp": [
+        -1.29,
+        0.08
+      ],
+      "paired": [
+        -0.607,
+        -2.161,
+        0.986
+      ],
+      "discordance": [
+        [
+          89,
+          106,
+          0.2518224
+        ],
+        [
+          92,
+          91,
+          1.0
+        ]
+      ]
+    },
+    "adapt_disagree_densitygsm8k": {
+      "seed_pp": [
+        2.05
+      ],
+      "paired": [
+        2.047,
+        0.076,
+        4.094
+      ],
+      "discordance": [
+        [
+          102,
+          75,
+          0.0503605
+        ]
+      ]
+    },
+    "adapt_pres_riskgsm8k": {
+      "seed_pp": [
+        -0.68
+      ],
+      "paired": [
+        -0.682,
+        -2.654,
+        1.365
+      ],
+      "discordance": [
+        [
+          85,
+          94,
+          0.5499954
+        ]
+      ]
+    },
+    "random_var_matchedgsm8k": {
+      "seed_pp": [
+        0.08
+      ],
+      "paired": [
+        0.076,
+        -1.895,
+        1.895
+      ],
+      "discordance": [
+        [
+          79,
+          78,
+          1.0
+        ]
+      ]
+    },
+    "targeted_discordant_pairedgsm8k": {
+      "seed_pp": [
+        0.83
+      ],
+      "paired": [
+        0.834,
+        -0.91,
+        2.504
+      ],
+      "discordance": [
+        [
+          72,
+          61,
+          0.3859588
+        ]
+      ]
+    },
+    "uniform_contgsm8k": {
+      "seed_pp": [
+        -0.3
+      ],
+      "paired": [
+        -0.303,
+        -2.123,
+        1.516
+      ],
+      "discordance": [
+        [
+          75,
+          79,
+          0.8090727
+        ]
+      ]
+    },
+    "same_mask_teacher_onlygsm8k": {
+      "seed_pp": [
+        0.15
+      ],
+      "paired": [
+        0.152,
+        -1.668,
+        1.895
+      ],
+      "discordance": [
+        [
+          72,
+          70,
+          0.9331608
+        ]
+      ]
+    },
+    "error_focusedgsm8k": {
+      "seed_pp": [
+        0.53
+      ],
+      "paired": [
+        0.531,
+        -1.367,
+        2.502
+      ],
+      "discordance": [
+        [
+          90,
+          83,
+          0.6483931
+        ]
+      ]
+    },
+    "same mask gsm8k": {
+      "seed_pp": [
+        0.68
+      ],
+      "paired": [
+        0.682,
+        -0.91,
+        2.35
+      ],
+      "discordance": [
+        [
+          64,
+          55,
+          0.4634882
+        ]
+      ]
+    },
+    "projection math500_l1-3": {
+      "seed_pp": [
+        0.0,
+        2.52
+      ],
+      "paired": [
+        1.261,
+        -2.521,
+        5.252
+      ],
+      "discordance": [
+        [
+          15,
+          15,
+          1.0
+        ],
+        [
+          26,
+          20,
+          0.4613912
+        ]
+      ]
+    },
+    "adapt_disagree_densitymath500_l1-3": {
+      "seed_pp": [
+        -0.42
+      ],
+      "paired": [
+        -0.42,
+        -5.882,
+        4.622
+      ],
+      "discordance": [
+        [
+          20,
+          21,
+          1.0
+        ]
+      ]
+    },
+    "adapt_pres_riskmath500_l1-3": {
+      "seed_pp": [
+        -1.68
+      ],
+      "paired": [
+        -1.681,
+        -6.723,
+        3.361
+      ],
+      "discordance": [
+        [
+          17,
+          21,
+          0.6271026
+        ]
+      ]
+    },
+    "random_var_matchedmath500_l1-3": {
+      "seed_pp": [
+        0.84
+      ],
+      "paired": [
+        0.84,
+        -4.202,
+        5.882
+      ],
+      "discordance": [
+        [
+          19,
+          17,
+          0.8679394
+        ]
+      ]
+    },
+    "targeted_discordant_pairedmath500_l1-3": {
+      "seed_pp": [
+        -3.36
+      ],
+      "paired": [
+        -3.361,
+        -7.983,
+        1.261
+      ],
+      "discordance": [
+        [
+          13,
+          21,
+          0.229481
+        ]
+      ]
+    },
+    "uniform_contmath500_l1-3": {
+      "seed_pp": [
+        -3.78
+      ],
+      "paired": [
+        -3.782,
+        -8.403,
+        1.261
+      ],
+      "discordance": [
+        [
+          13,
+          22,
+          0.1754652
+        ]
+      ]
+    },
+    "same_mask_teacher_onlymath500_l1-3": {
+      "seed_pp": [
+        -1.26
+      ],
+      "paired": [
+        -1.261,
+        -6.303,
+        3.782
+      ],
+      "discordance": [
+        [
+          18,
+          21,
+          0.7492586
+        ]
+      ]
+    },
+    "error_focusedmath500_l1-3": {
+      "seed_pp": [
+        -3.78
+      ],
+      "paired": [
+        -3.782,
+        -8.824,
+        1.261
+      ],
+      "discordance": [
+        [
+          15,
+          24,
+          0.1995909
+        ]
+      ]
+    },
+    "same mask math500_l1-3": {
+      "seed_pp": [
+        -2.1
+      ],
+      "paired": [
+        -2.101,
+        -5.882,
+        1.681
+      ],
+      "discordance": [
+        [
+          8,
+          13,
+          0.3833103
+        ]
+      ]
+    },
+    "16 slots minus sparse_topkl": {
+      "seed_pp": [
+        20.85,
+        17.13,
+        19.33
+      ],
+      "paired": [
+        19.105,
+        17.21,
+        21.026
+      ],
+      "discordance": [
+        [
+          333,
+          58,
+          0.0
+        ],
+        [
+          290,
+          64,
+          0.0
+        ],
+        [
+          316,
+          61,
+          0.0
+        ]
+      ]
+    },
+    "16 slots minus kl_prop": {
+      "seed_pp": [
+        -0.23,
+        1.97,
+        3.94
+      ],
+      "paired": [
+        1.895,
+        0.48,
+        3.311
+      ],
+      "discordance": [
+        [
+          104,
+          107,
+          0.8905313
+        ],
+        [
+          118,
+          92,
+          0.0842539
+        ],
+        [
+          146,
+          94,
+          0.000955
+        ]
+      ]
+    },
+    "16 slots minus fixed_64": {
+      "seed_pp": [
+        3.64,
+        2.43,
+        3.03
+      ],
+      "paired": [
+        3.033,
+        1.491,
+        4.625
+      ],
+      "discordance": [
+        [
+          143,
+          95,
+          0.0022467
+        ],
+        [
+          125,
+          93,
+          0.0355238
+        ],
+        [
+          144,
+          104,
+          0.0131084
+        ]
+      ]
+    },
+    "16 slots minus random_alloc": {
+      "seed_pp": [
+        2.58,
+        2.73,
+        3.49
+      ],
+      "paired": [
+        2.932,
+        1.566,
+        4.296
+      ],
+      "discordance": [
+        [
+          128,
+          94,
+          0.0265491
+        ],
+        [
+          125,
+          89,
+          0.0165303
+        ],
+        [
+          139,
+          93,
+          0.0030495
+        ]
+      ]
+    }
+  },
+  "files": {
+    "base": "results\\baselines\\results\\qwen3-0.6b.jsonl",
+    "c006_cov_0pct_s0": "results\\icml_v2\\E15B_E17_coverage\\c006_s0\\students\\c006_cov_0pct_s0.jsonl",
+    "c006_cov_0pct_s1": "results\\icml_v2\\E20_coverage_replication\\e20_s1\\students\\c006_cov_0pct_s1.jsonl",
+    "c006_cov_0pct_s2": "results\\icml_v2\\E20_coverage_replication\\e20_s2\\students\\c006_cov_0pct_s2.jsonl",
+    "c006_cov_12_5pct_s0": "results\\icml_v2\\E15B_E17_coverage\\c006_s0\\students\\c006_cov_12_5pct_s0.jsonl",
+    "c006_cov_12_5pct_s1": "results\\icml_v2\\E20_coverage_replication\\e20_s1\\students\\c006_cov_12_5pct_s1.jsonl",
+    "c006_cov_12_5pct_s2": "results\\icml_v2\\E20_coverage_replication\\e20_s2\\students\\c006_cov_12_5pct_s2.jsonl",
+    "c006_cov_25pct_s0": "results\\icml_v2\\E15B_E17_coverage\\c006_s0\\students\\c006_cov_25pct_s0.jsonl",
+    "c006_cov_25pct_s1": "results\\icml_v2\\E20_coverage_replication\\e20_s1\\students\\c006_cov_25pct_s1.jsonl",
+    "c006_cov_25pct_s2": "results\\icml_v2\\E20_coverage_replication\\e20_s2\\students\\c006_cov_25pct_s2.jsonl",
+    "c006_cov_50pct_s0": "results\\icml_v2\\E15B_E17_coverage\\c006_s0\\students\\c006_cov_50pct_s0.jsonl",
+    "c006_cov_50pct_s1": "results\\icml_v2\\E20_coverage_replication\\e20_s1\\students\\c006_cov_50pct_s1.jsonl",
+    "c006_cov_50pct_s2": "results\\icml_v2\\E20_coverage_replication\\e20_s2\\students\\c006_cov_50pct_s2.jsonl",
+    "c006_cov_75pct_s0": "results\\icml_v2\\E21_upper_coverage\\e21_s0\\students\\c006_cov_75pct_s0.jsonl",
+    "c006_cov_75pct_s1": "results\\icml_v2\\E21_upper_coverage\\e21_s1s2_v2\\students\\c006_cov_75pct_s1.jsonl",
+    "c006_cov_75pct_s2": "results\\icml_v2\\E21_upper_coverage\\e21_s1s2_v2\\students\\c006_cov_75pct_s2.jsonl",
+    "c006_cov_87_5pct_s0": "results\\icml_v2\\E21_upper_coverage\\e21_s0\\students\\c006_cov_87_5pct_s0.jsonl",
+    "c006_cov_87_5pct_s1": "results\\icml_v2\\E21_upper_coverage\\e21_s1s2_v2\\students\\c006_cov_87_5pct_s1.jsonl",
+    "c006_cov_87_5pct_s2": "results\\icml_v2\\E21_upper_coverage\\e21_s1s2_v2\\students\\c006_cov_87_5pct_s2.jsonl",
+    "c006_cov_100pct_s0": "results\\icml_v2\\E21_upper_coverage\\e21_s0\\students\\c006_cov_100pct_s0.jsonl",
+    "c006_cov_100pct_s1": "results\\icml_v2\\E21_upper_coverage\\e21_s1s2_v2\\students\\c006_cov_100pct_s1.jsonl",
+    "c006_cov_100pct_s2": "results\\icml_v2\\E21_upper_coverage\\e21_s1s2_v2\\students\\c006_cov_100pct_s2.jsonl",
+    "e25_q17b_cov_25pct_s0": "results\\icml_v2\\E25_generalization\\e25_q17b_s2\\students\\e25_q17b_cov_25pct_s0.jsonl",
+    "e25_q17b_cov_25pct_s1": "results\\icml_v2\\E25_generalization\\e25_q17b_s1\\students\\e25_q17b_cov_25pct_s1.jsonl",
+    "e25_q17b_cov_25pct_s2": "results\\icml_v2\\E25_generalization\\e25_q17b_s2\\students\\e25_q17b_cov_25pct_s2.jsonl",
+    "e25_q17b_cov_0pct_s0": "results\\icml_v2\\E25_generalization\\e25_q17b_s0\\students\\e25_q17b_cov_0pct_s0.jsonl",
+    "e25_q17b_cov_0pct_s1": "results\\icml_v2\\E25_generalization\\e25_q17b_s1\\students\\e25_q17b_cov_0pct_s1.jsonl",
+    "e25_q17b_cov_0pct_s2": "results\\icml_v2\\E25_generalization\\e25_q17b_s2\\students\\e25_q17b_cov_0pct_s2.jsonl",
+    "large": "results\\baselines\\results\\qwen3-1.7b.jsonl",
+    "e25_q17b_cov_50pct_s0": "results\\icml_v2\\E25_generalization\\e25_q17b_s0\\students\\e25_q17b_cov_50pct_s0.jsonl",
+    "e25_q17b_cov_50pct_s1": "results\\icml_v2\\E25_generalization\\e25_q17b_s1\\students\\e25_q17b_cov_50pct_s1.jsonl",
+    "e25_q17b_cov_50pct_s2": "results\\icml_v2\\E25_generalization\\e25_q17b_s2\\students\\e25_q17b_cov_50pct_s2.jsonl",
+    "e25_llama32_cov_25pct_s1": "results\\icml_v2\\E25_generalization\\e25_llama32_ms\\students\\e25_llama32_cov_25pct_s1.jsonl",
+    "e25_llama32_cov_25pct_s2": "results\\icml_v2\\E25_generalization\\e25_llama32_ms\\students\\e25_llama32_cov_25pct_s2.jsonl",
+    "e25_llama32_cov_0pct_s1": "results\\icml_v2\\E25_generalization\\e25_llama32_ms\\students\\e25_llama32_cov_0pct_s1.jsonl",
+    "e25_llama32_cov_0pct_s2": "results\\icml_v2\\E25_generalization\\e25_llama32_ms\\students\\e25_llama32_cov_0pct_s2.jsonl",
+    "e25_llama32_cov_50pct_s0": "results\\icml_v2\\E25_generalization\\e25_llama32_s0\\students\\e25_llama32_cov_50pct_s0.jsonl",
+    "e25_llama32_cov_50pct_s1": "results\\icml_v2\\E25_generalization\\e25_llama32_ms\\students\\e25_llama32_cov_50pct_s1.jsonl",
+    "e25_llama32_cov_50pct_s2": "results\\icml_v2\\E25_generalization\\e25_llama32_ms\\students\\e25_llama32_cov_50pct_s2.jsonl",
+    "e25_llama32_cov_0pct_s0": "results\\icml_v2\\E25_generalization\\e25_llama32_s0\\students\\e25_llama32_cov_0pct_s0.jsonl",
+    "e22_aligned_parent_s0": "results\\icml_v2\\E22_selection_vs_target\\e22_s0\\students\\e22_aligned_parent_s0.jsonl",
+    "e22_aligned_parent_s1": "results\\icml_v2\\E22_selection_vs_target\\e22_s1s2\\students\\e22_aligned_parent_s1.jsonl",
+    "e22_aligned_parent_s2": "results\\icml_v2\\E22_selection_vs_target\\e22_s1s2\\students\\e22_aligned_parent_s2.jsonl",
+    "e22_aligned_teacher_s0": "results\\icml_v2\\E22_selection_vs_target\\e22_s0\\students\\e22_aligned_teacher_s0.jsonl",
+    "e22_aligned_teacher_s1": "results\\icml_v2\\E22_selection_vs_target\\e22_s1s2\\students\\e22_aligned_teacher_s1.jsonl",
+    "e22_aligned_teacher_s2": "results\\icml_v2\\E22_selection_vs_target\\e22_s1s2\\students\\e22_aligned_teacher_s2.jsonl",
+    "e22_random_posmatched_s0": "results\\icml_v2\\E22_selection_vs_target\\e22_s0\\students\\e22_random_posmatched_s0.jsonl",
+    "e22_random_posmatched_s1": "results\\icml_v2\\E22_selection_vs_target\\e22_s1s2\\students\\e22_random_posmatched_s1.jsonl",
+    "e22_random_posmatched_s2": "results\\icml_v2\\E22_selection_vs_target\\e22_s1s2\\students\\e22_random_posmatched_s2.jsonl",
+    "c020_pcgrad_cov50_s0": "results\\icml_v2\\E24_gradient_conflict\\c020_pcgrad\\students\\c020_pcgrad_cov50_s0.jsonl",
+    "c020_pcgrad_cov50_s1": "results\\icml_v2\\E24_gradient_conflict\\c020_pcgrad\\students\\c020_pcgrad_cov50_s1.jsonl",
+    "c020_std_cov50_s0": "results\\icml_v2\\E24_gradient_conflict\\c020_pcgrad\\students\\c020_std_cov50_s0.jsonl",
+    "c020_std_cov50_s1": "results\\icml_v2\\E24_gradient_conflict\\c020_pcgrad\\students\\c020_std_cov50_s1.jsonl",
+    "c021_adapt_disagree_density_s0": "results\\icml_v2\\C021_adaptive_supervision\\c021_pilot_s0\\students\\c021_adapt_disagree_density_s0.jsonl",
+    "c021_fixed_26_matched_s0": "results\\icml_v2\\C021_adaptive_supervision\\c021_pilot_s0\\students\\c021_fixed_26_matched_s0.jsonl",
+    "c021_adapt_pres_risk_s0": "results\\icml_v2\\C021_adaptive_supervision\\c021_pilot_s0\\students\\c021_adapt_pres_risk_s0.jsonl",
+    "c021_random_var_matched_s0": "results\\icml_v2\\C021_adaptive_supervision\\c021_pilot_s0\\students\\c021_random_var_matched_s0.jsonl",
+    "e23_targeted_discordant_paired_s0": "results\\icml_v2\\accuracy_training\\e23_discordant_s0\\students\\e23_targeted_discordant_paired_s0.jsonl",
+    "e23_unchanged_parent": "results\\icml_v2\\accuracy_training\\e23_discordant_s0\\students\\e23_unchanged_parent.jsonl",
+    "e23_uniform_cont_s0": "results\\icml_v2\\accuracy_training\\e23_discordant_s0\\students\\e23_uniform_cont_s0.jsonl",
+    "e23_same_mask_teacher_only_s0": "results\\icml_v2\\accuracy_training\\e23_discordant_s0\\students\\e23_same_mask_teacher_only_s0.jsonl",
+    "e23_error_focused_s0": "results\\icml_v2\\accuracy_training\\e23_discordant_s0\\students\\e23_error_focused_s0.jsonl",
+    "llama32_1b_base": "results\\icml_v2\\E25_generalization\\e25_llama32_ms\\students\\llama32_1b_base.jsonl",
+    "e5_sparse_topkl_s0": "results\\icml_v2\\E5_consequence_distillation\\e5_learned_cgd_s0\\students\\e5_sparse_topkl_s0.jsonl",
+    "e5_sparse_topkl_s1": "results\\icml_v2\\E10_replication\\e5_s1\\students\\e5_sparse_topkl_s1.jsonl",
+    "e5_sparse_topkl_s2": "results\\icml_v2\\E10_replication\\e5_s2\\students\\e5_sparse_topkl_s2.jsonl",
+    "e5_kl_prop_s0": "results\\icml_v2\\E5_consequence_distillation\\e5_learned_cgd_s0\\students\\e5_kl_prop_s0.jsonl",
+    "e5_kl_prop_s1": "results\\icml_v2\\E10_replication\\e5_s1\\students\\e5_kl_prop_s1.jsonl",
+    "e5_kl_prop_s2": "results\\icml_v2\\E10_replication\\e5_s2\\students\\e5_kl_prop_s2.jsonl",
+    "e5_fixed_64_s0": "results\\icml_v2\\E5_consequence_distillation\\e5_learned_cgd_s0\\students\\e5_fixed_64_s0.jsonl",
+    "e5_fixed_64_s1": "results\\icml_v2\\E10_replication\\e5_s1\\students\\e5_fixed_64_s1.jsonl",
+    "e5_fixed_64_s2": "results\\icml_v2\\E10_replication\\e5_s2\\students\\e5_fixed_64_s2.jsonl",
+    "e5_random_alloc_s0": "results\\icml_v2\\E5_consequence_distillation\\e5_learned_cgd_s0\\students\\e5_random_alloc_s0.jsonl",
+    "e5_random_alloc_s1": "results\\icml_v2\\E10_replication\\e5_s1\\students\\e5_random_alloc_s1.jsonl",
+    "e5_random_alloc_s2": "results\\icml_v2\\E10_replication\\e5_s2\\students\\e5_random_alloc_s2.jsonl"
+  }
+}

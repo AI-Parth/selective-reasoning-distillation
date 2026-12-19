@@ -1,0 +1,526 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb,booktabs,graphicx,hyperref,xcolor}
+\usepackage[numbers]{natbib}
+\newcommand{\todo}[1]{\textcolor{red}{[TODO: #1]}}
+\newcommand{\res}[1]{\textcolor{blue}{[#1]}} % numbers to fill from results.json
+
+\title{Easy to Find, Late to Matter:\
+Where a 0.6B Reasoner Departs from Its 8B Sibling, and When It Counts}
+\author{\todo{authors}}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Qwen3-0.6B trails Qwen3-8B by 29 points on GSM8K. We trace the gap to single tokens. Scoring 3.8M student tokens with
+the teacher shows that strong disagreements are rare (5.7\% of tokens), almost never confident (2.5\% at low
+entropy), and usually repairable: the teacher's token is among the student's top-3 82\% of the time.
+\emph{Finding} these forks is easy. Entropy plus position locates the tokens whose replacement turns a wrong answer
+right (AUROC 0.93), better than probes on hidden states. \emph{Judging} them is not. A quarter of tested forks flip the
+answer, and nothing visible at the fork tells which: entropy, hidden-state probes and a line-bidirectional critic all
+score AUROC $\approx$0.5. Measuring a \emph{decision horizon}, we find the consequence is not decodable within 32
+tokens of the fork and becomes predictable only after about 256, roughly a whole solution. A LoRA trained on 1.8k
+verified answer-flipping forks repairs held-out forks no better than one trained on matched forks that do not flip
+(43\% vs.\ 40\%). The same horizon governs training: 1.8k fork tokens recover 95\% of the local fork repair of
+dense on-policy distillation over 2.9M tokens yet add nothing to accuracy. Windows that start at the first departure
+from the teacher lose to random windows end to end when they span 32 tokens (68.4\% vs.\ 72.5\% GSM8K) and win
+when they span the 256-token horizon (74.9\% vs.\ 71.9\%), matching dense distillation (75.1\%, 37\% of the gap to
+8B) with 29\% of its supervised tokens. A rank-32 student distilled on GSM8K and MATH together reaches 76.0\%
+GSM8K and 75.6\% MATH-500 L1--3, level with Qwen3-1.7B at the same 4-bit weight memory. Across students, local fork repair predicts accuracy only loosely (Spearman 0.66 on GSM8K, 0.17
+on MATH) while dense agreement tracks it closely (0.96 and 0.67). At test time the horizon reappears: the
+student's own top-3 alternatives at a fork leave accuracy at greedy level when judged 16 tokens in, under every gate
+including an oracle 8B gate, but add up to 3 points on GSM8K when each is decoded to the end. On the base student,
+four full-length samples from the first uncertain token match 8-sample self-consistency at half the tokens,
+whichever gate picks the token; on the distilled student that saving disappears. Training and sampling still add
+up: with 16 self-consistency samples the distilled 0.6B reaches 83.1\% on GSM8K, the greedy accuracy of
+full-precision Qwen3-1.7B (82.3\%).
+\end{abstract}
+
+\section{Introduction}
+Test-time compute lets a fixed model trade inference cost for accuracy: sample many solutions and vote
+\citep{wang2023sc}, search over steps, or branch only at uncertain points \citep{li2025egb}.
+For very small models (${<}1$B parameters) these methods face two problems.
+First, extra samples are mostly spent on tokens the model already gets right.
+Second, the cheap signal used to target compute, next-token entropy, says where the model is unsure but not
+whether that uncertainty matters for the answer, and answer-level confidence can be badly miscalibrated
+\citep{calibrationdrift2026,confidentlywrong2026}. In our data entropy does find where a 0.6B model departs from an
+8B one (token AUROC $\approx$0.9), yet at a 10\% token budget it misses about half of the strong departures
+(\S\ref{sec:premises}).
+
+Larger models of the same family share the tokenizer and can be queried during training. Where a 0.6B student
+and an 8B teacher disagree is a dense, token-level signal of where the student's reasoning goes wrong.
+Prior work uses this signal by keeping the large model in the loop \citep{fu2025r2r} or by speeding up speculative
+decoding \citep{huang2024specdecpp}. We ask whether it can be \emph{distilled away}: can the student learn to
+recognise its own fork points well enough to spend extra compute there, alone?
+
+\paragraph{Contributions.}
+\begin{itemize}
+\item A measurement of where a 0.6B student and an 8B teacher diverge on math reasoning: the divergence rate,
+  the share of divergences at low student entropy, and how often the teacher's token is in the student's top-$k$
+  (\S\ref{sec:premises}).
+\item \textbf{Finding vs.\ judging forks}: entropy plus position locates answer-flipping forks (AUROC 0.93) better
+  than probes on student hidden states, yet no fork-local signal (entropy, hidden-state probes trained on teacher
+  disagreement or on verified answer flips, a bidirectional critic) separates forks that flip the answer from forks
+  that do not (\S\ref{sec:gates}, \S\ref{sec:gates-results}).
+\item \textbf{A decision horizon}: the consequence of a fork is not decodable within 32 tokens and becomes
+  predictable only after about 256 tokens, from the continuations' lexical re-convergence rather than from hidden
+  states (\S\ref{sec:horizon}).
+\item \textbf{The horizon in training}: across ten LoRA students, local fork repair predicts end-to-end accuracy
+  only loosely while dense held-out agreement tracks it closely (fork-token and 32-token error-window distillation
+  win locally and lose or tie end to end), and error windows sized to the decision horizon match dense distillation
+  with 29\% of its tokens. A rank-32 student distilled on GSM8K and MATH closes 40\% of the GSM8K gap to 8B and 32\%
+  of the MATH gap, level with Qwen3-1.7B at the same 4-bit memory (\S\ref{sec:r3}).
+\item \textbf{The horizon at test time}: a Gate$\times$Fix grid (random, entropy, learned and oracle gates; probe-scored
+  micro-branching, exception memory, steering, gated voting, full-length branches) at matched generated tokens. The
+  same top-3 alternatives are useless when judged after 16 tokens and help when decoded to the answer; fixes that
+  spend no look-ahead tokens do nothing; and which fork the gate picks barely matters. Gated voting saves tokens
+  over self-consistency on the base student but not on the distilled one, where plain self-consistency with 16
+  samples reaches full-precision Qwen3-1.7B's greedy accuracy (\S\ref{sec:fixes}, \S\ref{sec:results}).
+\end{itemize}
+
+\section{Related Work}
+\paragraph{Targeted test-time compute.}
+Entropy-Gated Branching \citep{li2025egb} branches at high-entropy steps and prunes with a verifier; its threshold
+is tuned per model and task. Critical-token analyses show that replacing a few tokens in a failed solution often
+repairs it \citep{lin2024criticaltokens}. We replace the entropy trigger with a learned, teacher-distilled one and
+operate at inference without the correct answer.
+
+\paragraph{Small--large model collaboration.}
+R2R \citep{fu2025r2r} trains a router to send divergent tokens from a small to a large model; SpecDec++
+\citep{huang2024specdecpp} predicts the target's acceptance from draft hidden states. Both keep the large model at
+inference. Our gate predicts the same kind of event but triggers the small model's own extra compute.
+Local Branch Routing \citep{yin2026lbr} expands a small look-ahead tree at each token and routes among branches with
+a learned router over their hidden states, trained with verifiable rewards; our micro-branching is a gated, RL-free
+variant whose scorer is trained on teacher labels.
+
+\paragraph{Probing for correctness.}
+Hidden states predict whether a reasoning step or final answer is correct
+\citep{zhang2025reasoningknows,temporal2025}. These probes use outcome labels; we compare against such an outcome
+probe and use token-localised labels from a teacher.
+
+\paragraph{Distillation into small students.}
+Small students learn poorly from long traces of strong teachers \citep{li2025learnability}; selective token-level
+distillation focuses training on important tokens \citep{tsdkd2026,selectkd2026}. We first distil a \emph{decision rule}
+(where to spend compute) with the student's weights unchanged, then use the same error locations to decide where
+small trained modules should act (\S\ref{sec:capacity}).
+PW-OPSD \citep{liu2026pwopsd} finds, with a forced-continuation test close to our counterfactual labels, that token
+position predicts whether a teacher token helps better than local uncertainty does; our gate results agree from a
+different label. Counterfactual masking has also been used to reweight policy-gradient credit
+\citep{khandoga2026causalcredit}.
+
+\paragraph{Non-parametric corrections.}
+$k$NN-LMs add retrieved next-token distributions to a model's own \citep{khandelwal2020knnlm}, but struggle on rare
+tokens \citep{longtail2025}; PP-KD stores teacher logits in a datastore for small students \citep{jin2022ppkd}.
+Our optional exception memory stores teacher corrections only at disagreement states (\S\ref{sec:fixes}).
+
+\paragraph{Parameter-efficient capacity.}
+LoRA \citep{hu2022lora} adds low-rank updates to frozen weights. Relaxed Recursive Transformers loop a shared block
+with a separate LoRA per iteration \citep{bae2024rrt}; we use this construction as given and ask instead whether
+the extra depth helps most at teacher-located error tokens. LoraRetriever composes task-level adapters chosen from
+the input \citep{zhao2024loraretriever}; our cartridges are chosen per problem \emph{within one narrow task}, from
+clusters of residual distillation gradients. On-policy distillation trains the student on its own samples against
+the teacher's distribution \citep{agarwal2024gkd}; we restrict this loss to windows around located errors.
+
+\section{Method}
+\subsection{Setup}
+Student $S$ (Qwen3-0.6B) and teacher $T$ (Qwen3-8B) share a tokenizer. For a problem $x$, $S$ produces a greedy
+solution $y_{1:n}$. At each position $t$, let $h_t^{(\ell)}$ be the student's layer-$\ell$ hidden state that
+produces the logits for $y_t$ (so a gate can act before $y_t$ is chosen).
+
+\subsection{Disagreement labels}\label{sec:labels}
+We score each student token under the teacher in one prefill pass (no teacher generation).
+\begin{align}
+\text{dis}_t &= \mathbb{1}\left[\arg\max p_T(\cdot \mid x, y_{<t}) \neq y_t\right], \\
+\text{strong}_t &= \mathbb{1}\left[p_T(y_t \mid x, y_{<t}) < 0.1\right].
+\end{align}
+\textbf{Consequential labels.} For wrong greedy solutions, at the first four strong-disagreement positions we replace
+$y_t$ with the teacher's top-1 token and let $S$ continue greedily; $\text{cf}_t = 1$ if the final answer becomes
+correct.
+
+\subsection{Gates}\label{sec:gates}
+A gate assigns a score $g_t$ to each position and fires at the first $t$ (after the last committed branch) with
+$g_t > \tau$. $\tau$ is the $(1-q)$-quantile of $g$ on unlabeled development rollouts, so all gates fire on the same
+share $q$ of tokens. We compare: G0 random; G1 entropy of $p_S$; G2 an outcome probe (does this solution end
+wrong?); G3 disagreement probes (dis/strong labels); G4 the consequential probe; G$^\star$ the teacher's actual
+strong disagreements (oracle); G5 entropy$\times$position, a logistic regression on entropy, max-probability,
+$\log(1{+}t)$ and their product fitted on the split-A counterfactual labels (no hidden states). Probes are linear or one-hidden-layer MLPs on $h_t^{(\ell)}$, with $\ell$ chosen on a
+validation split.
+
+\subsection{Fixes}\label{sec:fixes}
+\textbf{F2: top-$k$ micro-branching.} At a fired position, take the student's top-3 tokens, extend each greedily by
+$H=16$ tokens, and keep the candidate whose extension has the lowest mean probe score (predicted downstream
+disagreement). If the kept token differs from the original, regenerate greedily from it. Up to $R$ rounds.
+Selector ablations: the student's own log-probability, and always taking the second-ranked token. A merge variant
+treats a fork as cosmetic, and keeps the original, when the chosen and original branches emit the same numbers.
+\textbf{F1: gated sample-and-vote.} Sample $K$ continuations from the fired position and majority-vote with the
+original solution.
+\textbf{F3: exception memory.} From the training split we store the student's layer-20 state (PCA to 128 dimensions)
+at every strong-disagreement token, paired with the teacher's preferred token. When the gate fires, the 16 nearest
+stored states vote, and the student picks among its top-3 tokens by $\log p_S(c) + \lambda \log \hat{v}(c)$, where
+$\hat{v}(c)$ is the smoothed vote share; a radius variant counts only neighbours within a fixed distance. No branch tokens are generated and no teacher is used at test time.
+
+\textbf{F4: latent steering.} At a fired position we move the final (post-norm) hidden state one step against the
+gradient of the disagreement probe, $h' = h - \alpha\,\lVert h\rVert\,\nabla_h g/\lVert\nabla_h g\rVert$ with
+$\alpha\in\{0.05, 0.15, 0.3\}$, and re-rank the student's own top-3 tokens with the logits of $h'$. No tokens are
+sampled, so F4 costs one forward and one backward pass per fire.
+\textbf{F5: extra depth at fired tokens.} The fired token is re-decoded by the looped student of
+\S\ref{sec:capacity}, so the extra layer passes are spent only where the gate fires.
+\textbf{F6: forced top-$k$ branches from the first uncertain token.} At the gate's first fire, force each of the
+student's other top-3 tokens, decode each branch greedily to the end, and majority-vote over the original and the
+forced branches (ties keep the original). This is CoT-decoding \citep{wang2024cotdecoding}, which branches over the
+top-$k$ \emph{first} tokens, anchored instead at the first uncertain token; a random-position anchor (G0) and the
+oracle anchor (first strong disagreement) bracket it.
+\textbf{Step critic (A5).} A LoRA with a per-token fault head on the same backbone, where attention is bidirectional
+inside the current line and causal to earlier lines, trained on strong/consequential labels. It serves as a gate and
+as the F2 selector; an identical critic with a causal mask is the control.
+
+Because greedy decoding is deterministic, we implement branching in rounds (decode, gate, fork, regenerate), which
+gives the same outputs as in-loop branching. Cost is counted as generated tokens beyond the greedy solution; gate
+scores reuse hidden states the decoder already computes.
+
+\subsection{Capacity where it is missing}\label{sec:capacity}
+All variants train only small added modules on one dataset: the student's own rollouts on GSM8K train with the
+teacher's top-5 log-probabilities at every token. The loss is the KL divergence to the teacher's renormalised top-5
+distribution (sparse on-policy distillation). Unless stated, variants share one rank-8 LoRA on all seven linear projections
+(5.0M trainable parameters, 0.8\% of the model) and differ only in which tokens carry the loss; controls are matched on
+the number of teacher-supervised tokens.
+\textbf{C0 (control):} one LoRA, loss on all tokens.
+\textbf{C1 error-localised distillation:} loss only in a window $[t_{\mathrm{err}}, t_{\mathrm{err}}+w]$ after the
+first strong (or consequential) disagreement of each wrong rollout; control: random windows of the same total length.
+\textbf{N1 fork tokens:} loss only at the 1{,}805 split-A forks where substituting the teacher's token was verified
+to flip a wrong answer to right (\S\ref{sec:labels}); control: 1{,}806 tested forks that did not flip, sampled at
+random to match the count (both drawn from the same pool of tested forks).
+\textbf{C2 recurrent depth:} layers 10--17 are run twice, each pass with its own rank-8 LoRA \citep{bae2024rrt};
+controls: the weight-tied loop without LoRA and C0 with the same parameter count.
+\textbf{C3 role experts:} two LoRAs on one backbone, one for computation lines (containing ``='') and one for all
+other lines, routed per line; control: one LoRA with the summed rank.
+\textbf{C4 cartridges:} after C0 converges, per-problem distillation gradients of still-failing problems are
+randomly projected and clustered ($K=8$); one rank-8 LoRA is trained per cluster and a linear router on the prompt's
+hidden state picks one per problem, loaded from CPU memory once at prefill. Controls: random clusters, one rank-64 LoRA.
+\textbf{C5 trace format and C6 state shaping:} supervised fine-tuning on teacher solutions written in prose or in a
+terse ledger style; C6 adds a deleted-at-inference linear head on layers 12--16 that decodes the result of each GSM8K
+calculator annotation.
+C0, C1, N1 and C2 were run to completion (each 15--35 min on one RTX 5070, one epoch); C3--C6 are left to future work.
+Supervised-token counts are in Table~\ref{tab:fork-repair}.
+
+\section{Experiments}
+\paragraph{Data.} Labels and probes: GSM8K train (problems split 3:1 by hash; probes train on split A, are evaluated
+on split B). Test: GSM8K test (1{,}319) and MATH-500 levels 1--3 (238), the latter never seen in probe training.
+\paragraph{Baselines.} Greedy student; self-consistency with $N\in\{2,4,8,16\}$; Qwen3-1.7B and Qwen3-4B in fp16; Qwen3-1.7B in
+4-bit NF4 (the memory-matched rival); Qwen3-8B greedy as the ceiling. All models use the same prompt, non-thinking
+mode, greedy decoding, a 1{,}024-token limit and the same answer checker (Math-Verify). The fp16 runs use vLLM on T4
+GPUs; the 4-bit run uses HF transformers with bitsandbytes on a local RTX 5070, because the vLLM release we used no
+longer supports bitsandbytes. A 4-bit Qwen3-4B run did not fit the 8\,GB card on the longest MATH prompts and is
+omitted.
+
+\begin{table}[t]\centering\small
+\input{tables/baselines}
+\caption{Greedy accuracy and mean generated tokens. The 0.6B student trails the 8B teacher by
+29.3 points on GSM8K and 19.8 on MATH-500 L1--3; Qwen3-4B slightly exceeds the 8B on MATH-500 L1--3.
+The memory-matched rival, Qwen3-1.7B in 4-bit NF4 (1.26\,GB of weights, about the 0.6B's fp16 footprint), scores
+76.0\% on GSM8K, 11.8 points above the 0.6B. The NF4 row uses HF transformers rather than vLLM, so part of its gap
+to fp16 may come from the runtime.}
+\label{tab:baselines}
+\end{table}
+\paragraph{Compute.} Two NVIDIA T4 GPUs (fp16), vLLM for generation.
+
+\section{Results}\label{sec:results}
+\subsection{Where do small and large models diverge?}\label{sec:premises}
+We score 14{,}946 student rollouts on GSM8K train (one greedy and one sampled rollout per problem; 3.83M generated
+tokens; student accuracy 68.4\% greedy, 67.0\% sampled) with the 8B teacher.
+\textbf{Disagreement is common but mostly uncertain.} The teacher's top-1 token differs from the student's token at
+11.8\% of positions, and only 2.9\% of those disagreements fall where the student's entropy (estimated from its top-5)
+is below 0.1 nats, although 60.6\% of all tokens are. Restricting to \emph{strong} disagreements (teacher
+probability of the student's token below 0.1; 5.7\% of tokens) does not change this: 2.5\% are at low entropy overall
+and 4.3\% within wrong greedy rollouts, and the \emph{first} strong disagreement of a wrong rollout is at low entropy
+only 0.6\% of the time (median entropy 0.94 nats). Entropy ranks strong disagreements well (token AUROC 0.905; 0.880 in
+wrong greedy rollouts), but a 10\% entropy budget recalls only 54\% of them (48\% in wrong rollouts).
+So small models are rarely \emph{confidently} wrong at the token level; the open questions are whether entropy
+selects the disagreements that \emph{change the answer} and whether a probe recalls more of them at small budgets
+(\S\ref{sec:gates-results}). At a 5\% token budget, entropy alone recalls 25\% of answer-flipping tokens, the consequential probe 43\%,
+and a logistic regression on entropy and position 57\% (AUROC 0.93). But among the forks actually tested, nothing
+visible at fork time, probes included, predicts which one flips the answer (AUROC $\approx$0.5).
+\textbf{The fix is usually nearby.} When the models disagree, the teacher's top-1 is among the student's top-3
+candidates 82.1\% of the time (top-5: 91.7\%), so a fix that only re-ranks the student's own top-3 can reach most
+corrections without the teacher. The student's emitted token is its own top-1 at 96.8\% of positions (the rest are
+sampled rollouts).
+\subsection{Gate quality (R1)}\label{sec:gates-results}
+\begin{table}[t]\centering\small
+\input{tables/gates_strong}
+\caption{Finding strong disagreements on held-out rollouts (split B, 482k tokens, 4.8\% positive). P@5\%: precision
+when the gate fires on 5\% of tokens; R@10\%: recall at 10\%; last column: recall of the low-entropy positives.}
+\label{tab:gates-strong}
+\end{table}
+\begin{table}[t]\centering\small
+\input{tables/gates_cf_controls}
+\caption{Finding answer-flipping tokens inside wrong held-out solutions (179k tokens, 570 positives). The last column
+restricts to the tested candidates (first $\le$4 strong disagreements), where positives and negatives are both
+disagreements at similar positions.}
+\label{tab:gates-cf}
+\end{table}
+\textbf{Teacher disagreement is easier to find with entropy than with a probe.} On strong disagreements entropy
+reaches AUROC 0.902 and recalls 34\% at a 5\% budget; the best hidden-state probe (layer 28, MLP) reaches 0.878 and
+29\% (Table~\ref{tab:gates-strong}). The outcome probe (G2) is near chance at the token level.
+\textbf{The consequential probe finds answer-flipping tokens better than entropy, but so does position.} Inside wrong
+solutions, G4 raises recall at 5\% from 25\% (entropy) to 43\%. A two-feature logistic regression on entropy and
+token position, with no hidden states and no teacher at test time, does better still (AUROC 0.929, recall 57\%;
+Table~\ref{tab:gates-cf}). Among the tested candidates themselves, entropy, position and candidate rank are all at
+chance (AUROC $\approx$0.50) and each of the first four disagreements flips the answer about 25\% of the time;
+so are the hidden-state probes (G3 0.520, G4 0.515 on held-out solutions, against 0.636 for G4 on its own training
+split). What matters is finding the \emph{first} uncertain token, not telling consequential
+from incidental disagreements. A caveat: only the first four strong disagreements of each solution were tested, so
+later positions are negative by construction, which favours position-aware gates.
+\subsection{When is a fork decided? (decision horizon)}\label{sec:horizon}
+If no fork-time signal separates consequential from incidental forks, the outcome must be decided later. We measure
+when. For each of the 9{,}442 tested forks we regenerate the first 32 tokens of the swapped branch with the student
+(greedy, HF fp16, so continuations can differ slightly from the vLLM rollouts that produced the labels) and ask how
+well the flip can be predicted from what is known $k$ tokens after the fork: the swapped branch's hidden state, its
+difference from the original branch's state at the same offset, the student's entropy over the window, and lexical
+re-convergence (do the two branches produce the same numbers?). Probes are trained on split A and tested on split B.
+\begin{figure}[t]\centering
+\IfFileExists{figs/horizon.pdf}{\includegraphics[width=0.75\linewidth]{figs/horizon.pdf}}{\fbox{horizon figure pending}}
+\caption{Decision horizon: AUROC for predicting that a fork flips the answer from information available $k$ tokens
+after it. Solid: all 9{,}442 tested forks (test split B, 95\% bootstrap bands); dashed: an 800-fork subset continued
+to the end of the solution.}
+\label{fig:horizon}
+\end{figure}
+\textbf{The consequence of a fork is not decided near the fork.} Up to 32 tokens after the fork, no feature
+predicts the flip well (Figure~\ref{fig:horizon}): the swapped branch's hidden state stays at AUROC 0.51--0.55, the
+state difference between branches at 0.49--0.53, and window entropy at 0.49--0.54. Only lexical re-convergence rises,
+from 0.51 at $k\le4$ to 0.58 at $k=32$. On an 800-fork subset continued to the end, it reaches 0.61 at 64 tokens, 0.67
+at 128 and 0.80 at 256, about the length of a full solution. The labels are not the problem: regrading the HF
+continuations reproduces 98.8\% of the vLLM flip labels. Even at the end of the solution, the student's own hidden
+state predicts whether the swapped branch is right only at 0.62. Whether a fork matters is decided over the rest of
+the solution, by what the model writes after it, so short look-ahead and line-level context cannot recover it. A
+critic that sees the whole current line bidirectionally (A5) is no better than its causal control (within-candidate
+AUROC 0.566 vs.\ 0.559).
+
+\subsection{Accuracy vs.\ compute (R2)}
+\begin{figure}[t]\centering
+\IfFileExists{figs/tradeoff.pdf}{\includegraphics[width=\linewidth]{figs/tradeoff.pdf}}{}
+\caption{Accuracy vs.\ extra generated tokens per problem; solid curve and markers: base 0.6B student. Short look-ahead
+(F2, filled markers) stays at greedy accuracy under every gate, including the oracle teacher gate. Sampling full
+continuations from the first gated token (F1, hollow) lies on or above the self-consistency curve, and so do the
+student's own top-3 alternatives at that token once each is decoded to the end (F6, half-filled). Dashed curve and
+dotted squares: the rank-32 distilled student (D1), whose self-consistency curve sits about 6--8 points higher on
+GSM8K and on which F1 no longer beats self-consistency.}
+\label{fig:tradeoff}
+\end{figure}
+Table~\ref{tab:configs} and Figure~\ref{fig:tradeoff} give the Gate$\times$Fix grid on the base student.
+\textbf{Short look-ahead does not help, whoever picks the fork.} Top-3 micro-branching (F2), which scores each
+alternative after a short continuation, scores 62.7--65.7\% on GSM8K (greedy 64.2\%) across all seven learned and
+heuristic gates, both budgets, 1--4 rounds, and three re-rankers (probe, student log-probability, second-best
+token). The oracle gate, which fires exactly where the 8B teacher strongly disagrees, does no better (63.6\%).
+Treating forks whose branches emit the same numbers as cosmetic removes a quarter of the entropy gate's forks and
+leaves accuracy unchanged (64.3\%). The fixes that spend no tokens on look-ahead are flat too: kNN exception memory
+(F3, with or without a distance radius) scores 63.9--64.9\%, and latent steering (F4) 63.6--64.4\% while changing
+up to 41\% of the fired tokens. This is the test-time face of \S\ref{sec:horizon}: a
+look-ahead of a few dozen tokens cannot see a consequence that is decided about 256 tokens later.
+\textbf{On the base student, full-length branches from the first gated token match self-consistency at half the tokens.} Sampling four
+full continuations from the first gated position and voting (F1) reaches 69.9\% on GSM8K with the entropy gate at
+965 extra tokens per problem, between self-consistency with 4 samples (67.5\% at 800) and 8 samples (70.5\% at
+1{,}868); on MATH-500 L1--3 it reaches 76.9\% at 1{,}450 tokens vs.\ 77.3\% for 8 samples at 2{,}807. \textbf{The gate
+hardly matters}: random 69.6\%, entropy 69.9\%, consequential probe 68.5\%, oracle teacher 69.5\% (all within
+$\pm$2.5 points, the 95\% interval on 1{,}319 problems). Since the first gated token comes early in nearly every
+solution (fire rate $\ge$0.99), F1 is close to self-consistency with a shared prefix; the saving comes from that
+prefix, not from choosing the fork well.
+\textbf{Training beats test-time compute at this scale, and the two add up.} The C0 student decoded greedily (75.1\%
+GSM8K, no extra tokens; \S\ref{sec:r3}) exceeds self-consistency with 16 samples on the base student (72.9\% at
+3{,}989 extra tokens). On the rank-32 student (Table~\ref{tab:fork-repair}; same protocol and test items),
+self-consistency adds about as much as it does on the base model: 79.5\%, 81.7\% and 83.1\% on GSM8K with 4, 8 and 16
+samples ($+6.1$ over its greedy 75.7\% at 8 samples, $p<10^{-4}$), and 76.5\%, 80.2\% and 81.9\% on MATH-500 L1--3
+(greedy 68.9\%). Already with 8 samples the 0.6B student is statistically level with the \emph{full-precision}
+Qwen3-1.7B decoded greedily (81.7\% vs.\ 82.3\% on GSM8K, $p=0.67$; 80.2\% vs.\ 81.9\% on MATH, $p=0.58$), and with
+16 samples it is at or above it (83.1\% vs.\ 82.3\%, $p=0.46$; 81.9\% vs.\ 81.9\%), at about 2{,}400 and 5{,}100
+extra tokens per GSM8K problem. It remains 9 points below Qwen3-4B (91.8\% and 91.2\%, $p<10^{-3}$). \textbf{On the trained student F1 loses its
+token saving.} With the entropy gate, $K=2,4,8$ full continuations give 78.8\%, 79.5\% and 81.2\% on GSM8K at 605,
+1{,}209 and 2{,}407 extra tokens; self-consistency gives 79.5\% at 1{,}033 (4 samples) and 81.7\% at 2{,}390 (8). So
+F1 with $K=4$ equals 4-sample self-consistency at 17\% more tokens ($p=1.0$), $K=8$ ties 8 samples at the same cost
+($p=0.53$), and $K=4$ is 2.2 points below 8 samples ($p=0.007$), unlike on the base student. On MATH, $K=4$ trails 4
+samples by 2.9 points ($p=0.21$). The random gate is again no worse than entropy (80.0\% vs.\ 79.5\% at $K=4$ on
+GSM8K; 76.0\% vs.\ 73.5\% on MATH). F1 is self-consistency that shares a prefix, and once the student has been
+trained the shared prefix no longer buys accuracy per token.
+\textbf{Stopping the vote early halves the cost of matching Qwen3-1.7B.} Fixed self-consistency spends the same
+number of samples on every problem. Replaying the 16 saved samples per problem in order and stopping as soon as the
+leading answer is two votes ahead of the runner-up (an Adaptive-Consistency-style rule, \citealp{aggarwal2023adaptive})
+gives the distilled student 82.5\% on GSM8K with 3.6 samples (1{,}470 generated tokens per problem, including the
+first sample), level with full-precision Qwen3-1.7B greedy (82.3\%, paired $p=0.89$), against 2{,}725 tokens for fixed
+8-sample voting at 81.7\%. With a three-vote margin it reaches 83.2\% at 2{,}157 tokens, matching 16 fixed samples
+(83.1\%) at 40\% of their tokens; on MATH-500 L1--3 the same rule reaches 81.9\% (1.7B: 81.9\%) at 4{,}584 tokens
+against 8{,}466. Counting a 0.6B token as about a third of a 1.7B token, the two-vote rule costs about $1.7\times$ the
+1.7B's generation compute (4.9$\times$ its 299 tokens), down from about $3.2\times$ for 8 fixed samples, with a third of
+the 1.7B's weight memory. On the base student the same rule gives 71.8\% at 4.6 samples (fixed 8: 70.5\%).
+\textbf{Training on MATH buys fewer samples, not a higher voting ceiling.} We repeated the sampling run on the student
+trained on GSM8K and MATH (c0mix, Table~\ref{tab:fork-repair}), whose greedy MATH accuracy is 6.7 points above the
+GSM8K-only student. With voting the gap closes: 16 samples give 81.9\% on MATH-500 L1--3 for both students and 83.2\%
+vs.\ 83.1\% on GSM8K. The gain shows at small budgets instead: on MATH, 4 samples give 78.2\% vs.\ 76.5\%, and the
+two-vote rule reaches 81.5\% at 4.5 samples (3{,}189 tokens) against 80.3\% at 5.0 (3{,}517). With that rule the
+c0mix student is level with full-precision Qwen3-1.7B greedy on both tasks (81.9\% vs.\ 82.3\% on GSM8K, $p=0.77$;
+81.5\% vs.\ 81.9\% on MATH, $p=1.0$) at 1{,}376 and 3{,}189 tokens per problem, about $1.6\times$ and $2.4\times$ the
+1.7B's generation compute (its 299 and 458 tokens, a 0.6B token counted as a third of a 1.7B token). A three-vote
+margin gives 82.8\% and 82.4\% at 2{,}062 and 4{,}050 tokens. The voting ceiling near 82--83\% is shared by both
+students and sits about 9 points below Qwen3-4B, which suggests that what limits the 0.6B model under voting is no
+longer the training data mix.
+\textbf{The right answer is usually among the samples, but the student's own confidence cannot pick it out.} For the
+c0mix student a correct answer is among the 16 samples on 93.5\% of GSM8K and 94.1\% of MATH-500 L1--3 problems
+(pass@16; Qwen3-8B greedy: 93.5\% and 89.1\%), against 83.2\% and 81.9\% for the majority vote, so the limit is
+selection, not generation. We re-scored every saved sample with one teacher-forced pass of the same student and
+computed DeepConf-style confidences \citep{fu2025deepconf} (negative mean of the top-20 token log-probabilities,
+averaged over the sample, its last 128 tokens, or its least confident 128-token window). Pooled over problems,
+confidence separates right from wrong samples well (AUROC 0.81--0.83 on GSM8K, 0.77--0.79 on MATH) and flags samples
+that will run into the length limit (0.97 and 0.84). Within a problem, which is the comparison a vote needs, AUROC is
+only 0.60--0.69. Accordingly, confidence-weighted voting moves 16-sample accuracy by at most 0.4 points; keeping only
+the most confident 10\% of samples costs 2--4 points ($p\le0.012$ on GSM8K); and aborting a sample once its windowed
+confidence falls below a per-problem threshold set by warm-up samples, together with the two-vote stop, needs about
+as many tokens as the plain two-vote stop for the same accuracy (82.2\% and 82.8\% at 1{,}864 and 3{,}646 tokens,
+vs.\ 81.9\% and 81.5\% at 1{,}376 and 3{,}189). The same holds for the GSM8K-only student. Self-confidence mostly
+measures how hard a problem is, not which of its solutions is right; closing the 10-point gap between voting and
+pass@16 needs an external verifier.
+\textbf{Lexical re-convergence between independent samples is not a pruning signal.} We also tried stopping a sample
+once the numbers in its first $H$ tokens matched an earlier sample's and copying that sample's vote. Two independent
+samples that share their derived numbers (excluding numbers from the question) agree on the final answer only
+slightly more often than random pairs at $H=64$ (77\% vs.\ 70\% for the distilled student) and less often at
+$H\ge256$ (64\% or less), so pruning lowers accuracy at matched tokens (e.g.\ 79.7\% vs.\ 81.7\% at $H=128$, 8 samples). The
+re-convergence that predicts outcomes in \S\ref{sec:horizon} is between a branch and its own counterfactual, which
+share a prefix; independent samples write different solutions that happen to pass through the same numbers.
+
+\textbf{The same alternatives help once they are decoded to the end.} F6 forces the student's other top-3 tokens
+at the first gated position, as F2 does, but decodes each branch to the final answer and votes. It reaches
+65.5--67.2\% on GSM8K at 473--517 extra tokens (greedy 64.2\%) and 71.0--72.3\% on MATH-500 L1--3 at 717--789
+(greedy 69.3\%). On GSM8K this lies above the self-consistency curve at matched tokens, where two samples fall below
+greedy (61.3\% at 266) and four reach 67.5\% at 800; on MATH the margin over the interpolated curve (1--3
+points) is within noise on 238 problems. The candidate tokens are the ones F2 already had; what changes is that
+their consequence is read off after the horizon instead of 16 tokens in. Again the gate hardly matters: random
+65.5\%, entropy 66.0\%, entropy$\times$position 67.2\%, oracle teacher 66.6\%, all inside the $\pm$2.5-point
+interval. These rows come from a second run on the same saved rollouts; its greedy and self-consistency numbers
+reproduce the first run's exactly, but it saved only aggregates, so we cannot report paired tests for F6.
+\subsection{Training capacity where it is missing (R3)}\label{sec:r3}
+\begin{table}[t]\centering\small
+\resizebox{\linewidth}{!}{\input{tables/fork_repair}}
+\caption{Students: local fork repair vs.\ end-to-end accuracy. Fix: share of held-out forks (teacher-forced on
+split-B wrong solutions; 570 flip, 1{,}779 non-flip) where the student's top-1 becomes the teacher's token
+($\pm$95\% CI). Keep: share of tokens where the base student already matched the teacher that still match. Val
+agree: top-1 agreement with the teacher on 300 held-out greedy solutions. Greedy accuracy on GSM8K test (1{,}319)
+and MATH-500 L1--3 (238), same protocol as Table~\ref{tab:baselines} (base row reproduces it exactly); Qwen3-1.7B
+scores 82.3/81.9 and Qwen3-8B 93.5/89.1. The tied loop without LoRA scores 47.5/47.1. $^\dagger$Trained on
+GSM8K and MATH rollouts with fp16 autocast on a T4; its fork columns come from an fp16 run on the same forks, in which
+the rank-32 GSM8K-only student reproduces its value above (55.1\%).}
+\label{tab:fork-repair}
+\end{table}
+\textbf{Verified consequential forks are not better training targets than matched inconsequential ones.} A LoRA
+trained only on the 1{,}805 split-A forks where the teacher's token flips the answer repairs 43.2\% of held-out flip
+forks; the same LoRA trained on 1{,}806 tested forks that do \emph{not} flip the answer repairs 40.2\%, a difference
+within the confidence interval (Table~\ref{tab:fork-repair}). Both repair non-flip forks at the same rate. This
+matches \S\ref{sec:gates-results} and \S\ref{sec:horizon}: at the fork, consequential and incidental disagreements
+look alike, to probes and apparently to gradient descent.
+\textbf{Fork tokens are an efficient but blunt target.} About 1.8k fork tokens buy 95\% of the fork repair of dense
+on-policy distillation over 2.87M tokens (43.2\% vs.\ 45.4\%), but break $2.5\times$ as many tokens the student
+already got right (5.3\% vs.\ 2.1\%), and overall agreement drops below the base model.
+\textbf{Error windows help only when they span the horizon.} Windows of 32 tokens starting at the first strong
+disagreement of each wrong split-A solution (116k tokens) repair 43.0\% of all held-out forks. Random windows with the
+same token count repair 36.8\% ($z=4.2$; flip vs.\ non-flip label: $z=1.1$). End to end the order reverses: random
+windows reach 72.5\% on GSM8K and error windows 68.4\% (paired exact McNemar $p=0.001$; MATH 71.4 vs.\ 68.1, $p=0.30$).
+Random windows also keep slightly higher agreement over all tokens (0.909 vs.\ 0.903). Lengthening both windows to
+256 tokens, the horizon of \S\ref{sec:horizon} (833k supervised tokens each), leaves local fork repair unchanged
+(42.1\% vs.\ 37.4\%) but restores the end-to-end order: error windows reach 74.9\% on GSM8K and random windows
+71.9\% ($+3.0$, $p=0.008$; $+6.5$ over 32-token error windows, $p<10^{-4}$). With 29\% of the supervised tokens they
+match dense distillation on GSM8K (74.9\% vs.\ 75.1\%, $p=0.94$). On MATH-500 L1--3 they stay at the base model's
+69.3\% (dense distillation 73.5\%, $p=0.13$); with 238 problems neither student's MATH change is significant, and all
+students see only GSM8K during training. Adding MATH rollouts to the 256-token error-window recipe (rank 32, 3 epochs,
+1.25M supervised tokens, 25\% of the c0mix student's 5.0M; 1.3 GPU-hours instead of 3.5) gives 75.4\% on GSM8K and
+73.5\% on MATH, within noise of c0mix (76.0\% and 75.6\%, $p=0.63$ and $0.53$) and of the memory-matched 1.7B in NF4
+(76.0\% and 78.2\%, $p=0.63$ and $0.13$). It keeps 95\% of c0mix's GSM8K gain over the base model but only two thirds of
+its MATH gain ($+4.2$, $p=0.17$), and its fork repair is lower (48.6\% vs.\ 54.4\%). So where to distil does matter, but only at the scale
+on which consequences are decided; the 32-token window cuts supervision off before the departure has played out. Looping layers 10--17 with a
+per-pass LoRA (C2, 6.5M trainable parameters, 36 effective layers) matches plain LoRA on the same 2.9M tokens
+locally (44.2\% vs.\ 45.4\% fork repair, 0.913 vs.\ 0.915 agreement) and is no better end to end (73.2\% vs.\
+75.1\% GSM8K, $p=0.09$; 68.1\% vs.\ 73.5\% MATH, $p=0.06$). Running the tied loop without training drops accuracy to 47.5\%.
+
+\textbf{Fork repair does not predict accuracy; dense agreement does.} Dense on-policy distillation over all
+2.87M tokens (C0) is the best student: 75.1\% on GSM8K (+10.8 points, $p<10^{-4}$, 37\% of the 0.6B$\to$8B gap) and 73.5\%
+on MATH-500 L1--3 (+4.2, 21\% of the gap, not significant on 238 problems: $p=0.17$). $p$-values in this section are
+paired exact McNemar tests on the same test items. The fork-token students (N1) gain nothing end to end (64.8\% and 62.2\%
+vs.\ 64.2\%) although they repair 40--43\% of held-out forks. Across the ten trained students, fork repair rank-correlates
+loosely with GSM8K accuracy (Spearman 0.66) and barely with MATH (0.17), while top-1 agreement on held-out
+greedy solutions tracks GSM8K closely (0.96) and MATH moderately (0.67). This is the training-side face of \S\ref{sec:horizon}: whether a
+token-level change helps is settled far downstream, so a metric that scores the fork alone, and a training set
+built from forks alone, both miss it. All students also write longer solutions than the base model (336--402 vs.\
+268 mean tokens on GSM8K) and hit the 1{,}024-token limit more often (31--51 vs.\ 8 of 1{,}319); the extra
+truncations bound how much of N1's missing gain length alone can explain (at most 3.2 points).
+
+\textbf{More capacity and both tasks close the memory-matched gap.} Raising C0 to rank 32 and three epochs lifts
+held-out agreement from 0.915 to 0.922 and fork repair from 45.4\% to 55.1\% (Table~\ref{tab:fork-repair}), and
+GSM8K accuracy to 75.7\% ($+0.6$ over C0, $p=0.61$), but MATH-500 L1--3 falls to 68.9\% ($-4.6$, $p=0.09$): more
+capacity spent on GSM8K alone does not carry over to MATH. Training the same configuration on GSM8K and MATH rollouts
+together (5.0M supervised tokens; trained on a T4 with fp16 autocast) keeps GSM8K agreement and fork repair unchanged
+(0.923, 54.4\%) and reaches 76.0\% on GSM8K ($+0.3$ over the GSM8K-only run, $p=0.82$) and 75.6\% on MATH ($+6.7$,
+$p=0.026$). Against the base student that is $+11.8$ ($p<10^{-4}$, 40\% of the gap to 8B) and $+6.3$ ($p=0.044$, 32\% of
+the gap), the first MATH gain in this study that clears $p<0.05$. Against C0 it is $+0.9$ ($p=0.45$) and $+2.1$
+($p=0.55$). Against the memory-matched Qwen3-1.7B in 4-bit NF4 it is level on GSM8K (76.0\% vs.\ 76.0\%, 142
+vs.\ 143 discordant items, $p=1.0$) and within noise on MATH (75.6\% vs.\ 78.2\%, $p=0.47$). At the same weight
+memory, a distilled 0.6B therefore matches a quantized model nearly three times its size; it does not exceed it.
+A second training seed of the same recipe replicates this: 75.7\% on GSM8K and 76.1\% on MATH (seed 0: 76.0\% and
+75.6\%; paired $p=0.82$ and $1.0$), again $+6.7$ on MATH over the base student ($p=0.029$), with fork repair 54.9\%
+(seed 0: 54.4\%). The two seeds agree on 87\% of GSM8K and 81\% of MATH items, so seed-to-seed differences of under a
+point are well inside the item-level noise.
+\subsection{Ablations}
+All end-to-end numbers below are on GSM8K with the base student (Table~\ref{tab:configs}); differences under
+2.5 points are inside the 95\% interval on 1{,}319 problems.
+\textbf{Probe layer and head.} Disagreement probes improve with depth and with an MLP head: validation AUROC for
+strong disagreements rises from 0.758 (layer 12, linear) to 0.841 (layer 28, MLP), and for any disagreement from
+0.797 to 0.882. The outcome probe peaks in the middle (layer 20, 0.751). The best probe is still below entropy on the
+held-out split (0.878 vs.\ 0.902, Table~\ref{tab:gates-strong}), so a better probe would not change R1.
+\textbf{Label type.} Training the disagreement probe on strong disagreements (teacher probability below 0.1) or on
+any top-1 disagreement gives nearly the same gate (AUROC 0.878 vs.\ 0.876 on strong positives) and the same end-to-end
+accuracy under F2 (64.1\% vs.\ 64.3\%). The outcome label (G2, is this solution wrong) is near chance at the token
+level, and the consequential label (G4) trades disagreement AUROC (0.744) for flip recall (\S\ref{sec:gates-results})
+without changing F2 accuracy (63.8\%).
+\textbf{Budget $q$.} Firing on 2\% instead of 5\% of tokens moves F2 between 63.1\% and 65.7\% across gates, against
+62.7--64.7\% at 5\%, with no consistent direction. Because nearly every solution contains at least one gated token at
+either budget (fire rate $\ge$0.84 for all gates except G2), the budget mainly changes which token comes first, and
+\S\ref{sec:gates-results} shows that the first token's identity carries little signal.
+\textbf{Rounds.} Allowing F2 to fire again after each repair (up to 2 or 4 rounds) triples the extra tokens (about
+180 to 600 per problem) and leaves accuracy flat: entropy 64.5/64.3/64.6\%, strong-disagreement probe
+64.1/63.9/63.4\%, consequential probe 63.8/64.0/64.1\%, entropy$\times$position 62.7/61.9/62.5\% for 1/2/4 rounds.
+\textbf{Selector.} Which of the top-3 alternatives F2 keeps hardly matters: with the consequential-probe gate, ranking
+by the outcome probe gives 63.8\%, by student log-probability 63.5\%, always taking the second-best token 64.1\%, and
+the kNN exception memory 64.7\%; with the entropy gate the probe, log-probability and kNN selectors give 64.5\%,
+64.4\% and 64.7\%. Every selector stays at greedy accuracy because every one judges the branch at 16 tokens, before
+its consequence is decided; the same three candidates, decoded to the end and voted, gain up to 3 points (F6).
+
+\section{Limitations}
+\textbf{Scope.} One student family (Qwen3), one teacher (Qwen3-8B), two math benchmarks (GSM8K and MATH-500
+levels 1--3), and one week of compute on two T4 GPUs and an 8\,GB laptop GPU. We do not know whether the findings hold
+for other model families, larger students, or tasks without a checkable final answer.
+\textbf{Counterfactual labels.} A fork is labelled consequential when substituting the teacher's top-1 and decoding
+greedily makes the answer correct. This is one continuation per fork. A non-flip fork might still flip under a
+different continuation, and the first four strong disagreements per solution were the only ones tested, so later
+positions are negative by construction. This favours position-aware gates; we report the within-candidate analysis
+to separate the two.
+\textbf{Runtime differences.} The fp16 rows use vLLM and the 4-bit row uses HF transformers; the decision-horizon
+continuations are regenerated with HF fp16 and may differ slightly from the vLLM continuations that produced the
+labels.
+\textbf{Teacher-forced proxies.} Fork-repair rates and validation agreement are measured on the original prefixes;
+only the end-to-end accuracy numbers account for how a repaired token changes the rest of the solution.
+\textbf{Statistics.} We report single runs with bootstrap intervals over problems, not over training seeds.
+
+\bibliographystyle{plainnat}
+\bibliography{refs}
+
+\appendix
+\section{Full Gate$\times$Fix grid}\label{app:grid}
+Table~\ref{tab:configs} lists every test-time configuration on the base student, from both runs (\S\ref{sec:fixes}).
+\begin{table}[p]\centering\scriptsize\renewcommand{\arraystretch}{0.86}
+\input{tables/configs}
+\caption{All test-time configurations on the base student (accuracy, extra generated tokens per problem, share of
+problems where the gate fired). Gates: G0 random, G1 entropy, G2 outcome probe, G3s/G3d disagreement probes (strong /
+any), G4 consequential (counterfactual-flip) probe, G5 entropy$\times$position, Gstar oracle teacher. q: share of tokens above the gate
+threshold on dev. R: rounds. Re-rankers for F2: probe, student log-probability, second-best token; knn = exception
+memory (F3), knn r with a distance radius; merge = cosmetic forks kept as original. F4 steer$\alpha$: latent
+steering with step $\alpha$. F1 K4: four sampled full continuations from the first fire, majority vote. F6 top3full:
+the other top-3 tokens at the first fire, each decoded to the end, majority vote. SC: self-consistency.}
+\label{tab:configs}
+\end{table}
+\end{document}

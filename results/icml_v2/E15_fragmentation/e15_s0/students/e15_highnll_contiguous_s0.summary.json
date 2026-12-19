@@ -1,0 +1,18 @@
+{
+  "model": "e15_highnll_contiguous_s0",
+  "gen_s": 765.2,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.7271,
+      "mean_tokens": 379.3,
+      "truncated": 65
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.7017,
+      "mean_tokens": 535.2,
+      "truncated": 49
+    }
+  }
+}

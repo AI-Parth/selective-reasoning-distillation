@@ -1,0 +1,25 @@
+{
+  "name": "e15_highnll_isolated_s0",
+  "arm": "highnll_isolated",
+  "seed": 0,
+  "n_train_items": 2013,
+  "n_supervised_tokens": 128832,
+  "steps": 167,
+  "train_s": 951.5,
+  "val": [
+    {
+      "step": 0,
+      "kd": 0.3850889398654302
+    },
+    {
+      "step": 100,
+      "kd": 0.3369358960787455,
+      "top1_agree": 0.9056210539738337
+    },
+    {
+      "step": 167,
+      "kd": 0.33360295414924623,
+      "top1_agree": 0.9078500020503998
+    }
+  ]
+}

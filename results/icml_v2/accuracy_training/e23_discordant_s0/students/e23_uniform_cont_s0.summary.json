@@ -1,0 +1,24 @@
+{
+  "model": "e23_uniform_cont_s0",
+  "gen_s": 731.1,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.7589,
+      "mean_tokens": 332.0,
+      "truncated": 37
+    },
+    "gsm8k_dev": {
+      "n": 256,
+      "acc": 0.8945,
+      "mean_tokens": 301.5,
+      "truncated": 4
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.7269,
+      "mean_tokens": 507.9,
+      "truncated": 32
+    }
+  }
+}

@@ -1,0 +1,18 @@
+{
+  "id": "pd0706/small-model-e25-q17b-cov",
+  "title": "small-model-e25-q17b-cov",
+  "code_file": "e25_q17b_cov.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "pd0706/small-model-rollouts",
+    "pd0706/small-model-e4b-q17b"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

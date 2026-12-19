@@ -1,0 +1,43 @@
+{
+  "mode": "full",
+  "status": {
+    "c1_errwin256": {
+      "returncode": 0,
+      "wall_s": 745.3
+    },
+    "c1_randwin256": {
+      "returncode": 0,
+      "wall_s": 745.3
+    }
+  },
+  "results": {
+    "c1_errwin256": {
+      "gsm8k": {
+        "n": 1319,
+        "acc": 0.7491,
+        "mean_tokens": 341.6,
+        "truncated": 32
+      },
+      "math500_l1-3": {
+        "n": 238,
+        "acc": 0.6933,
+        "mean_tokens": 517.3,
+        "truncated": 41
+      }
+    },
+    "c1_randwin256": {
+      "gsm8k": {
+        "n": 1319,
+        "acc": 0.7187,
+        "mean_tokens": 340.7,
+        "truncated": 39
+      },
+      "math500_l1-3": {
+        "n": 238,
+        "acc": 0.6849,
+        "mean_tokens": 508.2,
+        "truncated": 39
+      }
+    }
+  }
+}

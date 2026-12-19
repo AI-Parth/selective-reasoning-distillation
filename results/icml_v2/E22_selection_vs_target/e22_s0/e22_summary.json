@@ -1,0 +1,99 @@
+{
+  "experiment_id": "C010_E22_selection_vs_target",
+  "seed": 0,
+  "wall_s": 4331.6,
+  "runs": [
+    {
+      "name": "e22_aligned_teacher_s0",
+      "arm": "aligned_teacher",
+      "total_s": 1820.7,
+      "tokens": 128832,
+      "pos_mask_sha256": "04127abc87ab1dc8",
+      "target_source_sha256": "d8d7dc7d8be20690",
+      "parent_replaced_tokens": 0,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7263,
+          "mean_tokens": 382.5,
+          "truncated": 69
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.7311,
+          "mean_tokens": 533.3,
+          "truncated": 39
+        }
+      }
+    },
+    {
+      "name": "e22_aligned_parent_s0",
+      "arm": "aligned_parent",
+      "total_s": 1965.9,
+      "tokens": 128832,
+      "pos_mask_sha256": "04127abc87ab1dc8",
+      "target_source_sha256": "8e741b90825f58e1",
+      "parent_replaced_tokens": 64416,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7324,
+          "mean_tokens": 375.2,
+          "truncated": 64
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.7017,
+          "mean_tokens": 523.8,
+          "truncated": 42
+        }
+      }
+    },
+    {
+      "name": "e22_random_posmatched_s0",
+      "arm": "random_posmatched",
+      "total_s": 1790.4,
+      "tokens": 128832,
+      "pos_mask_sha256": "267557f39c00ca1b",
+      "target_source_sha256": "6f16ad4ba0834364",
+      "parent_replaced_tokens": 0,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7377,
+          "mean_tokens": 381.4,
+          "truncated": 71
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.6597,
+          "mean_tokens": 547.9,
+          "truncated": 49
+        }
+      }
+    },
+    {
+      "name": "e22_middle_nll_rank_s0",
+      "arm": "middle_nll_rank",
+      "total_s": 1802.8,
+      "tokens": 128832,
+      "pos_mask_sha256": "830c4f42115b1beb",
+      "target_source_sha256": "08ec303c1a1c6dd5",
+      "parent_replaced_tokens": 0,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7165,
+          "mean_tokens": 373.7,
+          "truncated": 61
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.7269,
+          "mean_tokens": 529.8,
+          "truncated": 43
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "model": "error_256_s0",
+  "path": "/kaggle/temp/merged/error_256_s0",
+  "mode": "full",
+  "gen_s": 705.4,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.7119,
+      "mean_tokens": 360.1,
+      "truncated": 54
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.6639,
+      "mean_tokens": 512.6,
+      "truncated": 39
+    }
+  }
+}

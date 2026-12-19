@@ -1,0 +1,21 @@
+{
+  "experiment_id": "E3_repair_paradox",
+  "run_id": "e3_existing_students",
+  "n_bootstrap": 5000,
+  "seed": 0,
+  "models": [
+    "base_qwen3-0.6b",
+    "c0_all",
+    "c0mix_r32_e3",
+    "c0mix_r32_e3_s1",
+    "c1_errwin",
+    "c1_errwin256",
+    "c1_randwin",
+    "c1_randwin256",
+    "c2_loop",
+    "c2_loop_r0",
+    "errwinmix256_r32_e3",
+    "n1_cfflip",
+    "n1_cfnoflip"
+  ]
+}

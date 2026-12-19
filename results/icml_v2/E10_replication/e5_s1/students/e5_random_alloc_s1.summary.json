@@ -1,0 +1,18 @@
+{
+  "model": "e5_random_alloc_s1",
+  "gen_s": 740.2,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.7074,
+      "mean_tokens": 355.3,
+      "truncated": 39
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.7101,
+      "mean_tokens": 518.2,
+      "truncated": 43
+    }
+  }
+}

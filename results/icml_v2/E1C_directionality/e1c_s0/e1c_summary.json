@@ -1,0 +1,90 @@
+{
+  "experiment_id": "E1C_directionality",
+  "wall_s": 4915.2,
+  "runs": [
+    {
+      "name": "dir_pre_w32_s0",
+      "arm": "pre",
+      "total_s": 2080.0,
+      "tokens": 116128,
+      "rows": 3629,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.6952,
+          "mean_tokens": 318.0,
+          "truncated": 19
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.6975,
+          "mean_tokens": 470.8,
+          "truncated": 31
+        }
+      }
+    },
+    {
+      "name": "dir_post_w32_s0",
+      "arm": "post",
+      "total_s": 2214.7,
+      "tokens": 116128,
+      "rows": 3629,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7187,
+          "mean_tokens": 365.5,
+          "truncated": 49
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.6975,
+          "mean_tokens": 528.2,
+          "truncated": 43
+        }
+      }
+    },
+    {
+      "name": "dir_sym_w32_s0",
+      "arm": "sym",
+      "total_s": 2102.7,
+      "tokens": 116128,
+      "rows": 3629,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7127,
+          "mean_tokens": 345.0,
+          "truncated": 33
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.7101,
+          "mean_tokens": 504.4,
+          "truncated": 40
+        }
+      }
+    },
+    {
+      "name": "dir_rand_w32_s0",
+      "arm": "rand",
+      "total_s": 2136.9,
+      "tokens": 116128,
+      "rows": 3629,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7165,
+          "mean_tokens": 348.4,
+          "truncated": 32
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.6975,
+          "mean_tokens": 520.1,
+          "truncated": 42
+        }
+      }
+    }
+  ]
+}

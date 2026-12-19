@@ -1,0 +1,42 @@
+{
+  "model": "e5_sparse_topkl_s0",
+  "gen_s": 1580.7,
+  "by_ds": {
+    "asdiv": {
+      "n": 2245,
+      "acc": 0.7559,
+      "mean_tokens": 326.1,
+      "truncated": 141
+    },
+    "gsm_numperturb": {
+      "n": 200,
+      "acc": 0.845,
+      "mean_tokens": 237.6,
+      "truncated": 4
+    },
+    "math500_full": {
+      "n": 500,
+      "acc": 0.416,
+      "mean_tokens": 758.1,
+      "truncated": 230
+    },
+    "math500_L1_3": {
+      "n": 238,
+      "acc": 0.6303,
+      "mean_tokens": 619.6,
+      "truncated": 62
+    },
+    "math500_L4_5": {
+      "n": 262,
+      "acc": 0.2214,
+      "mean_tokens": 884.0,
+      "truncated": 168
+    },
+    "svamp": {
+      "n": 300,
+      "acc": 0.72,
+      "mean_tokens": 350.5,
+      "truncated": 24
+    }
+  }
+}

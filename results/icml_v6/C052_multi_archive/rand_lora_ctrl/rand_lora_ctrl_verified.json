@@ -1,0 +1,28 @@
+{
+  "gsm8k": {
+    "base_acc": 64.22,
+    "mean_acc": 64.16,
+    "per_seed_acc": [
+      64.06,
+      64.06,
+      64.37
+    ],
+    "mean_R": 13.35,
+    "mean_K": 92.48,
+    "mean_churn_vs_base_pct": 9.6,
+    "same_ctrl_seed_churn_pct": 10.72
+  },
+  "math500_l1-3": {
+    "base_acc": 69.33,
+    "mean_acc": 67.51,
+    "per_seed_acc": [
+      67.23,
+      66.81,
+      68.49
+    ],
+    "mean_R": 13.24,
+    "mean_K": 91.52,
+    "mean_churn_vs_base_pct": 9.94,
+    "same_ctrl_seed_churn_pct": 13.17
+  }
+}

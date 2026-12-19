@@ -1,0 +1,18 @@
+{
+  "model": "e5_sparse_topkl_s0",
+  "gen_s": 1127.1,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.5262,
+      "mean_tokens": 496.3,
+      "truncated": 196
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.6218,
+      "mean_tokens": 615.4,
+      "truncated": 63
+    }
+  }
+}

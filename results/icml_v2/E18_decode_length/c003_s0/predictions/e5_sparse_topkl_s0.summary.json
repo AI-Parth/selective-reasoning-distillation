@@ -1,0 +1,55 @@
+{
+  "model": "e5_sparse_topkl_s0",
+  "budgets": {
+    "1024": {
+      "gen_s": 1038.5,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.5269,
+          "mean_tokens": 489.4,
+          "truncated": 177,
+          "repetition_loops": 25
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.6134,
+          "mean_tokens": 616.8,
+          "truncated": 59,
+          "repetition_loops": 4
+        }
+      }
+    },
+    "2048": {
+      "gen_s": 2094.3,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.536,
+          "mean_tokens": 618.2,
+          "truncated": 141,
+          "repetition_loops": 40
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.6555,
+          "mean_tokens": 822.9,
+          "truncated": 40,
+          "repetition_loops": 7
+        }
+      }
+    },
+    "4096_math_only": {
+      "gen_s": 959.2,
+      "by_ds": {
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.6555,
+          "mean_tokens": 1058.7,
+          "truncated": 23,
+          "repetition_loops": 6
+        }
+      }
+    }
+  }
+}

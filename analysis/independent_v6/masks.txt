@@ -1,0 +1,13 @@
+FP16 v promoted anchor differences 1
+traces/probs 2013 1420 BC overlap 112997
+A e46e26783a8dee76 38322 4.708 imitation flip and noflip [43.58  43.194]
+B 168381cd99e1f6ca 0 32.858 imitation flip and noflip [42.104 41.474]
+C a37455018818e9ba 0 33.919 imitation flip and noflip [41.684 41.146]
+D 2fa8b4a6257cc67b 0 81.194 imitation flip and noflip [38.874 39.966]
+E 4fcb0b600e83304e 0 76.432 imitation flip and noflip [38.12666667 38.37333333]
+archive 1 130112 167
+archive 2 126528 162
+archive 3 127680 165
+problem counts 1386 1386 traces 1950 1950
+C053 site mismatches 0 matches Counter({'Random8': 114, 'Strong8': 0}) outside promoted cohort 0
+C053 item count 299 arm sites 300 pids 150

@@ -1,0 +1,194 @@
+{
+  "experiment_id": "C033_clean_E23_discordant_pairs",
+  "seed": 0,
+  "wall_s": 5592.4,
+  "mine_meta": {
+    "n_mined_problems": 2000,
+    "n_both_correct": 1570,
+    "n_both_failed": 125,
+    "n_discordant_total": 305,
+    "n_discordant_kept": 305,
+    "mine_s": 2413.9
+  },
+  "unchanged_parent": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.7604,
+      "mean_tokens": 331.7,
+      "truncated": 26
+    },
+    "gsm8k_dev": {
+      "n": 256,
+      "acc": 0.7695,
+      "mean_tokens": 315.6,
+      "truncated": 4
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.7479,
+      "mean_tokens": 511.9,
+      "truncated": 35
+    },
+    "transfer_dev": {
+      "n": 100,
+      "acc": 0.99,
+      "mean_tokens": 174.0,
+      "truncated": 0
+    }
+  },
+  "dev_selected_winner": "targeted_discordant_paired",
+  "runs": [
+    {
+      "name": "e23_uniform_cont_s0",
+      "arm": "uniform_cont",
+      "seed": 0,
+      "pos_mask_sha256": "22407c51226ed6b7",
+      "teacher_labels": 39040,
+      "parent_labels": 0,
+      "total_labels": 39040,
+      "steps": 51,
+      "train_s": 317.4,
+      "total_s": 1152.7,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7513,
+          "mean_tokens": 333.7,
+          "truncated": 34
+        },
+        "gsm8k_dev": {
+          "n": 256,
+          "acc": 0.7617,
+          "mean_tokens": 310.5,
+          "truncated": 1
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.7353,
+          "mean_tokens": 513.8,
+          "truncated": 35
+        },
+        "transfer_dev": {
+          "n": 100,
+          "acc": 1.0,
+          "mean_tokens": 173.9,
+          "truncated": 0
+        }
+      }
+    },
+    {
+      "name": "e23_error_focused_s0",
+      "arm": "error_focused",
+      "seed": 0,
+      "pos_mask_sha256": "799a0284f504d4e8",
+      "teacher_labels": 39040,
+      "parent_labels": 0,
+      "total_labels": 39040,
+      "steps": 51,
+      "train_s": 313.9,
+      "total_s": 1190.5,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7475,
+          "mean_tokens": 350.8,
+          "truncated": 51
+        },
+        "gsm8k_dev": {
+          "n": 256,
+          "acc": 0.7969,
+          "mean_tokens": 323.3,
+          "truncated": 5
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.7521,
+          "mean_tokens": 523.5,
+          "truncated": 41
+        },
+        "transfer_dev": {
+          "n": 100,
+          "acc": 0.99,
+          "mean_tokens": 174.7,
+          "truncated": 0
+        }
+      }
+    },
+    {
+      "name": "e23_targeted_discordant_paired_s0",
+      "arm": "targeted_discordant_paired",
+      "seed": 0,
+      "pos_mask_sha256": "2f24f9a1c85a668f",
+      "teacher_labels": 19520,
+      "parent_labels": 19520,
+      "total_labels": 39040,
+      "steps": 51,
+      "train_s": 311.6,
+      "total_s": 1143.2,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7559,
+          "mean_tokens": 336.7,
+          "truncated": 40
+        },
+        "gsm8k_dev": {
+          "n": 256,
+          "acc": 0.8125,
+          "mean_tokens": 307.2,
+          "truncated": 3
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.7395,
+          "mean_tokens": 512.6,
+          "truncated": 38
+        },
+        "transfer_dev": {
+          "n": 100,
+          "acc": 1.0,
+          "mean_tokens": 171.9,
+          "truncated": 0
+        }
+      }
+    },
+    {
+      "name": "e23_same_mask_teacher_only_s0",
+      "arm": "same_mask_teacher_only",
+      "seed": 0,
+      "pos_mask_sha256": "2f24f9a1c85a668f",
+      "teacher_labels": 39040,
+      "parent_labels": 0,
+      "total_labels": 39040,
+      "steps": 51,
+      "train_s": 312.9,
+      "total_s": 1141.3,
+      "by_ds": {
+        "gsm8k": {
+          "n": 1319,
+          "acc": 0.7468,
+          "mean_tokens": 333.0,
+          "truncated": 34
+        },
+        "gsm8k_dev": {
+          "n": 256,
+          "acc": 0.793,
+          "mean_tokens": 323.1,
+          "truncated": 6
+        },
+        "math500_l1-3": {
+          "n": 238,
+          "acc": 0.7227,
+          "mean_tokens": 509.9,
+          "truncated": 32
+        },
+        "transfer_dev": {
+          "n": 100,
+          "acc": 1.0,
+          "mean_tokens": 175.7,
+          "truncated": 0
+        }
+      }
+    }
+  ]
+}

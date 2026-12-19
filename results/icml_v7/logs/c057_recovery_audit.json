@@ -1,0 +1,145 @@
+{
+  "timestamp_ist": "2026-12-19T14:57:00+05:30",
+  "local_rollouts_hashes_aryad07_riyaas06": {
+    "code/students_lib.py": {
+      "exists": true,
+      "bytes": 5935,
+      "sha256": "42e15153b6e57fa83bb00ea0e0b4c9037390a7ff251607f46f51d2d24482f1a4"
+    },
+    "code/train_lora.py": {
+      "exists": true,
+      "bytes": 15818,
+      "sha256": "1c1004e1e00f689a884471bc075bd745fa97a0cce9c94f637ea30c5497e27184"
+    },
+    "code/baselines.py": {
+      "exists": true,
+      "bytes": 6393,
+      "sha256": "e16d75d7708cba82d436aa5675c85fe718d71cd35d8bd04c15c7667478fbebd1"
+    },
+    "gsm8k/student.jsonl": {
+      "exists": true,
+      "bytes": 45853937,
+      "sha256": "95d5d9fbb4ece018720bacb2eb78fb0ec47d224642fb1f7d3d60e5c9835cd502"
+    },
+    "gsm8k/student_lp.npz": {
+      "exists": true,
+      "bytes": 119844,
+      "sha256": "c2acb3d4e75c966462da7390c84d076c8777c004aa7ce757ac16d55e1174ec08"
+    },
+    "gsm8k/teacher_lp.npz": {
+      "exists": true,
+      "bytes": 64009364,
+      "sha256": "3f8da582629816de520c9a8d987eec1c411575ca0667412882876ac9f97813c6"
+    }
+  },
+  "parthasati_rollouts_ds_comparison": {
+    "code/students_lib.py": {
+      "exists": false,
+      "matches_aryad07": false
+    },
+    "code/train_lora.py": {
+      "exists": false,
+      "matches_aryad07": false
+    },
+    "code/baselines.py": {
+      "exists": false,
+      "matches_aryad07": false
+    },
+    "gsm8k/student.jsonl": {
+      "exists": false,
+      "matches_aryad07": false
+    },
+    "gsm8k/student_lp.npz": {
+      "exists": false,
+      "matches_aryad07": false
+    },
+    "gsm8k/teacher_lp.npz": {
+      "exists": false,
+      "matches_aryad07": false
+    }
+  },
+  "remote_kernel_output_audit": {
+    "aryad07/small-model-c052-archive1-s101": {
+      "account": "aryad07",
+      "persisted_files": [
+        "c052_arch1_adapters.zip",
+        "c052_arch1_summary.json",
+        "c052_arch1_Aligned8_s11.jsonl",
+        "c052_arch1_Aligned8_s29.jsonl",
+        "c052_arch1_Random8_s11.jsonl",
+        "c052_arch1_Random8_s29.jsonl",
+        "c052_arch1_Strong8_s11.jsonl",
+        "c052_arch1_Strong8_s29.jsonl"
+      ],
+      "has_scored_archive_npz": false,
+      "has_r1_ckpt": false,
+      "has_c055_adapters": true
+    },
+    "riyaas06/small-model-c052-archive2-s202": {
+      "account": "riyaas06",
+      "persisted_files": [
+        "c052_arch2_adapters.zip",
+        "c052_arch2_summary.json",
+        "c052_arch2_Aligned8_s11.jsonl",
+        "c052_arch2_Aligned8_s29.jsonl",
+        "c052_arch2_Random8_s11.jsonl",
+        "c052_arch2_Random8_s29.jsonl",
+        "c052_arch2_Strong8_s11.jsonl",
+        "c052_arch2_Strong8_s29.jsonl"
+      ],
+      "has_scored_archive_npz": false,
+      "has_r1_ckpt": false,
+      "has_c055_adapters": true
+    },
+    "riyaas06/small-model-c052-archive3-s303": {
+      "account": "riyaas06",
+      "persisted_files": [
+        "c052_arch3_adapters.zip",
+        "c052_arch3_summary.json",
+        "c052_arch3_Aligned8_s11.jsonl",
+        "c052_arch3_Aligned8_s29.jsonl",
+        "c052_arch3_Random8_s11.jsonl",
+        "c052_arch3_Random8_s29.jsonl",
+        "c052_arch3_Strong8_s11.jsonl",
+        "c052_arch3_Strong8_s29.jsonl"
+      ],
+      "has_scored_archive_npz": false,
+      "has_r1_ckpt": false,
+      "has_c055_adapters": true
+    },
+    "aryad07/small-model-c054-two-round": {
+      "account": "aryad07",
+      "persisted_files": [
+        "c054_two_round_summary.json",
+        "c054_Random8_refresh_s0.jsonl",
+        "c054_Random8_refresh_s1.jsonl",
+        "c054_Random8_refresh_s2.jsonl",
+        "c054_Random8_static_s0.jsonl",
+        "c054_Random8_static_s1.jsonl",
+        "c054_Random8_static_s2.jsonl",
+        "c054_Strong8_refresh_s0.jsonl",
+        "c054_Strong8_refresh_s1.jsonl",
+        "c054_Strong8_refresh_s2.jsonl",
+        "c054_Strong8_static_s0.jsonl",
+        "c054_Strong8_static_s1.jsonl",
+        "c054_Strong8_static_s2.jsonl"
+      ],
+      "has_scored_archive_npz": false,
+      "has_r1_ckpt": false,
+      "has_c055_adapters": false
+    },
+    "riyaas06/small-model-c055-thinking-mode": {
+      "account": "riyaas06",
+      "persisted_files": [],
+      "has_scored_archive_npz": false,
+      "has_r1_ckpt": false,
+      "has_c055_adapters": false
+    }
+  },
+  "recovery_verdict": {
+    "c052_original_scored_archives_recoverable": false,
+    "c054_round1_states_recoverable": false,
+    "c055_seed0_adapters_recoverable": false,
+    "reason": "All intermediate archives, R1 states, and C055 adapters were written to ephemeral /kaggle/temp during v6 execution and are confirmed absent from Kaggle persisted kernel outputs and private datasets."
+  }
+}

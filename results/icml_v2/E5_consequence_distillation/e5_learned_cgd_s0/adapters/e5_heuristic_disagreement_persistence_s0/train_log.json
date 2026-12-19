@@ -1,0 +1,26 @@
+{
+  "name": "e5_heuristic_disagreement_persistence_s0",
+  "arm": "heuristic_disagreement_persistence",
+  "n_train_items": 2013,
+  "n_supervised_tokens": 128832,
+  "pres_lambda": 0.0,
+  "steps": 167,
+  "train_s": 976.6,
+  "val": [
+    {
+      "step": 0,
+      "kd": 0.4082125145196915,
+      "top1_agree": 0.8909174619118373
+    },
+    {
+      "step": 100,
+      "kd": 0.357034785648187,
+      "top1_agree": 0.9009513022502263
+    },
+    {
+      "step": 167,
+      "kd": 0.35320868641138076,
+      "top1_agree": 0.9023044081528981
+    }
+  ]
+}

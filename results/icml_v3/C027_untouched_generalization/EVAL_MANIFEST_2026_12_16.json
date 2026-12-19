@@ -1,0 +1,66 @@
+{
+  "manifest_id": "C027_UNTOUCHED_GENERALIZATION_FROZEN_2026_12_16",
+  "frozen_at_ist": "2026-12-16T20:25:00+05:30",
+  "status": "FROZEN_BEFORE_EVALUATION",
+  "rule": "No hyperparameter tuning or checkpoint selection on any benchmark in this manifest. All configurations, prompts, grading, and primary contrasts are locked prior to running GPU evaluation.",
+  "benchmarks": [
+    {
+      "name": "gsm_symbolic_500",
+      "hf_repo": "apple/GSM-Symbolic",
+      "config": "main",
+      "split": "test",
+      "category": "related_gsm_derived",
+      "license": "cc-by-nc-nd-4.0",
+      "selection": "first 500 items sorted by sha256(question)"
+    },
+    {
+      "name": "calc_mawps",
+      "hf_repo": "MU-NLPC/Calc-mawps",
+      "config": null,
+      "split": "test",
+      "category": "independent_non_gsm",
+      "license": "mit",
+      "selection": "full test split"
+    },
+    {
+      "name": "multiarith",
+      "hf_repo": "ChilleD/MultiArith",
+      "config": null,
+      "split": "test",
+      "category": "independent_non_gsm",
+      "license": "unspecified_public_research",
+      "selection": "full test split"
+    },
+    {
+      "name": "amc23",
+      "hf_repo": "math-ai/amc23",
+      "config": null,
+      "split": "test",
+      "category": "independent_competition_math",
+      "license": "unspecified_public_research",
+      "selection": "full test split (40 items)"
+    }
+  ],
+  "models": [
+    "base_qwen3_06b",
+    "e5_sparse_topkl_s0", "e5_sparse_topkl_s1", "e5_sparse_topkl_s2",
+    "e5_kl_prop_s0", "e5_kl_prop_s1", "e5_kl_prop_s2",
+    "c006_cov_0pct_s0", "c006_cov_0pct_s1", "c006_cov_0pct_s2",
+    "c006_cov_25pct_s0", "c006_cov_25pct_s1", "c006_cov_25pct_s2",
+    "c006_cov_50pct_s0", "c006_cov_50pct_s1", "c006_cov_50pct_s2",
+    "c006_cov_75pct_s0",
+    "c006_cov_100pct_s0"
+  ],
+  "decoding": {
+    "engine": "vllm",
+    "temperature": 0.0,
+    "max_tokens": 1024,
+    "enable_thinking": false,
+    "grader": "baselines.grade"
+  },
+  "primary_contrasts": [
+    "e5_kl_prop - e5_sparse_topkl (3-seed paired bootstrap)",
+    "c006_cov_25pct - c006_cov_0pct (3-seed paired bootstrap)",
+    "c006_cov_100pct_s0 - c006_cov_75pct_s0 (Seed 0 paired McNemar & bootstrap)"
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "name": "e22_aligned_teacher_s0",
+  "arm": "aligned_teacher",
+  "seed": 0,
+  "n_train_items": 2013,
+  "shortages": 0,
+  "pos_mask_sha256": "04127abc87ab1dc8",
+  "target_source_sha256": "d8d7dc7d8be20690",
+  "parent_replaced_tokens": 0,
+  "n_supervised_tokens": 128832,
+  "steps": 167,
+  "train_s": 956.1,
+  "val": [
+    {
+      "step": 0,
+      "kd": 0.3850889398654302,
+      "top1_agree": 0.8960404521226883
+    },
+    {
+      "step": 100,
+      "kd": 0.3424048301577568,
+      "top1_agree": 0.9025545261303584
+    },
+    {
+      "step": 167,
+      "kd": 0.33735345393419264,
+      "top1_agree": 0.9044105170170466
+    }
+  ]
+}

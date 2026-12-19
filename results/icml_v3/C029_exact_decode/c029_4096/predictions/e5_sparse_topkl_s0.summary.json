@@ -1,0 +1,58 @@
+{
+  "model": "e5_sparse_topkl_s0",
+  "gen_s": 4983.4,
+  "by_ds_cap": {
+    "gsm8k": {
+      "512": {
+        "n": 1319,
+        "acc": 0.4913,
+        "truncated": 436,
+        "mean_tokens": 390.2
+      },
+      "1024": {
+        "n": 1319,
+        "acc": 0.5299,
+        "truncated": 187,
+        "mean_tokens": 494.5
+      },
+      "2048": {
+        "n": 1319,
+        "acc": 0.5345,
+        "truncated": 138,
+        "mean_tokens": 612.7
+      },
+      "4096": {
+        "n": 1319,
+        "acc": 0.536,
+        "truncated": 117,
+        "mean_tokens": 804.9
+      }
+    },
+    "math500_l1-3": {
+      "512": {
+        "n": 238,
+        "acc": 0.4538,
+        "truncated": 125,
+        "mean_tokens": 427.6
+      },
+      "1024": {
+        "n": 238,
+        "acc": 0.6134,
+        "truncated": 61,
+        "mean_tokens": 618.0
+      },
+      "2048": {
+        "n": 238,
+        "acc": 0.6555,
+        "truncated": 35,
+        "mean_tokens": 809.8
+      },
+      "4096": {
+        "n": 238,
+        "acc": 0.6639,
+        "truncated": 24,
+        "mean_tokens": 1052.8
+      }
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "by_orig_token": {
+    "arithmetic_operators": {
+      "n": 139,
+      "share": 0.0293,
+      "repair_rate": 0.2446,
+      "damage_rate": 0.0,
+      "mean_entropy": 1.0942,
+      "median_pos": 55.0
+    },
+    "final_answers": {
+      "n": 4,
+      "share": 0.0008,
+      "repair_rate": 0.5,
+      "damage_rate": 0.0,
+      "mean_entropy": 0.7115,
+      "median_pos": 186.0
+    },
+    "formatting": {
+      "n": 1245,
+      "share": 0.2623,
+      "repair_rate": 0.2217,
+      "damage_rate": 0.0088,
+      "mean_entropy": 0.9892,
+      "median_pos": 28.0
+    },
+    "math_expressions": {
+      "n": 185,
+      "share": 0.039,
+      "repair_rate": 0.3081,
+      "damage_rate": 0.0054,
+      "mean_entropy": 0.9652,
+      "median_pos": 31.0
+    },
+    "natural_language": {
+      "n": 2557,
+      "share": 0.5387,
+      "repair_rate": 0.2276,
+      "damage_rate": 0.0078,
+      "mean_entropy": 1.1275,
+      "median_pos": 28.0
+    },
+    "numbers": {
+      "n": 217,
+      "share": 0.0457,
+      "repair_rate": 0.2765,
+      "damage_rate": 0.0092,
+      "mean_entropy": 0.7365,
+      "median_pos": 25.0
+    },
+    "reasoning_connectives": {
+      "n": 400,
+      "share": 0.0843,
+      "repair_rate": 0.27,
+      "damage_rate": 0.0,
+      "mean_entropy": 1.2245,
+      "median_pos": 44.0
+    }
+  },
+  "by_sub_token": {
+    "arithmetic_operators": {
+      "n": 71,
+      "share": 0.015,
+      "repair_rate": 0.1972,
+      "damage_rate": 0.0,
+      "mean_entropy": 1.0868,
+      "median_pos": 37.0
+    },
+    "final_answers": {
+      "n": 4,
+      "share": 0.0008,
+      "repair_rate": 0.25,
+      "damage_rate": 0.0,
+      "mean_entropy": 1.2738,
+      "median_pos": 106.0
+    },
+    "formatting": {
+      "n": 948,
+      "share": 0.1997,
+      "repair_rate": 0.2194,
+      "damage_rate": 0.0084,
+      "mean_entropy": 0.9688,
+      "median_pos": 29.0
+    },
+    "math_expressions": {
+      "n": 92,
+      "share": 0.0194,
+      "repair_rate": 0.1957,
+      "damage_rate": 0.0217,
+      "mean_entropy": 0.8216,
+      "median_pos": 36.0
+    },
+    "natural_language": {
+      "n": 3043,
+      "share": 0.641,
+      "repair_rate": 0.233,
+      "damage_rate": 0.0066,
+      "mean_entropy": 1.1238,
+      "median_pos": 30.0
+    },
+    "numbers": {
+      "n": 134,
+      "share": 0.0282,
+      "repair_rate": 0.3134,
+      "damage_rate": 0.0075,
+      "mean_entropy": 0.7232,
+      "median_pos": 30.0
+    },
+    "reasoning_connectives": {
+      "n": 455,
+      "share": 0.0959,
+      "repair_rate": 0.2791,
+      "damage_rate": 0.0066,
+      "mean_entropy": 1.1096,
+      "median_pos": 35.0
+    }
+  }
+}

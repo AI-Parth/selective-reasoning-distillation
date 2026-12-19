@@ -1,0 +1,17 @@
+{
+  "id": "parthasati/icml-c059-archive",
+  "title": "icml-c059-archive",
+  "code_file": "C059_archive.ipynb",
+  "language": "python",
+  "kernel_type": "notebook",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "dataset_sources": [
+    "parthasati/icml-v7-rollouts"
+  ],
+  "kernel_sources": [],
+  "competition_sources": [],
+  "model_sources": []
+}

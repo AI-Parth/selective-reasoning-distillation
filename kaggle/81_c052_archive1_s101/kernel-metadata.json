@@ -1,0 +1,18 @@
+{
+  "id": "aryad07/small-model-c052-archive1-s101",
+  "title": "small-model-c052-archive1-s101",
+  "code_file": "c052_archive.py",
+  "language": "python",
+  "kernel_type": "script",
+  "is_private": true,
+  "enable_gpu": true,
+  "enable_tpu": false,
+  "enable_internet": true,
+  "machine_shape": "NvidiaTeslaT4",
+  "dataset_sources": [
+    "aryad07/small-model-rollouts"
+  ],
+  "competition_sources": [],
+  "kernel_sources": [],
+  "model_sources": []
+}

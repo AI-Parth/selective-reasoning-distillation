@@ -1,0 +1,25 @@
+{
+  "name": "e15_random_contiguous_s0",
+  "arm": "random_contiguous",
+  "seed": 0,
+  "n_train_items": 2013,
+  "n_supervised_tokens": 128832,
+  "steps": 167,
+  "train_s": 987.4,
+  "val": [
+    {
+      "step": 0,
+      "kd": 0.3850889398654302
+    },
+    {
+      "step": 100,
+      "kd": 0.334021098613739,
+      "top1_agree": 0.9071996674935023
+    },
+    {
+      "step": 167,
+      "kd": 0.3333424724141757,
+      "top1_agree": 0.9072976930936177
+    }
+  ]
+}

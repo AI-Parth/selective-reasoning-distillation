@@ -1,0 +1,24 @@
+{
+  "model": "wave59_notch_s2",
+  "gen_s": 842.0,
+  "by_ds": {
+    "gsm8k": {
+      "n": 1319,
+      "acc": 0.8567,
+      "mean_tokens": 339.1,
+      "truncated": 15
+    },
+    "math500_l1-3": {
+      "n": 238,
+      "acc": 0.8151,
+      "mean_tokens": 498.1,
+      "truncated": 28
+    },
+    "svamp": {
+      "n": 300,
+      "acc": 0.9067,
+      "mean_tokens": 255.7,
+      "truncated": 6
+    }
+  }
+}
